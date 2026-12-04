@@ -2,3 +2,4 @@ out/*/panchang/
 out/*/rashifal/
 *.mp4
 node_modules/
+tts/

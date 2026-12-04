@@ -7,6 +7,7 @@ Writes out/DATE/panchang.mp4, out/DATE/rashifal.mp4 (1080x1920, 30 fps, H.264 + 
 import json, os, sys, subprocess, html, wave, math
 import numpy as np
 from playwright.sync_api import sync_playwright
+from voice import say, SR as VSR
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATE = sys.argv[1]
@@ -85,6 +86,17 @@ def seqv(arr):
 
 P = C['panchang']
 fest = P.get('festivals_hi') or []
+t0, n0, y0, k0 = D['tithi'][0], D['nakshatra'][0], D['yoga'][0], D['karana'][0]
+pk, tn = t0['name'].split(' ', 1)
+V = P.get('voice') or [
+    f"नमस्कार! बाबा ज्योतिष में आपका स्वागत है। आज {D['vara']}, {D['dateHi']} का पंचांग, {D['place']} के अनुसार।",
+    f"आज {pk} पक्ष की {tn} तिथि है, जो {t0['till']} तक रहेगी। नक्षत्र {n0['name']}, योग {y0['name']}, और करण {k0['name']} है।",
+    f"सूर्योदय {D['sunrise']} पर, और सूर्यास्त {D['sunset']} पर होगा। चंद्रमा {D['moonSign']} राशि में, और सूर्य {D['sunSign']} राशि में हैं।",
+    (f"अभिजित मुहूर्त {D['abhijit']} है। " if ':' in D['abhijit'] else 'आज बुधवार है, इसलिए अभिजित मुहूर्त वर्जित है। ')
+    + f"राहु काल {D['rahukaal']} रहेगा। इस समय कोई नया शुभ काम शुरू न करें।",
+    (f"आज {', '.join(fest)} है। " if fest else '') + P.get('tip_voice', P['tip']),
+    "पूरा पंचांग, चौघड़िया और मुफ़्त कुंडली के लिए देखें, बाबा ज्योतिष डॉट कॉम। रोज़ के वीडियो के लिए चैनल सब्सक्राइब करें।",
+]
 panchang_scenes = [
     (4.0, page(f"""<div class="kicker">{e(D['place'])} के अनुसार</div><h1>आज का<br>पंचांग</h1>
 <h2>{e(D['dateHi'])}</h2><div class="sub">{e(D['vara'])} · {e(D['paksha'])}</div>""")),
@@ -105,9 +117,13 @@ panchang_scenes = [
     (4.5, page("""<h2>पूरा पंचांग, चौघड़िया<br>और मुफ़्त कुंडली</h2><div class="pill">www.babajyotish.com</div>
 <div class="sub">रोज़ के वीडियो के लिए<br>चैनल सब्सक्राइब करें 🙏</div>""")),
 ]
+panchang_scenes = [(d, h, v) for (d, h), v in zip(panchang_scenes, V)]
 
 R = C['rashifal']
 TONE = {'शुभ': 't-good', 'मिश्रित': 't-mix', 'सावधानी': 't-warn'}
+RV = [f"आज {D['vara']}, {D['dateHi']} का राशिफल। चंद्रमा आज {D['moonSign']} राशि में हैं। आइए जानते हैं, सभी बारह राशियों का हाल।"]
+RV += [f"{rs['name']} राशि। {R['lines'][i]['text']} शुभ रंग {R['lines'][i]['color']}, और शुभ अंक {R['lines'][i]['number']}।" for i, rs in enumerate(D['rashis'])]
+RV += ["यह सामान्य चंद्र राशिफल है। अपनी जन्म कुंडली से सटीक फल जानने के लिए देखें, बाबा ज्योतिष डॉट कॉम। रोज़ के वीडियो के लिए सब्सक्राइब करें।"]
 rashi_scenes = [(4.0, page(f"""<div class="kicker">चंद्र गोचर पर आधारित</div><h1>आज का<br>राशिफल</h1>
 <h2>{e(D['dateHi'])}</h2><div class="sub">{e(D['vara'])} · चंद्रमा {e(D['moonSign'])} राशि में</div>"""))]
 for i, rs in enumerate(D['rashis']):
@@ -119,9 +135,10 @@ for i, rs in enumerate(D['rashis']):
         f'<div class="idx">{i + 1} / 12</div>')))
 rashi_scenes.append((4.5, page("""<h2>अपनी जन्म कुंडली से<br>सटीक फल जानें</h2><div class="pill">www.babajyotish.com</div>
 <div class="sub">यह सामान्य चंद्र राशिफल है।<br>रोज़ के वीडियो के लिए सब्सक्राइब करें 🙏</div>""")))
+rashi_scenes = [(d, h, v) for (d, h), v in zip(rashi_scenes, RV)]
 
 
-def music(path, dur, seed):
+def music(path, dur, seed, voice=None):
     """Soft tanpura-like drone (Sa–Pa–Sa) with a gentle bell at the start; made here, no outside audio."""
     sr = 44100; t = np.arange(int(sr * dur)) / sr; rng = np.random.default_rng(seed)
     base = 130.81  # C3
@@ -137,23 +154,41 @@ def music(path, dur, seed):
     sig += .6 * bell
     fade = np.minimum(1, np.minimum(t / 1.5, (dur - t) / 2.0))
     sig = sig * fade; sig = sig / np.max(np.abs(sig)) * 0.32
+    if voice is not None:  # duck the music under the voice, then mix
+        v = np.interp(np.arange(len(t)) / sr, np.arange(len(voice)) / VSR, voice) if len(voice) else np.zeros_like(t)
+        env = np.convolve((np.abs(v) > 0.02).astype(float), np.ones(int(sr * 0.25)) / int(sr * 0.25), 'same')
+        env = np.convolve(np.minimum(1, env * 4), np.ones(int(sr * 0.3)) / int(sr * 0.3), 'same')
+        sig = sig * (1 - 0.72 * np.minimum(1, env)) + v * 0.85
+        sig = sig / max(1, np.max(np.abs(sig)) / 0.97)
     with wave.open(path, 'w') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((sig * 32767).astype(np.int16).tobytes())
 
 
-def render(name, scenes, seed):
+def render(name, scenes, seed, speed=1.0, limit=170):
     work = os.path.join(OUT, name); os.makedirs(work, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--allow-file-access-from-files'])
         pg = b.new_page(viewport={'width': W, 'height': H})
-        for i, (_, htm) in enumerate(scenes):
+        for i, (_, htm, _v) in enumerate(scenes):
             f = os.path.join(work, f's{i:02d}.html'); open(f, 'w', encoding='utf-8').write(htm)
             pg.goto('file://' + f); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(150)
             pg.screenshot(path=os.path.join(work, f's{i:02d}.png'))
         b.close()
     if ONLY_FRAMES: return
+    # voice first: each scene lasts at least as long as its narration
+    for attempt in range(3):  # stay under YouTube's 3-minute Shorts limit
+        clips, durs = [], []
+        for mind, _, txt in scenes:
+            a = say(txt, speed) if txt else np.zeros(0, np.float32)
+            clips.append(a); durs.append(round(max(mind, 0.5 + len(a) / VSR + 0.5), 2))
+        if sum(durs) <= limit: break
+        speed = round(speed * sum(durs) / (limit - 6), 3); print(name, 'too long', round(sum(durs), 1), 's; speed', speed)
+    if sum(durs) > 178: raise SystemExit(f'{name}: {sum(durs):.0f} s is over the Shorts limit; shorten the texts')
+    voice = np.zeros(int(sum(durs) * VSR) + VSR, np.float32); pos = 0.0
+    for a, dd in zip(clips, durs):
+        st = int((pos + 0.5) * VSR); voice[st:st + len(a)] += a; pos += dd
     lst = []
-    for i, (dur, _) in enumerate(scenes):
+    for i, dur in enumerate(durs):
         src, tmp, fin = [os.path.join(work, f's{i:02d}{x}') for x in ('.png', '.tmp.mp4', '.mp4')]
         vf = (f"format=yuv420p,loop=-1:1,trim=duration={dur},"
               f"scale=w='trunc(1080*(1+0.035*t/{dur})/2)*2':h=-2:eval=frame,crop=1080:1920,"
@@ -162,15 +197,15 @@ def render(name, scenes, seed):
                         '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', tmp], check=True)
         os.replace(tmp, fin); lst.append(f"file '{fin}'")
     open(os.path.join(work, 'list.txt'), 'w').write('\n'.join(lst))
-    total = sum(d for d, _ in scenes)
-    wav = os.path.join(work, 'music.wav'); music(wav, total, seed)
+    total = sum(durs)
+    wav = os.path.join(work, 'music.wav'); music(wav, total, seed, voice)
     silent = os.path.join(work, 'video.mp4'); final = os.path.join(OUT, f'{name}.mp4'); tmp = final[:-4] + '.tmp.mp4'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', os.path.join(work, 'list.txt'), '-c', 'copy', silent], check=True)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', silent, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-                    '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', tmp], check=True)
+                    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', tmp], check=True)
     os.replace(tmp, final)
     print(final, round(total, 1), 's')
 
 
-render('panchang', panchang_scenes, 1)
-render('rashifal', rashi_scenes, 2)
+if 'rashifal' not in sys.argv: render('panchang', panchang_scenes, 1)
+if 'panchang' not in sys.argv: render('rashifal', rashi_scenes, 2, speed=1.08)

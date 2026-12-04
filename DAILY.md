@@ -2,6 +2,11 @@
 
 The scheduled task follows this every morning (about 04:40 IST). Everything is in Hindi.
 
+## 0. First run on a fresh machine
+```
+sh setup.sh      # Python packages + the Kokoro Hindi voice model from npm (about 90 MB, about 1 minute)
+```
+
 ## 1. Make the day's data
 ```
 cd <repo>
@@ -16,10 +21,15 @@ Use `out/2026-12-05/content.json` as the model for its shape:
 - `panchang.festivals_hi`: today's `festivals_en` in Hindi. Leave it empty if there are none.
 - `panchang.tip`: one short, practical line for the day (at most 30 words). Base it on the vara, tithi or festival.
   Mention the Rahu Kaal time from data.json.
-- `rashifal.lines[12]`: Mesha to Meena. For each: `text` (18–26 words), `color`, `number`.
+- `rashifal.lines[12]`: Mesha to Meena. For each: `text` (14–20 words: it is spoken, and the whole video must stay under 3 minutes), `color`, `number`.
   - The text must follow that rashi's `moonHouse` and `tone`. You can also use the Saturn and Jupiter houses.
   - Keep it varied from day to day, and don't repeat yesterday's wording (check `out/<yesterday>/content.json`).
   - Be gentle and practical. Make no frightening predictions and no health or money guarantees.
+- Voice-over: `render.py` speaks every scene. The Panchang narration is built from data.json, so the times
+  are exact. The horoscope is spoken as "<rashi> राशि। <text> शुभ रंग …, शुभ अंक …".
+  - Optional `panchang.tip_voice`: a spoken version of the tip, if the written tip reads awkwardly aloud.
+  - Times and numbers in any text are turned into Hindi words automatically (09:35 → सुबह नौ बजकर पैंतीस मिनट).
+  - Write Hindi only: no English words, emoji or abbreviations in text that will be spoken.
 - `yt_title` (under 100 characters, ending with `#shorts`), `yt_desc` (must include https://www.babajyotish.com) and
   `tags`, for both videos.
 - Check every time and name you write against data.json. Never invent a festival.
@@ -27,7 +37,7 @@ Use `out/2026-12-05/content.json` as the model for its shape:
 ## 3. Render
 ```
 python3 render.py DATE --frames   # look at panchang/s01.png and rashifal/s01.png: text must fit inside the cards
-python3 render.py DATE            # writes out/DATE/panchang.mp4 and out/DATE/rashifal.mp4
+python3 render.py DATE            # about 8 minutes (the voice is made here); writes out/DATE/panchang.mp4 and out/DATE/rashifal.mp4
 ```
 If a card overflows, shorten that text and render again.
 
