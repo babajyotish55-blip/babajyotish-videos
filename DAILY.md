@@ -1,0 +1,55 @@
+# Baba ज्योतिष: daily videos runbook
+
+The scheduled task follows this every morning (about 04:40 IST). Everything is in Hindi.
+
+## 1. Make the day's data
+```
+cd <repo>
+node data.js            # today in IST; or: node data.js YYYY-MM-DD
+```
+This writes `out/DATE/data.json`, which holds the Panchang for New Delhi and the Moon's house from each rashi
+(`rashis[i].moonHouse`, `tone`), plus `festivals_en` and `planets_en`. These numbers come from the website's own
+engine (`astro.js`), so they match www.babajyotish.com.
+
+## 2. Write `out/DATE/content.json` (Claude writes this)
+Use `out/2026-12-05/content.json` as the model for its shape:
+- `panchang.festivals_hi`: today's `festivals_en` in Hindi. Leave it empty if there are none.
+- `panchang.tip`: one short, practical line for the day (at most 30 words). Base it on the vara, tithi or festival.
+  Mention the Rahu Kaal time from data.json.
+- `rashifal.lines[12]`: Mesha to Meena. For each: `text` (18–26 words), `color`, `number`.
+  - The text must follow that rashi's `moonHouse` and `tone`. You can also use the Saturn and Jupiter houses.
+  - Keep it varied from day to day, and don't repeat yesterday's wording (check `out/<yesterday>/content.json`).
+  - Be gentle and practical. Make no frightening predictions and no health or money guarantees.
+- `yt_title` (under 100 characters, ending with `#shorts`), `yt_desc` (must include https://www.babajyotish.com) and
+  `tags`, for both videos.
+- Check every time and name you write against data.json. Never invent a festival.
+
+## 3. Render
+```
+python3 render.py DATE --frames   # look at panchang/s01.png and rashifal/s01.png: text must fit inside the cards
+python3 render.py DATE            # writes out/DATE/panchang.mp4 and out/DATE/rashifal.mp4
+```
+If a card overflows, shorten that text and render again.
+
+## 4. Host the files (GitHub release; the URLs are public)
+```
+gh release create DATE out/DATE/panchang.mp4 out/DATE/rashifal.mp4 --title "DATE" --notes "Daily videos"
+git add out/DATE/data.json out/DATE/content.json && git commit -m "Daily videos DATE" && git push
+```
+The URL for each file is `https://github.com/<owner>/<repo>/releases/download/DATE/panchang.mp4` (and the same for
+rashifal.mp4).
+
+## 5. Schedule on YouTube with Metricool
+Use `createScheduledPost` with blogId `8575300`, timezone `Asia/Calcutta`, provider `youtube`, `autoPublish: true`.
+- Panchang: 06:00 IST. Rashifal: 06:30 IST. If that time has already passed, post 10 minutes from now.
+- `youtubeData`: `{title, type: "short", privacy: "public", madeForKids: false, isAiGeneratedContent: false,
+  category: "PEOPLE_BLOGS", tags}`. The videos are text graphics, not realistic synthetic people or events, so
+  YouTube's "altered or synthetic content" flag does not apply.
+- `text` = yt_desc, and `media` = [the release URL].
+
+Afterwards, check `getScheduledPosts` for today. The website's home page picks the new videos up from YouTube by itself
+(`/api/videos/daily`).
+
+## 6. Report
+Send a short message: the two titles, the scheduled times and any problem. If something fails, do not post half a set.
+Report the problem instead.
