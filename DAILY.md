@@ -41,13 +41,14 @@ python3 render.py DATE            # about 8 minutes (the voice is made here); wr
 ```
 If a card overflows, shorten that text and render again.
 
-## 4. Host the files (GitHub release; the URLs are public)
+## 4. Host the files (the `media` branch; its raw URLs are public)
+Release uploads are blocked in Claude sessions, so the MP4s go on an orphan branch `media` that keeps only the last 7 days.
 ```
-gh release create DATE out/DATE/panchang.mp4 out/DATE/rashifal.mp4 --title "DATE" --notes "Daily videos"
-git add out/DATE/data.json out/DATE/content.json && git commit -m "Daily videos DATE" && git push
+sh publish_media.sh DATE        # pushes out/DATE/*.mp4 to the media branch and prints the two URLs
+git add out/DATE/data.json out/DATE/content.json && git commit -m "Daily videos DATE" && git push origin main
 ```
-The URL for each file is `https://github.com/<owner>/<repo>/releases/download/DATE/panchang.mp4` (and the same for
-rashifal.mp4).
+The URLs are `https://raw.githubusercontent.com/babajyotish55-blip/babajyotish-videos/media/DATE/panchang.mp4`
+and the same with `rashifal.mp4`. Metricool copies each file to its own storage as soon as the post is created.
 
 ## 5. Schedule on YouTube with Metricool
 Use `createScheduledPost` with blogId `8575300`, timezone `Asia/Calcutta`, provider `youtube`, `autoPublish: true`.
