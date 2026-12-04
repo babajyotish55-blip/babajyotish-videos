@@ -1,0 +1,296 @@
+{
+ "date": "2026-12-05",
+ "dateHi": "5 दिसंबर 2026",
+ "vara": "शनिवार",
+ "weekNo": 47,
+ "jobs": [
+  {
+   "type": "panchang",
+   "post": "06:00"
+  },
+  {
+   "type": "rashifal",
+   "post": "06:30"
+  },
+  {
+   "type": "choghadiya",
+   "post": "07:00",
+   "data": {
+    "dateHi": "5 दिसंबर 2026",
+    "vara": "शनिवार",
+    "sunrise": "06:59",
+    "sunset": "17:24",
+    "day": [
+     {
+      "name": "काल",
+      "tone": "bad",
+      "from": "06:59",
+      "to": "08:17"
+     },
+     {
+      "name": "शुभ",
+      "tone": "good",
+      "from": "08:17",
+      "to": "09:35"
+     },
+     {
+      "name": "रोग",
+      "tone": "bad",
+      "from": "09:35",
+      "to": "10:53"
+     },
+     {
+      "name": "उद्वेग",
+      "tone": "bad",
+      "from": "10:53",
+      "to": "12:11"
+     },
+     {
+      "name": "चर",
+      "tone": "ok",
+      "from": "12:11",
+      "to": "13:29"
+     },
+     {
+      "name": "लाभ",
+      "tone": "good",
+      "from": "13:29",
+      "to": "14:47"
+     },
+     {
+      "name": "अमृत",
+      "tone": "best",
+      "from": "14:47",
+      "to": "16:05"
+     },
+     {
+      "name": "काल",
+      "tone": "bad",
+      "from": "16:05",
+      "to": "17:24"
+     }
+    ],
+    "night": [
+     {
+      "name": "लाभ",
+      "tone": "good",
+      "from": "17:24",
+      "to": "19:06"
+     },
+     {
+      "name": "उद्वेग",
+      "tone": "bad",
+      "from": "19:06",
+      "to": "20:47"
+     },
+     {
+      "name": "शुभ",
+      "tone": "good",
+      "from": "20:47",
+      "to": "22:29"
+     },
+     {
+      "name": "अमृत",
+      "tone": "best",
+      "from": "22:29",
+      "to": "00:11"
+     },
+     {
+      "name": "चर",
+      "tone": "ok",
+      "from": "00:11",
+      "to": "01:53"
+     },
+     {
+      "name": "रोग",
+      "tone": "bad",
+      "from": "01:53",
+      "to": "03:35"
+     },
+     {
+      "name": "काल",
+      "tone": "bad",
+      "from": "03:35",
+      "to": "05:17"
+     },
+     {
+      "name": "लाभ",
+      "tone": "good",
+      "from": "05:17",
+      "to": "06:59"
+     }
+    ]
+   }
+  },
+  {
+   "type": "faq",
+   "post": "18:00",
+   "data": {
+    "index": 7,
+    "topic": "कुंडली में 18 से कम गुण मिलें तो क्या करें?"
+   }
+  },
+  {
+   "type": "vrat",
+   "post": "19:30",
+   "data": {
+    "dateHi": "6 दिसंबर 2026",
+    "vara": "रविवार",
+    "events": [
+     {
+      "name": "Pradosh Vrat",
+      "kind": "vrat",
+      "desc": "Shiva worship at twilight (Pradosh kaal)."
+     }
+    ],
+    "sunrise": "06:59",
+    "sunset": "17:24",
+    "tithi": [
+     {
+      "name": "कृष्ण त्रयोदशी",
+      "end": {
+       "date": "2026-12-07",
+       "dateHi": "7 दिसंबर 2026",
+       "vara": "सोमवार",
+       "time": "02:24"
+      }
+     },
+     {
+      "name": "कृष्ण चतुर्दशी",
+      "end": {
+       "date": "2026-12-08",
+       "dateHi": "8 दिसंबर 2026",
+       "vara": "मंगलवार",
+       "time": "04:13"
+      }
+     }
+    ],
+    "nakshatra": "स्वाती",
+    "rahukaal": "16:06–17:24",
+    "abhijit": "11:51–12:32"
+   }
+  },
+  {
+   "type": "gochar",
+   "post": "12:00",
+   "data": {
+    "planet": "Rahu",
+    "planetHi": "राहु",
+    "kind": "ingress",
+    "kindHi": "राशि परिवर्तन",
+    "from": "कुंभ",
+    "to": "मकर",
+    "retro": true,
+    "at": {
+     "date": "2026-12-05",
+     "dateHi": "5 दिसंबर 2026",
+     "vara": "शनिवार",
+     "time": "23:34"
+    },
+    "houses": [
+     {
+      "rashi": "मेष",
+      "house": 10
+     },
+     {
+      "rashi": "वृषभ",
+      "house": 9
+     },
+     {
+      "rashi": "मिथुन",
+      "house": 8
+     },
+     {
+      "rashi": "कर्क",
+      "house": 7
+     },
+     {
+      "rashi": "सिंह",
+      "house": 6
+     },
+     {
+      "rashi": "कन्या",
+      "house": 5
+     },
+     {
+      "rashi": "तुला",
+      "house": 4
+     },
+     {
+      "rashi": "वृश्चिक",
+      "house": 3
+     },
+     {
+      "rashi": "धनु",
+      "house": 2
+     },
+     {
+      "rashi": "मकर",
+      "house": 1
+     },
+     {
+      "rashi": "कुंभ",
+      "house": 12
+     },
+     {
+      "rashi": "मीन",
+      "house": 11
+     }
+    ],
+    "ketu": {
+     "to": "कर्क",
+     "houses": [
+      {
+       "rashi": "मेष",
+       "house": 4
+      },
+      {
+       "rashi": "वृषभ",
+       "house": 3
+      },
+      {
+       "rashi": "मिथुन",
+       "house": 2
+      },
+      {
+       "rashi": "कर्क",
+       "house": 1
+      },
+      {
+       "rashi": "सिंह",
+       "house": 12
+      },
+      {
+       "rashi": "कन्या",
+       "house": 11
+      },
+      {
+       "rashi": "तुला",
+       "house": 10
+      },
+      {
+       "rashi": "वृश्चिक",
+       "house": 9
+      },
+      {
+       "rashi": "धनु",
+       "house": 8
+      },
+      {
+       "rashi": "मकर",
+       "house": 7
+      },
+      {
+       "rashi": "कुंभ",
+       "house": 6
+      },
+      {
+       "rashi": "मीन",
+       "house": 5
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

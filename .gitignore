@@ -3,3 +3,7 @@ out/*/rashifal/
 *.mp4
 node_modules/
 tts/
+cache/
+out/*/*/
+!out/*/content/
+out/test/

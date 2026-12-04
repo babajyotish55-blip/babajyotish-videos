@@ -1,66 +1,90 @@
 # Baba ज्योतिष: daily videos runbook
 
-The scheduled task follows this every morning (about 04:40 IST). Everything is in Hindi.
+The scheduled task follows this every morning at about 04:37 IST. Everything on screen and in the voice-over is
+Hindi. The date (DATE) is today's date in IST, written YYYY-MM-DD.
 
-## 0. First run on a fresh machine
+## 0. Setup (fresh machine)
 ```
-sh setup.sh      # Python packages + the Kokoro Hindi voice model from npm (about 90 MB, about 1 minute)
+sh setup.sh          # Python packages + the Kokoro Hindi voice model (from npm), about 1 minute
 ```
 
-## 1. Make the day's data
+## 1. Facts for today
 ```
-cd <repo>
-node data.js            # today in IST; or: node data.js YYYY-MM-DD
+node data.js DATE    # Panchang (New Delhi) and the Moon's house from each rashi → out/DATE/data.json
+node plan.js DATE    # which videos to make today, and the facts for each → out/DATE/plan.json
 ```
-This writes `out/DATE/data.json`, which holds the Panchang for New Delhi and the Moon's house from each rashi
-(`rashis[i].moonHouse`, `tone`), plus `festivals_en` and `planets_en`. These numbers come from the website's own
-engine (`astro.js`), so they match www.babajyotish.com.
+`plan.json` lists `jobs`, each with a `type`, a posting time (`post`) and its facts (`data`).
 
-## 2. Write `out/DATE/content.json` (Claude writes this)
-Use `out/2026-12-05/content.json` as the model for its shape:
-- `panchang.festivals_hi`: today's `festivals_en` in Hindi. Leave it empty if there are none.
-- `panchang.tip`: one short, practical line for the day (at most 30 words). Base it on the vara, tithi or festival.
-  Mention the Rahu Kaal time from data.json.
-- `rashifal.lines[12]`: Mesha to Meena. For each: `text` (14–20 words: it is spoken, and the whole video must stay under 3 minutes), `color`, `number`.
-  - The text must follow that rashi's `moonHouse` and `tone`. You can also use the Saturn and Jupiter houses.
-  - Keep it varied from day to day, and don't repeat yesterday's wording (check `out/<yesterday>/content.json`).
-  - Be gentle and practical. Make no frightening predictions and no health or money guarantees.
-- Voice-over: `render.py` speaks every scene. The Panchang narration is built from data.json, so the times
-  are exact. The horoscope is spoken as "<rashi> राशि। <text> शुभ रंग …, शुभ अंक …".
-  - Optional `panchang.tip_voice`: a spoken version of the tip, if the written tip reads awkwardly aloud.
-  - Times and numbers in any text are turned into Hindi words automatically (09:35 → सुबह नौ बजकर पैंतीस मिनट).
-  - Write Hindi only: no English words, emoji or abbreviations in text that will be spoken.
-- `yt_title` (under 100 characters, ending with `#shorts`), `yt_desc` (must include https://www.babajyotish.com) and
-  `tags`, for both videos.
-- Check every time and name you write against data.json. Never invent a festival.
+| type | when | look |
+|---|---|---|
+| panchang | daily 06:00 | dawn over a riverside temple |
+| rashifal | daily 06:30 | deep space with the Moon |
+| choghadiya | daily 07:00 | velvet with a brass astrolabe |
+| weekly | Sunday 07:30 | deep space with Jupiter |
+| learn / nakshatra / numerology / mantra / remedy / faq | Mon–Sat 18:00 | parchment / Moon / sacred geometry / temple / garden / parchment |
+| vrat | 19:30, the evening before a vrat or festival | diyas and marigolds |
+| festival | 12:00, 3 days before a major festival | diyas and marigolds |
+| gochar | 12:00, when a planet changes sign or turns retrograde/direct (today 12:00 to tomorrow 12:00) | deep space with that planet |
+| eclipse | 12:30, 3 days before | eclipse corona |
 
-## 3. Render
-```
-python3 render.py DATE --frames   # look at panchang/s01.png and rashifal/s01.png: text must fit inside the cards
-python3 render.py DATE            # about 8 minutes (the voice is made here); writes out/DATE/panchang.mp4 and out/DATE/rashifal.mp4
-```
-If a card overflows, shorten that text and render again.
+## 2. Write the text: `out/DATE/content/<type>.json`, one file per job
+Use the file of the same name in `examples/` as the model for its fields; every field shown there is needed.
+- **Hindi only**, in simple everyday words. No English words, emoji or abbreviations in anything that will be spoken.
+  - Times and numbers are turned into Hindi words automatically (09:35 → सुबह नौ बजकर पैंतीस मिनट).
+  - Where a field has a `_voice` partner (`tip_voice`, `timing_voice`, `muhurat_voice`, `night_voice`), the `_voice`
+    text is what is spoken. Use it when the written text contains a web address or reads awkwardly aloud.
+- **Every fact comes from `data.json` or `plan.json`**: dates, times, tithi, nakshatra, signs, houses, the festival
+  name. Never invent a festival, a time or a mantra.
+  - Mantra texts come from `topics.json` only.
+  - Translate festival names into their usual Hindi names (e.g. "Pradosh Vrat" on a Sunday → "रवि प्रदोष व्रत").
+- **Lengths** (they are spoken, and every video must stay under 3 minutes):
+  - rashifal lines: 14–20 words
+  - weekly and gochar lines: 12–18 words
+  - other paragraphs: 20–40 words
+  - list items: up to 14 words each, 3–5 items
+- **Tone:** gentle, practical and hopeful. No frightening predictions and no guarantees about health or money. For
+  remedies, add "kundli dekhkar" advice where a gemstone or a big step is involved.
+- **Hooks:** each video starts with a `hook` line that tells the viewer in one breath why to watch.
+- **Rashifal and gochar:** follow `rashis[i].moonHouse` and `tone` (rashifal) or `data.houses` (gochar) for each rashi.
+- **No repetition:** don't repeat yesterday's wording. Check `out/<yesterday>/content/`.
+- **YouTube text:** `yt_title` must be under 100 characters, include the date where it applies and end with `#shorts`.
+  `yt_desc` is 1–3 sentences. `tags` has 5–9 entries. The category line, share line and website link are added
+  automatically.
 
-## 4. Host the files (the `media` branch; its raw URLs are public)
-Release uploads are blocked in Claude sessions, so the MP4s go on an orphan branch `media` that keeps only the last 7 days.
+Then run `python3 make.py DATE --check`; it must say `missing: none`.
+
+## 3. Check the look, then render
 ```
-sh publish_media.sh DATE        # pushes out/DATE/*.mp4 to the media branch and prints the two URLs
-git add out/DATE/data.json out/DATE/content.json && git commit -m "Daily videos DATE" && git push origin main
+python3 make.py DATE --frames     # writes out/DATE/<type>/prev_*.jpg
 ```
-The URLs are `https://raw.githubusercontent.com/babajyotish55-blip/babajyotish-videos/media/DATE/panchang.mp4`
-and the same with `rashifal.mp4`. Metricool copies each file to its own storage as soon as the post is created.
+Look at a few previews (Read the JPGs). The text must fit inside its card and nothing may overlap. If something is
+too long, shorten it in the content file and run `--frames` again.
+```
+python3 make.py DATE              # renders every video (about 4 minutes each) and writes out/DATE/posts.json
+```
+Render the morning videos first (`python3 make.py DATE panchang rashifal choghadiya`), then the rest. If a video
+fails, fix it and render just that type again.
+
+## 4. Host the files
+```
+sh publish_media.sh DATE          # pushes out/DATE/*.mp4 to the `media` branch (last 7 days kept) and prints the URLs
+git add out/DATE && git commit -m "Videos DATE" && git push origin main
+```
+File URL: `https://raw.githubusercontent.com/babajyotish55-blip/babajyotish-videos/media/DATE/<type>.mp4`
 
 ## 5. Schedule on YouTube with Metricool
-Use `createScheduledPost` with blogId `8575300`, timezone `Asia/Calcutta`, provider `youtube`, `autoPublish: true`.
-- Panchang: 06:00 IST. Rashifal: 06:30 IST. If that time has already passed, post 10 minutes from now.
+Make one `createScheduledPost` per entry in `out/DATE/posts.json`:
+- blogId `8575300`, timezone `Asia/Calcutta`, provider `youtube`, `autoPublish: true`.
+- date: the entry's `time` today. If that time has already passed, use 10 minutes from now.
+- `text` = description, `media` = [the file URL].
 - `youtubeData`: `{title, type: "short", privacy: "public", madeForKids: false, isAiGeneratedContent: false,
-  category: "PEOPLE_BLOGS", tags}`. The videos are text graphics, not realistic synthetic people or events, so
-  YouTube's "altered or synthetic content" flag does not apply.
-- `text` = yt_desc, and `media` = [the release URL].
+  category: "PEOPLE_BLOGS", tags}`.
+  - The videos are graphics and text, not realistic people or events, so YouTube's "altered or synthetic content"
+    flag does not apply.
 
-Afterwards, check `getScheduledPosts` for today. The website's home page picks the new videos up from YouTube by itself
-(`/api/videos/daily`).
+First call `getScheduledPosts` for today (extendedRange true). If a post with the same title already exists, skip
+it. The website picks up new videos and sorts them into playlists by itself.
 
 ## 6. Report
-Send a short message: the two titles, the scheduled times and any problem. If something fails, do not post half a set.
-Report the problem instead.
+Send a short message listing each video with its title, its time and anything that went wrong. If a video fails to
+render, post the others and say which one failed and why.

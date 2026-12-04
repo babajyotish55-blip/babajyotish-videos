@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Make today's videos.
+  python3 make.py DATE --check           list the content files still missing
+  python3 make.py DATE --frames [TYPE]   draw preview pictures (out/DATE/<type>/prev_*.jpg) to check the text fits
+  python3 make.py DATE [TYPE ...]        render the videos and write out/DATE/posts.json
+Needs out/DATE/plan.json (node plan.js), out/DATE/data.json (node data.js) and out/DATE/content/<type>.json."""
+import json, os, sys, zlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from engine.video import build
+from engine.builders import BUILDERS, CATEGORY
+from voice import say, SR as VSR
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DATE = sys.argv[1]; args = sys.argv[2:]
+OUT = os.path.join(ROOT, 'out', DATE)
+plan = json.load(open(os.path.join(OUT, 'plan.json'), encoding='utf-8'))
+D = json.load(open(os.path.join(OUT, 'data.json'), encoding='utf-8'))
+only = [a for a in args if not a.startswith('--')]
+jobs = [j for j in plan['jobs'] if not only or j['type'] in only]
+hash_ = lambda s: zlib.crc32(s.encode())
+import builtins; builtins.hash = lambda s: hash_(str(s))   # stable art seeds across runs
+
+def content(t):
+    p = os.path.join(OUT, 'content', f'{t}.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else None
+
+if '--check' in args:
+    miss = [j['type'] for j in jobs if content(j['type']) is None]
+    print('missing:', ' '.join(miss) if miss else 'none'); sys.exit(1 if miss else 0)
+
+posts = []
+pf = os.path.join(OUT, 'posts.json')
+if os.path.exists(pf): posts = [p for p in json.load(open(pf, encoding='utf-8')) if p['type'] not in [j['type'] for j in jobs]]
+for j in jobs:
+    t = j['type']; C = content(t)
+    if C is None: print('skip (no content):', t); continue
+    spec = BUILDERS[t](j, D, C)
+    work = os.path.join(OUT, t); out = os.path.join(OUT, f'{t}.mp4')
+    if '--frames' in args:
+        build(spec, out, work, say, VSR, frames_only=True); print('frames:', work); continue
+    secs = build(spec, out, work, say, VSR, speed=spec.get('speed', 1.0))
+    desc = C['yt_desc'].rstrip() + f"\n\nशेयर करें: WhatsApp · Facebook · Instagram\nमुफ़्त कुंडली, पंचांग और राशिफल: https://www.babajyotish.com\n\nश्रेणी: {CATEGORY[t]}"
+    posts.append(dict(type=t, time=j['post'], title=C['yt_title'][:100], description=desc[:4900], tags=C.get('tags', [])[:15], file=f'{t}.mp4', seconds=secs))
+    print(f'{t}: {secs} s → {out}')
+if '--frames' not in args:
+    json.dump(sorted(posts, key=lambda p: p['time']), open(pf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('posts:', pf)

@@ -1,0 +1,223 @@
+{
+ "date": "2027-10-26",
+ "dateHi": "26 अक्टूबर 2027",
+ "vara": "मंगलवार",
+ "weekNo": 94,
+ "jobs": [
+  {
+   "type": "panchang",
+   "post": "06:00"
+  },
+  {
+   "type": "rashifal",
+   "post": "06:30"
+  },
+  {
+   "type": "choghadiya",
+   "post": "07:00",
+   "data": {
+    "dateHi": "26 अक्टूबर 2027",
+    "vara": "मंगलवार",
+    "sunrise": "06:28",
+    "sunset": "17:41",
+    "day": [
+     {
+      "name": "रोग",
+      "tone": "bad",
+      "from": "06:28",
+      "to": "07:52"
+     },
+     {
+      "name": "उद्वेग",
+      "tone": "bad",
+      "from": "07:52",
+      "to": "09:16"
+     },
+     {
+      "name": "चर",
+      "tone": "ok",
+      "from": "09:16",
+      "to": "10:40"
+     },
+     {
+      "name": "लाभ",
+      "tone": "good",
+      "from": "10:40",
+      "to": "12:05"
+     },
+     {
+      "name": "अमृत",
+      "tone": "best",
+      "from": "12:05",
+      "to": "13:29"
+     },
+     {
+      "name": "काल",
+      "tone": "bad",
+      "from": "13:29",
+      "to": "14:53"
+     },
+     {
+      "name": "शुभ",
+      "tone": "good",
+      "from": "14:53",
+      "to": "16:17"
+     },
+     {
+      "name": "रोग",
+      "tone": "bad",
+      "from": "16:17",
+      "to": "17:41"
+     }
+    ],
+    "night": [
+     {
+      "name": "काल",
+      "tone": "bad",
+      "from": "17:41",
+      "to": "19:17"
+     },
+     {
+      "name": "लाभ",
+      "tone": "good",
+      "from": "19:17",
+      "to": "20:53"
+     },
+     {
+      "name": "उद्वेग",
+      "tone": "bad",
+      "from": "20:53",
+      "to": "22:29"
+     },
+     {
+      "name": "शुभ",
+      "tone": "good",
+      "from": "22:29",
+      "to": "00:05"
+     },
+     {
+      "name": "अमृत",
+      "tone": "best",
+      "from": "00:05",
+      "to": "01:41"
+     },
+     {
+      "name": "चर",
+      "tone": "ok",
+      "from": "01:41",
+      "to": "03:17"
+     },
+     {
+      "name": "रोग",
+      "tone": "bad",
+      "from": "03:17",
+      "to": "04:53"
+     },
+     {
+      "name": "काल",
+      "tone": "bad",
+      "from": "04:53",
+      "to": "06:29"
+     }
+    ]
+   }
+  },
+  {
+   "type": "nakshatra",
+   "post": "18:00",
+   "data": {
+    "index": 13,
+    "topic": {
+     "name": "चित्रा",
+     "lord": "मंगल",
+     "deity": "विश्वकर्मा",
+     "symbol": "चमकता मोती",
+     "rashi": "कन्या-तुला",
+     "gana": "राक्षस"
+    }
+   }
+  },
+  {
+   "type": "vrat",
+   "post": "19:30",
+   "data": {
+    "dateHi": "27 अक्टूबर 2027",
+    "vara": "बुधवार",
+    "events": [
+     {
+      "name": "Pradosh Vrat",
+      "kind": "vrat",
+      "desc": "Shiva worship at twilight (Pradosh kaal)."
+     },
+     {
+      "name": "Dhanteras",
+      "kind": "festival",
+      "desc": "Dhanvantari and Lakshmi puja; buying metal is auspicious."
+     }
+    ],
+    "sunrise": "06:29",
+    "sunset": "17:40",
+    "tithi": [
+     {
+      "name": "कृष्ण त्रयोदशी",
+      "end": {
+       "date": "2027-10-27",
+       "dateHi": "27 अक्टूबर 2027",
+       "vara": "बुधवार",
+       "time": "22:50"
+      }
+     },
+     {
+      "name": "कृष्ण चतुर्दशी",
+      "end": {
+       "date": "2027-10-28",
+       "dateHi": "28 अक्टूबर 2027",
+       "vara": "गुरुवार",
+       "time": "20:47"
+      }
+     }
+    ],
+    "nakshatra": "उत्तरा फाल्गुनी",
+    "rahukaal": "12:04–13:28",
+    "abhijit": "11:42–12:27"
+   }
+  },
+  {
+   "type": "festival",
+   "post": "12:00",
+   "data": {
+    "dateHi": "29 अक्टूबर 2027",
+    "vara": "शुक्रवार",
+    "events": [
+     {
+      "name": "Diwali (Lakshmi Puja)",
+      "kind": "festival",
+      "desc": "Festival of lights; Lakshmi puja in the Pradosh kaal."
+     }
+    ],
+    "tithi": [
+     {
+      "name": "कृष्ण अमावस्या",
+      "end": {
+       "date": "2027-10-29",
+       "dateHi": "29 अक्टूबर 2027",
+       "vara": "शुक्रवार",
+       "time": "19:04"
+      }
+     },
+     {
+      "name": "शुक्ल प्रतिपदा",
+      "end": {
+       "date": "2027-10-30",
+       "dateHi": "30 अक्टूबर 2027",
+       "vara": "शनिवार",
+       "time": "17:50"
+      }
+     }
+    ],
+    "sunrise": "06:30",
+    "sunset": "17:38"
+   }
+  }
+ ]
+}
