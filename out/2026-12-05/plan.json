@@ -292,5 +292,10 @@
     }
    }
   }
- ]
+ ],
+ "blog": {
+  "publish": "09:00",
+  "basedOn": "gochar",
+  "slugHint": "gochar-2026-12-05"
+ }
 }

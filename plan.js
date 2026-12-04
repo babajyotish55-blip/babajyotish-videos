@@ -89,7 +89,11 @@ for (const e of ecl) {
     visibleDelhi: e.kind === 'Lunar' ? night : (night ? false : null), sign: RASHI_HI[A.signOf(A.sidereal(e.jd).Moon)], nakshatra: NAK_HI[A.nakOf(A.sidereal(e.jd).Moon).index] } });
 }
 
-const plan = { date: DATE, dateHi: hiDate(Y, M, D), vara: VARA[wd], weekNo, jobs };
+// 8) one article a day, on the most interesting subject of the day
+const PRI = ['festival', 'gochar', 'eclipse', 'vrat', 'weekly', 'learn', 'nakshatra', 'numerology', 'mantra', 'remedy', 'faq'];
+const basis = PRI.map((t) => jobs.find((j) => j.type === t)).find(Boolean) || jobs.find((j) => j.type === 'panchang');
+const blog = { publish: '09:00', basedOn: basis.type, slugHint: `${basis.type}-${DATE}` };
+const plan = { date: DATE, dateHi: hiDate(Y, M, D), vara: VARA[wd], weekNo, jobs, blog };
 const dir = path.join(__dirname, 'out', DATE); fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'plan.json'), JSON.stringify(plan, null, 1));
 console.log(JSON.stringify({ date: DATE, jobs: jobs.map((j) => `${j.post} ${j.type}${j.data && j.data.topic ? ' · ' + (j.data.topic.title || j.data.topic) : ''}${j.data && j.data.planet ? ' · ' + j.data.planet + ' ' + j.data.kind : ''}${j.data && j.data.events ? ' · ' + j.data.events.map((e) => e.name).join(', ') : ''}`) }, null, 1));

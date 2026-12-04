@@ -85,6 +85,30 @@ Make one `createScheduledPost` per entry in `out/DATE/posts.json`:
 First call `getScheduledPosts` for today (extendedRange true). If a post with the same title already exists, skip
 it. The website picks up new videos and sorts them into playlists by itself.
 
-## 6. Report
-Send a short message listing each video with its title, its time and anything that went wrong. If a video fails to
+## 6. Today's article (one a day, published on the website at 09:00 IST)
+`plan.json` → `blog.basedOn` names the subject: the day's most important video (festival, gochar, eclipse or vrat
+first, then the evening series topic, the weekly rashifal on Sundays, or the Panchang).
+
+Write `out/DATE/content/blog.json`, using `examples/blog.json` as the model:
+- **Length and style:** 600–1000 words of helpful Hindi in Markdown. Use `##` headings, lists and **bold**. No HTML
+  and no images in the body. Make it richer than the video: background, meaning, step-by-step guidance and simple
+  remedies, with the same facts from data.json and plan.json.
+- **slug:** lowercase English words joined by `-`, unique, with the year (e.g. `ravi-pradosh-vrat-2026-12-06`).
+- **title, kicker, excerpt, meta_description, share_tagline, category, tags:**
+  - title: up to 160 characters
+  - excerpt: up to 320 characters
+  - meta_description: up to 170 characters
+  - category: one English word such as Festivals, Transits, Panchang, Learn, Remedies, Mantra, Numerology or Horoscope
+- **Links:** end with a short "अपनी कुंडली में देखें" section linking to the site, e.g. `[मुफ़्त जन्म कुंडली](/kundli)`,
+  `[पंचांग](/panchang)` or `[राशिफल](/horoscope)`.
+- **Same rules as the videos:** no invented facts, gentle tone, no guarantees.
+```
+python3 blog.py DATE        # draws the cover (same painted style as the video), writes inbox/ and inbox/index.json
+git add inbox && git commit -m "Article DATE" && git push origin main
+```
+Look at the cover (Read the JPG in inbox/covers/). The website imports the article at 09:00 IST, publishes it, and
+sends a phone notification. It also notifies people about every new video by itself.
+
+## 7. Report
+Send a short message listing each video with its title and time, the article's title, and anything that went wrong. If a video fails to
 render, post the others and say which one failed and why.
