@@ -72,18 +72,30 @@ git add out/DATE && git commit -m "Videos DATE" && git push origin main
 ```
 File URL: `https://raw.githubusercontent.com/babajyotish55-blip/babajyotish-videos/media/DATE/<type>.mp4`
 
-## 5. Schedule on YouTube with Metricool
-Make one `createScheduledPost` per entry in `out/DATE/posts.json`:
-- blogId `8575300`, timezone `Asia/Calcutta`, provider `youtube`, `autoPublish: true`.
-- date: the entry's `time` today. If that time has already passed, use 10 minutes from now.
-- `text` = description, `media` = [the file URL].
-- `youtubeData`: `{title, type: "short", privacy: "public", madeForKids: false, isAiGeneratedContent: false,
-  category: "PEOPLE_BLOGS", tags}`.
-  - The videos are graphics and text, not realistic people or events, so YouTube's "altered or synthetic content"
-    flag does not apply.
+## 5. Schedule with Metricool (YouTube, plus Facebook and Instagram when connected)
+First call `getBrandSettings`. Under `networksData`:
+- `youtubeData`: post to YouTube.
+- `facebookData` (a Facebook Page) and/or `instagramData` (an Instagram professional account): also post there.
 
-First call `getScheduledPosts` for today (extendedRange true). If a post with the same title already exists, skip
-it. The website picks up new videos and sorts them into playlists by itself.
+Make **one `createScheduledPost` per entry in `out/DATE/posts.json`**, with every connected network in `providers`:
+- **Common settings:**
+  - blogId `8575300`, timezone `Asia/Calcutta`, `autoPublish: true`
+  - date: the entry's `time` today; if that time has already passed, use 10 minutes from now
+  - `text` = the entry's `description`, `media` = [the file URL]
+- **YouTube:** `youtubeData`: `{title, type: "short", privacy: "public", madeForKids: false, isAiGeneratedContent: false,
+  category: "PEOPLE_BLOGS", tags}`.
+- **Facebook:** `facebookData`: `{type: "REEL"}` if the entry's `seconds` ≤ 90; otherwise
+  `{type: "POST", title: <the title without #shorts>}`, because Facebook Reels must be 90 seconds or shorter.
+- **Instagram:** `instagramData`: `{type: "REEL", showReelOnFeed: true, isAiGenerated: false}`. Instagram links are not
+  clickable, so the description already says to look for the link in the bio.
+- **AI labels:** the videos are graphics and text, not realistic people or events, so the AI / "altered or synthetic
+  content" labels do not apply.
+- **Duplicates:** first call `getScheduledPosts` for today (extendedRange true). If a post with the same YouTube title
+  already exists, skip it.
+- **If a network rejects the post** (e.g. Instagram is not a professional account), schedule it again without that
+  network and say so in the report.
+
+The website picks up new YouTube videos and sorts them into playlists by itself.
 
 ## 6. Today's article (one a day, published on the website at 09:00 IST)
 `plan.json` → `blog.basedOn` names the subject: the day's most important video (festival, gochar, eclipse or vrat
@@ -108,6 +120,14 @@ git add inbox && git commit -m "Article DATE" && git push origin main
 ```
 Look at the cover (Read the JPG in inbox/covers/). The website imports the article at 09:00 IST, publishes it, and
 sends a phone notification. It also notifies people about every new video by itself.
+
+**Share the article on Facebook and Instagram** (only the networks connected in Metricool; skip if none): one
+`createScheduledPost` at **09:15** today with providers facebook and/or instagram:
+- `media`: [the cover's URL,
+  `https://raw.githubusercontent.com/babajyotish55-blip/babajyotish-videos/main/inbox/covers/<the cover file name>`]
+- `text`: the title, a blank line, the excerpt, a blank line, `पूरा लेख पढ़ें: https://www.babajyotish.com/blog/<slug>`, then
+  3–5 Hindi hashtags. For Instagram add the line `🔗 लिंक बायो में`.
+- `facebookData`: `{type: "POST"}`; `instagramData`: `{type: "POST", isAiGenerated: false}`.
 
 ## 7. Report
 Send a short message listing each video with its title and time, the article's title, and anything that went wrong. If a video fails to
