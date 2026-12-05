@@ -15,11 +15,15 @@ node plan.js DATE    # which videos to make today, and the facts for each → ou
 ```
 `plan.json` lists `jobs`, each with a `type`, a posting time (`post`) and its facts (`data`).
 
+Every video has an animated **3D world** behind the Hindi text (engine/three/world.js, about 4 minutes per
+minute of video). If the 3D step fails, the engine falls back to the painted background by itself; to force the
+painted look, run with `BJ_3D=0`.
+
 | type | when | look |
 |---|---|---|
-| panchang | daily 06:00 | dawn over a riverside temple |
-| rashifal | daily 06:30 | deep space with the Moon |
-| choghadiya | daily 07:00 | velvet with a brass astrolabe |
+| panchang | daily 06:00 | 3D sunrise over riverside temples |
+| rashifal | daily 06:30 | 3D Navagraha around the Sun, flying to the Moon |
+| choghadiya | daily 07:00 | 3D turning brass astrolabe |
 | weekly | Sunday 07:30 | deep space with Jupiter |
 | learn / nakshatra / numerology / mantra / remedy / faq | Mon–Sat 18:00 | parchment / Moon / sacred geometry / temple / garden / parchment |
 | vrat | 19:30, the evening before a vrat or festival | diyas and marigolds |
@@ -60,7 +64,7 @@ python3 make.py DATE --frames     # writes out/DATE/<type>/prev_*.jpg
 Look at a few previews (Read the JPGs). The text must fit inside its card and nothing may overlap. If something is
 too long, shorten it in the content file and run `--frames` again.
 ```
-python3 make.py DATE              # renders every video (about 4 minutes each) and writes out/DATE/posts.json
+python3 make.py DATE              # renders every video (about 6–8 minutes per minute of video) and writes out/DATE/posts.json
 ```
 Render the morning videos first (`python3 make.py DATE panchang rashifal choghadiya`), then the rest. If a video
 fails, fix it and render just that type again.

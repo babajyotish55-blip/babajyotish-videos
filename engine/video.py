@@ -7,6 +7,8 @@ import os, json, base64, subprocess, html, math, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from playwright.sync_api import sync_playwright
+from engine.three.render3d import render3d
+USE_3D = os.environ.get('BJ_3D', '1') != '0'   # set BJ_3D=0 to use the painted backgrounds only
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, 'assets')
@@ -35,10 +37,10 @@ FONTS = (f"@font-face{{font-family:Mukta;src:url({A}/Mukta-Devanagari-Regular.wo
 THEMES = {
     # ink: text colour; card: card background; line: card border; acc: accent; head/body fonts
     'dawn':      dict(ink='#fff6e8', soft='#ffe2bf', acc='#ffb347', acc2='#ff7a59', card='rgba(32,12,40,.62)', line='rgba(255,196,120,.55)', head='Yatra One', body='Mukta', kick='#ffd08a', wheel=None, particles='dust', music='tanpura'),
-    'cosmos':    dict(ink='#f3f0ff', soft='#cfc8ff', acc='#ffd479', acc2='#9b8cff', card='rgba(10,8,30,.58)', line='rgba(170,160,255,.45)', head='Rozha One', body='Mukta', kick='#b9b0ff', wheel='zodiac', particles='stars', music='cosmic'),
-    'diya':      dict(ink='#fff3df', soft='#ffd9a8', acc='#ffb627', acc2='#ff6b35', card='rgba(45,8,6,.62)', line='rgba(255,182,72,.6)', head='Amita', body='Mukta', kick='#ffc76b', wheel='mandala', particles='embers', music='bells'),
+    'cosmos':    dict(ink='#f3f0ff', soft='#cfc8ff', acc='#ffd479', acc2='#9b8cff', card='rgba(10,8,30,.72)', line='rgba(170,160,255,.45)', head='Rozha One', body='Mukta', kick='#b9b0ff', wheel='zodiac', particles='stars', music='cosmic'),
+    'diya':      dict(ink='#fff3df', soft='#ffd9a8', acc='#ffb627', acc2='#ff6b35', card='rgba(45,8,6,.74)', line='rgba(255,182,72,.6)', head='Amita', body='Mukta', kick='#ffc76b', wheel='mandala', particles='embers', music='bells'),
     'temple':    dict(ink='#fbf1de', soft='#ead2a8', acc='#e8b54a', acc2='#c7742d', card='rgba(26,16,8,.66)', line='rgba(232,181,74,.55)', head='Tiro Devanagari Hindi', body='Tiro Devanagari Hindi', kick='#e8c983', wheel=None, particles='dust', music='bells'),
-    'brass':     dict(ink='#f6f1e1', soft='#d9e7df', acc='#f0c75e', acc2='#4fd1b5', card='rgba(2,30,30,.6)', line='rgba(240,199,94,.55)', head='Khand', body='Mukta', kick='#f0c75e', wheel='astrolabe', wheel_alpha=0.38, wheel_size=1250, particles='dust', music='santoor'),
+    'brass':     dict(ink='#f6f1e1', soft='#d9e7df', acc='#f0c75e', acc2='#4fd1b5', card='rgba(2,26,26,.82)', line='rgba(240,199,94,.55)', head='Khand', body='Mukta', kick='#f0c75e', wheel='astrolabe', wheel_alpha=0.38, wheel_size=1250, particles='dust', music='santoor'),
     'geometry':  dict(ink='#eef2ff', soft='#c9d4ff', acc='#ffd27a', acc2='#7aa2ff', card='rgba(6,12,40,.6)', line='rgba(255,210,122,.5)', head='Martel', body='Mukta', kick='#ffd27a', wheel='flower', particles='sparkle', music='cosmic'),
     'parchment': dict(ink='#3b2412', soft='#6b4a2c', acc='#9c3d10', acc2='#1f5f7a', card='rgba(255,248,230,.72)', line='rgba(120,70,30,.45)', head='Eczar', body='Martel', kick='#8a4a1c', wheel=None, particles='none', music='santoor', light=True),
     'garden':    dict(ink='#14301a', soft='#2c5a33', acc='#b4521a', acc2='#2f7d4a', card='rgba(255,255,240,.78)', line='rgba(47,125,74,.45)', head='Laila', body='Mukta', kick='#2f7d4a', wheel=None, particles='dust', music='santoor', light=True),
@@ -74,8 +76,8 @@ body{{font-family:'{th['body']}',Mukta,sans-serif;color:{th['ink']};position:rel
 .foot{{position:absolute;bottom:318px;left:0;right:0;text-align:center;font-size:34px;color:{th['kick']};font-weight:600;letter-spacing:.5px;text-shadow:0 2px 10px rgba(0,0,0,{'.1' if light else '.6'})}}
 .main{{position:absolute;left:72px;right:72px;top:290px;bottom:400px;display:flex;flex-direction:column;justify-content:center;gap:30px;transform-origin:50% 50%}}
 .kick{{font-size:42px;text-align:center;color:{th['kick']};font-weight:600;letter-spacing:.5px;text-shadow:0 2px 12px rgba(0,0,0,{'.15' if light else '.75'})}}
-h1{{font-family:'{th['head']}',Mukta;font-weight:400;font-size:132px;line-height:1.12;text-align:center;color:{th['ink']};text-shadow:0 6px 40px rgba(0,0,0,{'.15' if light else '.55'}),0 0 60px {th['acc']}55}}
-h2{{font-family:'{th['head']}',Mukta;font-weight:400;font-size:76px;line-height:1.18;text-align:center;color:{th['acc'] if not light else th['acc']}}}
+h1{{font-family:'{th['head']}',Mukta;font-weight:400;font-size:132px;line-height:1.12;text-align:center;color:{th['ink']};text-shadow:{'0 0 16px rgba(255,255,255,.95),0 0 40px rgba(255,255,255,.8)' if light else '0 6px 40px rgba(0,0,0,.7),0 0 60px ' + th['acc'] + '55'}}}
+h2{{font-family:'{th['head']}',Mukta;font-weight:400;font-size:76px;line-height:1.18;text-align:center;color:{th['acc']};text-shadow:{'0 0 14px rgba(255,255,255,.95),0 0 30px rgba(255,255,255,.8)' if light else '0 3px 18px rgba(0,0,0,.85),0 0 30px rgba(0,0,0,.5)'}}}
 .sub{{font-size:48px;text-align:center;color:{th['soft']};line-height:1.35;text-shadow:0 2px 12px rgba(0,0,0,{'.15' if light else '.75'})}}
 .chip{{align-self:center;display:inline-flex;gap:14px;align-items:center;font-size:40px;font-weight:600;padding:12px 34px;border-radius:99px;background:{th['acc']};color:{'#fff' if light else '#22140a'}}}
 .card{{background:{th['card']};border:2px solid {th['line']};border-radius:34px;padding:30px 40px;backdrop-filter:blur(6px);box-shadow:0 20px 60px rgba(0,0,0,{'.12' if light else '.35'})}}
@@ -269,11 +271,16 @@ def build(spec, out_path, work, say, VSR, speed=1.0, limit=170, frames_only=Fals
                 pg.evaluate('document.querySelectorAll(".g").forEach(x=>x.style.visibility="visible")')
                 pg.screenshot(path=os.path.join(work, f'prev_{i:02d}.png'), omit_background=True)
         b.close()
+    world = (spec['theme'], {k: v for k, v in dict(spec.get('art', {})).items() if k in ('planet', 'eclipse', 'hue', 'seed')})
     if frames_only:
-        bg = Image.open(os.path.join(work, 'bg.jpg')).convert('RGBA')
+        bgp = os.path.join(work, 'bg.jpg')
+        if USE_3D:
+            try: render3d(world[0], world[1], 60, os.path.join(work, 'w3d'), stills=[12]); bgp = os.path.join(work, 'w3d_0.jpg')
+            except Exception as ex: print('3D preview failed, painted background:', ex)
+        bg = Image.open(bgp).convert('RGB').resize((W, H), Image.LANCZOS).convert('RGBA')
         for i in range(len(scenes)):
             fg = Image.open(os.path.join(work, f'prev_{i:02d}.png')); im = bg.copy()
-            if os.path.exists(os.path.join(work, 'wheel.png')):
+            if bgp.endswith('bg.jpg') and os.path.exists(os.path.join(work, 'wheel.png')):
                 wl = Image.open(os.path.join(work, 'wheel.png')); wl.putalpha(wl.getchannel('A').point(lambda v: int(v * th.get('wheel_alpha', 0.75)))); im.alpha_composite(wl, ((W - wl.width) // 2, int(H * 0.5 - wl.height / 2)))
             im.alpha_composite(fg); im.convert('RGB').save(os.path.join(work, f'prev_{i:02d}.jpg'), quality=88)
         return None
@@ -292,28 +299,33 @@ def build(spec, out_path, work, say, VSR, speed=1.0, limit=170, frames_only=Fals
     part = os.path.join(cache, f'particles-{pk}.mov') if pk != 'none' else None
     if part and not os.path.exists(part): particles(part, pk, 7)
     has_wheel = os.path.exists(os.path.join(work, 'wheel.png'))
-    # 4) one continuous background pass (drifting art + turning wheel + particles), then one file per scene
-    base = os.path.join(work, 'base.mp4'); tmpb = base[:-4] + '.tmp.mp4'
-    BW, BH = 720, 1280   # the soft, moving background is drawn at 720p and scaled up under the sharp text
-    Image.open(os.path.join(work, 'bg.jpg')).resize((BW, BH), Image.LANCZOS).save(os.path.join(work, 'bg720.jpg'), quality=95)
-    inp = ['-loop', '1', '-framerate', str(FPS), '-t', f'{T:.2f}', '-i', os.path.join(work, 'bg720.jpg')]
-    fc = [f"[0:v]scale=w='trunc({BW}*(1.10+0.07*t/{T:.3f})/2)*2':h=-2:eval=frame:flags=bilinear,crop={BW}:{BH}:x='(iw-{BW})/2+19*sin(t/6)':y='(ih-{BH})/2+13*cos(t/8)'[v0]"]
-    last, k = 'v0', 1
-    if has_wheel:  # the wheel turns very slowly, so 10 pictures a second are drawn here and reused
-        wl = Image.open(os.path.join(work, 'wheel.png')).convert('RGBA'); wl = wl.resize((wl.width * 2 // 3, wl.height * 2 // 3), Image.LANCZOS)
-        a = th.get('wheel_alpha', 0.75); wl.putalpha(wl.getchannel('A').point(lambda v: int(v * a)))
-        wmov = os.path.join(work, 'wheel.mov'); pw = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{wl.width}x{wl.height}', '-r', '10', '-i', '-', '-c:v', 'qtrle', wmov], stdin=subprocess.PIPE)
-        for f in range(int(T * 10) + 2): pw.stdin.write(wl.rotate(-math.degrees(f / 10 * 0.035), resample=Image.BILINEAR).tobytes())
-        pw.stdin.close(); pw.wait()
-        inp += ['-i', wmov]
-        fc.append(f"[{last}][{k}:v]overlay=x=(W-w)/2:y=H*0.5-h/2:eof_action=repeat[v{k}]"); last = f'v{k}'; k += 1
-    if part:
-        inp += ['-stream_loop', '-1', '-i', part]
-        fc.append(f"[{k}:v]scale={BW}:{BH}:flags=bilinear,format=rgba[pt]"); fc.append(f"[{last}][pt]overlay=0:0:shortest=0[v{k}]"); last = f'v{k}'; k += 1
-    fc.append(f"[{last}]trim=duration={T:.2f},format=yuv420p[out]")
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inp, '-filter_complex', ';'.join(fc), '-map', '[out]', '-r', str(FPS), '-t', f'{T:.2f}',
-                    '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', tmpb], check=True)
-    os.replace(tmpb, base)
+    # 4) one continuous background: the type's 3D world (or, if that fails, the painted art drifting), then one file per scene
+    base = os.path.join(work, 'base.mp4'); tmpb = base[:-4] + '.tmp.mp4'; done3d = False
+    if USE_3D:
+        try: render3d(world[0], world[1], T, base); done3d = True
+        except Exception as ex: print('3D background failed, using the painted one:', ex)
+    BW, BH = 720, 1280
+    if not done3d:
+        BW, BH = 720, 1280   # the soft, moving background is drawn at 720p and scaled up under the sharp text
+        Image.open(os.path.join(work, 'bg.jpg')).resize((BW, BH), Image.LANCZOS).save(os.path.join(work, 'bg720.jpg'), quality=95)
+        inp = ['-loop', '1', '-framerate', str(FPS), '-t', f'{T:.2f}', '-i', os.path.join(work, 'bg720.jpg')]
+        fc = [f"[0:v]scale=w='trunc({BW}*(1.10+0.07*t/{T:.3f})/2)*2':h=-2:eval=frame:flags=bilinear,crop={BW}:{BH}:x='(iw-{BW})/2+19*sin(t/6)':y='(ih-{BH})/2+13*cos(t/8)'[v0]"]
+        last, k = 'v0', 1
+        if has_wheel:  # the wheel turns very slowly, so 10 pictures a second are drawn here and reused
+            wl = Image.open(os.path.join(work, 'wheel.png')).convert('RGBA'); wl = wl.resize((wl.width * 2 // 3, wl.height * 2 // 3), Image.LANCZOS)
+            a = th.get('wheel_alpha', 0.75); wl.putalpha(wl.getchannel('A').point(lambda v: int(v * a)))
+            wmov = os.path.join(work, 'wheel.mov'); pw = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{wl.width}x{wl.height}', '-r', '10', '-i', '-', '-c:v', 'qtrle', wmov], stdin=subprocess.PIPE)
+            for f in range(int(T * 10) + 2): pw.stdin.write(wl.rotate(-math.degrees(f / 10 * 0.035), resample=Image.BILINEAR).tobytes())
+            pw.stdin.close(); pw.wait()
+            inp += ['-i', wmov]
+            fc.append(f"[{last}][{k}:v]overlay=x=(W-w)/2:y=H*0.5-h/2:eof_action=repeat[v{k}]"); last = f'v{k}'; k += 1
+        if part:
+            inp += ['-stream_loop', '-1', '-i', part]
+            fc.append(f"[{k}:v]scale={BW}:{BH}:flags=bilinear,format=rgba[pt]"); fc.append(f"[{last}][pt]overlay=0:0:shortest=0[v{k}]"); last = f'v{k}'; k += 1
+        fc.append(f"[{last}]trim=duration={T:.2f},format=yuv420p[out]")
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inp, '-filter_complex', ';'.join(fc), '-map', '[out]', '-r', str(FPS), '-t', f'{T:.2f}',
+                        '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', tmpb], check=True)
+        os.replace(tmpb, base)
     lst, start = [], 0.0
     for i, (dur, gl) in enumerate(zip(durs, groups)):
         fin = os.path.join(work, f'scene{i:02d}.mp4'); tmp = fin[:-4] + '.tmp.mp4'
