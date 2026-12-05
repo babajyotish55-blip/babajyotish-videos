@@ -15,6 +15,9 @@ node plan.js DATE    # which videos to make today, and the facts for each → ou
 ```
 `plan.json` lists `jobs`, each with a `type`, a posting time (`post`) and its facts (`data`).
 
+Every video shows the contact line "📞 कुंडली · गुण मिलान: 9729222224" throughout, and ends with a contact card whose
+number is read aloud (engine/video.py PHONE, engine/builders.py CONTACT_V). Every post's text includes it too (make.py).
+
 Every video has an animated **3D world** behind the Hindi text (engine/three/world.js, about 4 minutes per
 minute of video). If the 3D step fails, the engine falls back to the painted background by itself; to force the
 painted look, run with `BJ_3D=0`.
@@ -115,6 +118,8 @@ Write `out/DATE/content/blog.json`, using `examples/blog.json` as the model:
   - excerpt: up to 320 characters
   - meta_description: up to 170 characters
   - category: one English word such as Festivals, Transits, Panchang, Learn, Remedies, Mantra, Numerology or Horoscope
+- **Contact:** the last line of every article is
+  `📞 कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए संपर्क करें: **9729222224** या [babajyotish.com](/)`.
 - **Links:** end with a short "अपनी कुंडली में देखें" section linking to the site, e.g. `[मुफ़्त जन्म कुंडली](/kundli)`,
   `[पंचांग](/panchang)` or `[राशिफल](/horoscope)`.
 - **Same rules as the videos:** no invented facts, gentle tone, no guarantees.
@@ -130,7 +135,7 @@ sends a phone notification. It also notifies people about every new video by its
 - `media`: [the cover's URL,
   `https://raw.githubusercontent.com/babajyotish55-blip/babajyotish-videos/main/inbox/covers/<the cover file name>`]
 - `text`: the title, a blank line, the excerpt, a blank line, `पूरा लेख पढ़ें: https://www.babajyotish.com/blog/<slug>`, then
-  3–5 Hindi hashtags. For Instagram add the line `🔗 लिंक बायो में`.
+  the line `📞 कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए संपर्क करें: 9729222224`, then 3–5 Hindi hashtags. For Instagram add the line `🔗 लिंक बायो में`.
 - `facebookData`: `{type: "POST"}`; `instagramData`: `{type: "POST", isAiGenerated: false}`.
 
 ## 7. Report

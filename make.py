@@ -39,7 +39,7 @@ for j in jobs:
     if '--frames' in args:
         build(spec, out, work, say, VSR, frames_only=True); print('frames:', work); continue
     secs = build(spec, out, work, say, VSR, speed=spec.get('speed', 1.0))
-    desc = C['yt_desc'].rstrip() + f"\n\nशेयर करें: WhatsApp · Facebook · Instagram\nमुफ़्त कुंडली, पंचांग और राशिफल: https://www.babajyotish.com (🔗 लिंक बायो में)\n\nश्रेणी: {CATEGORY[t]}"
+    desc = C['yt_desc'].rstrip() + f"\n\n📞 कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए संपर्क करें: 9729222224\n🌐 https://www.babajyotish.com (🔗 लिंक बायो में)\n\nशेयर करें: WhatsApp · Facebook · Instagram\n\nश्रेणी: {CATEGORY[t]}"
     posts.append(dict(type=t, time=j['post'], title=C['yt_title'][:100], description=desc[:4900], tags=C.get('tags', [])[:15], file=f'{t}.mp4', seconds=secs))
     print(f'{t}: {secs} s → {out}')
 if '--frames' not in args:

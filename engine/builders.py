@@ -12,11 +12,12 @@ NEB = {  # nebula colours, so cosmos videos differ from each other
 }
 CATEGORY = {'panchang': 'दैनिक पंचांग', 'rashifal': 'दैनिक राशिफल', 'choghadiya': 'आज का चौघड़िया', 'weekly': 'साप्ताहिक राशिफल', 'vrat': 'व्रत और त्योहार', 'festival': 'व्रत और त्योहार',
             'gochar': 'ग्रह गोचर और ग्रहण', 'eclipse': 'ग्रह गोचर और ग्रहण', 'learn': 'ज्योतिष सीखें', 'nakshatra': '27 नक्षत्र', 'numerology': 'अंक ज्योतिष', 'mantra': 'मंत्र', 'remedy': 'ज्योतिष उपाय', 'faq': 'ज्योतिष सवाल-जवाब'}
-OUTRO_V = 'वीडियो अच्छा लगा हो तो इसे व्हाट्सऐप, फ़ेसबुक और इंस्टाग्राम पर अपने परिवार और दोस्तों के साथ शेयर करें, और चैनल को सब्सक्राइब करें। ज़्यादा जानकारी के लिए देखें, बाबा ज्योतिष डॉट कॉम।'
+CONTACT_V = 'कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए, बाबा ज्योतिष डॉट कॉम पर जाएँ, या कॉल करें: नौ, सात, दो, नौ, दो, दो, दो, दो, दो, चार।'
+OUTRO_V = 'वीडियो अच्छा लगा हो तो इसे व्हाट्सऐप, फ़ेसबुक और इंस्टाग्राम पर अपने परिवार और दोस्तों के साथ शेयर करें, और चैनल को सब्सक्राइब करें।'
 
 
 def outro(heading='वीडियो अच्छा लगा?', voice=OUTRO_V):
-    return dict(layout='outro', heading=heading, voice=voice, min=5)
+    return dict(layout='outro', heading=heading, voice=voice + ' ' + CONTACT_V, min=7)
 
 
 def seq(arr): a = arr[0]; return (a['name'], f"{a['till']} तक")
@@ -50,7 +51,7 @@ def rashifal(job, D, C):
         L = C['lines'][i]
         S.append(dict(layout='rashi', idx=i, name=rs['name'], tone=rs['tone'], toneLabel=TL[rs['tone']], text=L['text'], meta=[f"शुभ रंग: {L['color']}", f"शुभ अंक: {L['number']}"],
                       voice=f"{rs['name']} राशि। {L['text']} शुभ रंग {L['color']}, शुभ अंक {L['number']}।", min=4))
-    S.append(outro('अपनी कुंडली से जानें सटीक फल', 'यह सामान्य चंद्र राशिफल है। अपनी जन्म कुंडली से सटीक फल जानने के लिए देखें बाबा ज्योतिष डॉट कॉम। वीडियो अच्छा लगा हो तो व्हाट्सऐप, फ़ेसबुक और इंस्टाग्राम पर शेयर करें।'))
+    S.append(outro('अपनी कुंडली से जानें सटीक फल', 'यह सामान्य चंद्र राशिफल है। वीडियो अच्छा लगा हो तो व्हाट्सऐप, फ़ेसबुक और इंस्टाग्राम पर शेयर करें।'))
     return dict(name='rashifal', theme='cosmos', tag='दैनिक राशिफल', art={'planet': 'Moon', 'hue': NEB['rashifal'], 'seed': 11 + hash(D['date']) % 9973}, scenes=S, speed=1.08)
 
 

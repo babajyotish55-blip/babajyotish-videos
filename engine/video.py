@@ -11,6 +11,7 @@ from engine.three.render3d import render3d
 USE_3D = os.environ.get('BJ_3D', '1') != '0'   # set BJ_3D=0 to use the painted backgrounds only
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PHONE = '9729222224'   # contact number shown in every video
 ASSETS = os.path.join(ROOT, 'assets')
 A = 'file://' + ASSETS
 W, H, FPS = 1080, 1920, 30
@@ -73,7 +74,10 @@ body{{font-family:'{th['body']}',Mukta,sans-serif;color:{th['ink']};position:rel
 .brand b{{font-family:Marcellus,Mukta;font-weight:400;font-size:54px;color:{th['ink']};letter-spacing:1px;text-shadow:0 2px 14px rgba(0,0,0,{'.15' if light else '.6'})}}
 .tag{{position:absolute;top:200px;left:0;right:0;text-align:center}}
 .tag span{{display:inline-block;font-size:30px;letter-spacing:2px;padding:8px 26px;border-radius:99px;background:{'rgba(255,255,255,.55)' if light else 'rgba(0,0,0,.35)'};border:1px solid {th['line']};color:{th['kick']};font-weight:600}}
-.foot{{position:absolute;bottom:318px;left:0;right:0;text-align:center;font-size:34px;color:{th['kick']};font-weight:600;letter-spacing:.5px;text-shadow:0 2px 10px rgba(0,0,0,{'.1' if light else '.6'})}}
+.foot{{position:absolute;bottom:300px;left:0;right:0;text-align:center;font-size:34px;color:{th['kick']};font-weight:600;letter-spacing:.5px;text-shadow:0 2px 10px rgba(0,0,0,{'.1' if light else '.6'})}}
+.foot .ph{{display:inline-block;margin-bottom:8px;font-size:36px;color:#fff;background:{th['acc2']};padding:6px 22px;border-radius:99px;text-shadow:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}}
+.contact{{align-self:center;text-align:center;background:{th['card']};border:2px solid {th['acc']};border-radius:28px;padding:18px 34px}}
+.contact b{{display:block;font-size:40px;color:{th['acc']}}} .contact span{{display:block;font-size:56px;font-weight:700;color:{th['ink']};letter-spacing:1px}} .contact small{{display:block;font-size:32px;color:{th['soft']}}}
 .main{{position:absolute;left:72px;right:72px;top:290px;bottom:400px;display:flex;flex-direction:column;justify-content:center;gap:30px;transform-origin:50% 50%}}
 .kick{{font-size:42px;text-align:center;color:{th['kick']};font-weight:600;letter-spacing:.5px;text-shadow:0 2px 12px rgba(0,0,0,{'.15' if light else '.75'})}}
 h1{{font-family:'{th['head']}',Mukta;font-weight:400;font-size:132px;line-height:1.12;text-align:center;color:{th['ink']};text-shadow:{'0 0 16px rgba(255,255,255,.95),0 0 40px rgba(255,255,255,.8)' if light else '0 6px 40px rgba(0,0,0,.7),0 0 60px ' + th['acc'] + '55'}}}
@@ -115,7 +119,7 @@ h2{{font-family:'{th['head']}',Mukta;font-weight:400;font-size:76px;line-height:
 
 def page(theme, tag, body, extra=''):
     return f"""<!doctype html><html lang="hi"><meta charset="utf-8"><style>{css(theme)}</style><body>
-<div class="g" data-g="0"><div class="brand"><img src="{A}/favicon.svg"><b>Baba ज्योतिष</b></div>{f'<div class="tag"><span>{e(tag)}</span></div>' if tag else ''}<div class="foot">www.babajyotish.com</div></div>
+<div class="g" data-g="0"><div class="brand"><img src="{A}/favicon.svg"><b>Baba ज्योतिष</b></div>{f'<div class="tag"><span>{e(tag)}</span></div>' if tag else ''}<div class="foot"><span class="ph">📞 कुंडली · गुण मिलान: {PHONE}</span><br>www.babajyotish.com</div></div>
 {extra}<div class="main">{body}</div>
 <script>
 // shrink the content block until it fits between the header and the footer
@@ -169,8 +173,8 @@ def L_outro(t, s):
     return f'''<h2 class="g" data-g="1">{e(s.get("heading", "वीडियो अच्छा लगा?"))}</h2>
 <div class="sub g" data-g="2">{e(s.get("sub", "परिवार और दोस्तों के साथ शेयर करें"))}</div>
 <div class="share g" data-g="3"><figure>{icon("wa")}<figcaption>WhatsApp</figcaption></figure><figure>{icon("fb")}<figcaption>Facebook</figcaption></figure><figure>{icon("ig")}<figcaption>Instagram</figcaption></figure><figure>{icon("tg")}<figcaption>Telegram</figcaption></figure></div>
-<div class="sub-btn g" data-g="4">{icon("yt", 64)} सब्सक्राइब करें</div>
-<div class="url g" data-g="5">{e(s.get("url", "www.babajyotish.com"))}</div>'''
+<div class="contact g" data-g="4"><b>कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए</b><span>📞 {PHONE}</span><small>www.babajyotish.com</small></div>
+<div class="sub-btn g" data-g="5">{icon("yt", 64)} सब्सक्राइब करें</div>'''
 
 LAYOUTS = dict(title=L_title, rows=L_rows, text=L_text, list=L_list, rashi=L_rashi, pairs=L_pairs, slots=L_slots, big=L_big, mantra=L_mantra, outro=L_outro)
 
