@@ -1,10 +1,10 @@
+!out/*/content/
+*.mp4
+__pycache__/
+cache/
+node_modules/
+out/*/*/
 out/*/panchang/
 out/*/rashifal/
-*.mp4
-node_modules/
-tts/
-cache/
-out/*/*/
-!out/*/content/
 out/test/
-__pycache__/
+tts/

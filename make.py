@@ -8,7 +8,7 @@ import json, os, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine.video import build
 from engine.builders import BUILDERS, CATEGORY
-from voice import say, SR as VSR
+from voice import say, SR as VSR, prefetch
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATE = sys.argv[1]; args = sys.argv[2:]
@@ -31,10 +31,16 @@ if '--check' in args:
 posts = []
 pf = os.path.join(OUT, 'posts.json')
 if os.path.exists(pf): posts = [p for p in json.load(open(pf, encoding='utf-8')) if p['type'] not in [j['type'] for j in jobs]]
+specs = {}
+for j in jobs:
+    C = content(j['type'])
+    if C is not None: specs[j['type']] = BUILDERS[j['type']](j, D, C)
+if '--frames' not in args and specs:   # ask GitHub for all of today's Google voice lines in one go
+    prefetch([sc.get('voice') for sp in specs.values() for sc in sp['scenes']], tag=f"{DATE}-{'-'.join(specs)}")
 for j in jobs:
     t = j['type']; C = content(t)
     if C is None: print('skip (no content):', t); continue
-    spec = BUILDERS[t](j, D, C)
+    spec = specs[t]
     work = os.path.join(OUT, t); out = os.path.join(OUT, f'{t}.mp4')
     if '--frames' in args:
         build(spec, out, work, say, VSR, frames_only=True); print('frames:', work); continue

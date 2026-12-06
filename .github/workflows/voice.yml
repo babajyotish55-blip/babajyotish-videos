@@ -1,0 +1,27 @@
+# Google Cloud Text-to-Speech for the daily videos.
+# The daily job pushes voice/requests/*.json (lines of Hindi text); this makes an MP3 for each line with the
+# GOOGLE_TTS_KEY repository secret and stores them on the `voice` branch (last 3 days kept).
+name: voice
+on:
+  push:
+    branches: [main]
+    paths: ['voice/requests/**']
+  workflow_dispatch: {}
+concurrency: { group: voice, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  speak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Make the voice files
+        env: { GOOGLE_TTS_KEY: '${{ secrets.GOOGLE_TTS_KEY }}' }
+        run: python3 voice/google_tts.py
+      - name: Save them on the voice branch
+        run: |
+          cd voice_out
+          git init -q -b voice && git add -A
+          git -c user.name="Baba Jyotish" -c user.email="noreply@babajyotish.com" commit -qm "voice $(date -u +%F)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice
