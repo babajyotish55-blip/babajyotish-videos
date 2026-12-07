@@ -126,6 +126,35 @@ def lipsync(v, sr, n):
         q = rs[i - 1] if i else 0; rs[i] = q + (rd[i] - q) * 0.4
     return np.where(sm < 0.07, 0, np.minimum(sm, 0.95)), rs
 
+def om_bed(dur, sr=44100, f0=136.1):
+    """Soft chanted 'ॐ' (A-U-M) every 9 seconds over a quiet tanpura-like drone, with a long reverb."""
+    from scipy.signal import butter, sosfilt
+    n = int(dur * sr); out = np.zeros(n, np.float32); rng = np.random.default_rng(3)
+    def bp(lo, hi): return butter(2, [lo, hi], 'bandpass', fs=sr, output='sos')
+    FORM = {'a': [(650, 1, 0), (1080, .6, 0), (2450, .15, 0)], 'u': [(380, 1, 0), (720, .45, 0), (2300, .06, 0)], 'm': [(250, 1, 0)]}
+    L = int(sr * 6.6); t = np.arange(L) / sr
+    def chant(f, amp):
+        ph = 2 * np.pi * np.cumsum(f * (1 + .004 * np.sin(2 * np.pi * 5.1 * t) + .002 * rng.normal(0, 1, L).cumsum() / np.sqrt(L))) / sr
+        src = sum(np.sin(k * ph) / k ** 1.2 for k in range(1, 30)).astype(np.float32) + .02 * rng.normal(0, 1, L).astype(np.float32)
+        v = {}
+        for k, fs in FORM.items():
+            v[k] = sum(g * sosfilt(bp(c * .85, c * 1.15), src) for c, g, _ in fs)
+            if k == 'm': v[k] = sosfilt(butter(4, 320, 'lowpass', fs=sr, output='sos'), src) * 1.4
+        def w(a, b, c, d): return np.clip(np.minimum((t - a) / (b - a + 1e-9), (d - t) / (d - c + 1e-9)), 0, 1)
+        y = v['a'] * w(0, .45, 1.1, 1.7) + v['u'] * w(1.1, 1.7, 2.6, 3.2) + v['m'] * w(2.6, 3.2, 5.0, 6.6)
+        return (y / (np.abs(y).max() + 1e-6) * amp).astype(np.float32)
+    one = chant(f0, .55) + chant(f0 * .5, .35) + chant(f0 * 1.003, .25)
+    for st in np.arange(0.5, dur, 9.0):
+        a = int(st * sr); b = min(n, a + L); out[a:b] += one[:b - a]
+    tt = np.arange(n) / sr     # drone: Sa and Pa, gently breathing
+    drone = sum(np.sin(2 * np.pi * f * tt + p) * g for f, g, p in ((f0 / 2, .3, 0), (f0, .18, 1), (f0 * 1.5, .12, 2), (f0 * 2, .06, 3)))
+    out += (drone * (.6 + .4 * np.sin(2 * np.pi * tt / 9.0) ** 2) * .35).astype(np.float32)
+    ir = (rng.normal(0, 1, int(sr * 2.2)) * np.exp(-np.arange(int(sr * 2.2)) / sr * 2.6)).astype(np.float32)
+    from scipy.signal import fftconvolve
+    wet = fftconvolve(out, ir)[:n]; y = out * .6 + wet / (np.abs(wet).max() + 1e-6) * np.abs(out).max() * .7
+    fade = np.minimum(1, np.minimum(tt / 2.0, (dur - tt) / 2.0)); y = y * fade
+    return (y / (np.abs(y).max() + 1e-6) * .5).astype(np.float32)
+
 # ---------- render ----------
 def _render_part(spec_json, frames, path, sub_until):
     """Render frames [(i, t, open, round)] into one MP4 part."""
@@ -181,7 +210,7 @@ def build_host(spec, out_path, work, say, VSR, speed=1.0, frames_only=False, sti
             a = say(sg['text'], speed); v = np.interp(np.arange(int(len(a) * sr / VSR)) / sr, np.arange(len(a)) / VSR, a).astype(np.float32)
             st = int(starts[i][j] * sr); voice[st:st + len(v)] += v[:n - st]
     from engine.video import music
-    mus = music(T + 1, spec.get('music', 'cosmic'), 9)[:n]
+    mus = om_bed(T + 1, sr)[:n] * 0.85 if spec.get('music', 'om') == 'om' else music(T + 1, spec['music'], 9)[:n]
     mus = np.pad(mus, (0, n - len(mus)))
     env = np.convolve((np.abs(voice) > 0.02).astype(np.float32), np.ones(int(sr * .25), np.float32) / int(sr * .25), 'same')
     env = np.convolve(np.minimum(1, env * 4), np.ones(int(sr * .3), np.float32) / int(sr * .3), 'same')
@@ -195,7 +224,7 @@ def build_host(spec, out_path, work, say, VSR, speed=1.0, frames_only=False, sti
     frames = [(i, i / FPS, float(op[i]), float(rd[i])) for i in range(N)]
     # 10-second chunks, two at a time (one per processor); finished chunks are kept, so a stopped render resumes
     CH = FPS * 10; parts = []; todo = []
-    import hashlib; key = hashlib.sha1((sj + str(T)).encode()).hexdigest()[:8]
+    import hashlib; key = hashlib.sha1((sj + str(T) + open(PAGE).read()).encode()).hexdigest()[:8]
     for k in range(0, N, CH):
         pth = os.path.join(work, f'chunk_{key}_{k // CH:03d}.mp4'); parts.append(pth)
         if not os.path.exists(pth): todo.append((sj, frames[k:k + CH], pth, SPIN + 0.15))

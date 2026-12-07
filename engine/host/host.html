@@ -95,7 +95,12 @@ function drawMouth(o, r) {
 drawMouth(0, 0);
 const smile = new THREE.Mesh(new THREE.SphereGeometry(10.06, 48, 32, Math.PI / 2 - 0.36, 0.72, Math.PI / 2 + .04, 0.46), new THREE.MeshStandardMaterial({ map: mouthTex, transparent: true, roughness: .5 })); moon.add(smile);
 [-1, 1].forEach((sd) => { const c = spr(radial([[0, 'rgba(255,120,140,.75)'], [1, 'rgba(255,120,140,0)']]), 4.4, .9, false); const v = new THREE.Vector3(Math.sin(sd * .6) * Math.cos(-.1), Math.sin(-.1), Math.cos(sd * .6) * Math.cos(-.1)).multiplyScalar(10.4); c.position.copy(v); moon.add(c); });
-const tilak = new THREE.Mesh(new THREE.SphereGeometry(.42, 16, 12), new THREE.MeshStandardMaterial({ color: 0xe0262e, emissive: 0x400000 })); tilak.scale.set(1, 1, .4); onFace(tilak, 0, .48, 10.05);
+// U-shaped (Vaishnav) tilak: saffron-sandal U with a red line in the middle, painted on the forehead
+const tilakTex = tex(256, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.lineCap = 'round'; x.lineJoin = 'round';
+  x.strokeStyle = 'rgba(120,60,0,.35)'; x.lineWidth = 34; x.beginPath(); x.moveTo(74, 18); x.lineTo(74, 150); x.quadraticCurveTo(76, 226, 128, 226); x.quadraticCurveTo(180, 226, 182, 150); x.lineTo(182, 18); x.stroke();
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffb43a'); g.addColorStop(1, '#f39a1e'); x.strokeStyle = g; x.lineWidth = 26; x.beginPath(); x.moveTo(74, 18); x.lineTo(74, 150); x.quadraticCurveTo(76, 222, 128, 222); x.quadraticCurveTo(180, 222, 182, 150); x.lineTo(182, 18); x.stroke();
+  x.strokeStyle = '#d81e28'; x.lineWidth = 18; x.beginPath(); x.moveTo(128, 30); x.lineTo(128, 196); x.stroke(); });
+const tilak = new THREE.Mesh(new THREE.SphereGeometry(10.055, 24, 24, Math.PI / 2 - 0.17, 0.34, Math.PI / 2 - 0.84, 0.40), new THREE.MeshStandardMaterial({ map: tilakTex, transparent: true, roughness: .6, depthWrite: false })); moon.add(tilak);
 const nose = new THREE.Mesh(new THREE.SphereGeometry(.55, 16, 12), new THREE.MeshStandardMaterial({ map: moonTex, color: 0xf3dfb0, roughness: .9 })); onFace(nose, 0, -.02, 10.1);
 // soft clouds he floats on
 const cloudM = new THREE.MeshStandardMaterial({ color: 0xf2eeff, roughness: 1, emissive: 0x3a3a7a, emissiveIntensity: .35 }); const clouds = new THREE.Group(); host.add(clouds);
