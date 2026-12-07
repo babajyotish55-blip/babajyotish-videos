@@ -1,0 +1,177 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8">
+<link rel="stylesheet" href="host.css">
+</head><body>
+<div id="top"><div class="brand"><img src="../../assets/favicon.svg"><b>Baba ज्योतिष</b></div><div class="tag"><span id="tag"></span></div></div>
+<div id="cards"></div>
+<div id="foot"><span>📞 कुंडली · गुण मिलान: <b>9729222224</b></span><i>www.babajyotish.com</i></div>
+<script src="../three/three.min.js"></script>
+<script>
+// Chanda Mama host. Python sets window.SPEC = {tag, scenes:[{html, t0, t1, g:{"1":time,...}}], spinEnd, byeStart, T, cues:[scene start times]}
+// and then calls frame(t, open, round) for every frame.
+const SPEC = window.SPEC || { tag: 'नमूना', scenes: [], spinEnd: 3, byeStart: 99, T: 10, cues: [] };
+document.getElementById('tag').textContent = SPEC.tag;
+const W = innerWidth, H = innerHeight, PR = window.PR || .75;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(PR); R.setSize(W, H); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; document.body.prepend(R.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, W / H, .1, 2000); cam.position.set(0, 0, 100);
+cam.setViewOffset(W, H, 0, H * .208, W, H);   // Chanda Mama sits in the upper part, the card below him
+let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const tex = (w, h, d) => { const c = document.createElement('canvas'); c.width = w; c.height = h; d(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; };
+const radial = (st) => tex(128, 128, (x, w) => { const g = x.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); st.forEach(([s, c]) => g.addColorStop(s, c)); x.fillStyle = g; x.fillRect(0, 0, w, w); });
+const spr = (m, s, o = 1, add = true) => { const p = new THREE.Sprite(new THREE.SpriteMaterial({ map: m, transparent: true, opacity: o, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: false })); p.scale.set(s, s, 1); return p; };
+const smooth = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+
+// ---------- deep space ----------
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, map: tex(1024, 512, (x, w, h) => {
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#03041a'); g.addColorStop(.42, '#101650'); g.addColorStop(.55, '#22206a'); g.addColorStop(1, '#05061c'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.filter = 'blur(26px)'; for (let i = 0; i < 30; i++) { x.fillStyle = `rgba(${[[130, 80, 230], [60, 120, 240], [220, 110, 200], [60, 180, 210]][i % 4]},.16)`; x.beginPath(); x.ellipse(rnd() * w, h * .25 + rnd() * h * .5, 50 + rnd() * 120, 20 + rnd() * 50, rnd() * 3, 0, 7); x.fill(); } }) })));
+const DOT = radial([[0, 'rgba(255,255,255,1)'], [.4, 'rgba(255,255,255,.35)'], [1, 'rgba(255,255,255,0)']]);
+const stars = []; for (let i = 0; i < 220; i++) { const s = spr(DOT, .4 + rnd() * 1.4, 1); s.position.set((rnd() - .5) * 190, (rnd() - .5) * 260, -70 - rnd() * 90); scene.add(s); stars.push([s, rnd() * 6]); }
+const sun = spr(radial([[0, 'rgba(255,250,220,1)'], [.15, 'rgba(255,214,120,.9)'], [.45, 'rgba(255,150,60,.25)'], [1, 'rgba(255,120,40,0)']]), 40, .9); sun.position.set(-34, 40, -120); scene.add(sun);
+scene.add(new THREE.AmbientLight(0x9aa0ff, .55)); const key = new THREE.DirectionalLight(0xfff2d8, 1.5); key.position.set(-20, 25, 40); scene.add(key);
+const rim = new THREE.PointLight(0x8fa8ff, 1.4, 140); rim.position.set(25, -10, -10); scene.add(rim);
+
+// ---------- planets revolving around him ----------
+const planetTex = (kind) => tex(512, 256, (x, w, h) => {
+  const P = { jup: ['#c98f55', '#8a4f2a', '#e8c890', '#a8653a'], sat: ['#d9b56a', '#b08a40', '#ecd396', '#9a7430'], mars: ['#c8502c', '#8f2e1a', '#e07040', '#a43c22'], ven: ['#e8c070', '#d0a050', '#f4d690', '#c08a3a'], mer: ['#8fa0b8', '#66758c', '#b0bccc', '#56647a'] }[kind];
+  x.fillStyle = P[0]; x.fillRect(0, 0, w, h);
+  if (kind === 'jup' || kind === 'sat') { for (let y = 0; y < h; y += 6 + rnd() * 18) { x.fillStyle = P[1 + Math.floor(rnd() * 3)]; x.globalAlpha = .55; x.fillRect(0, y, w, 4 + rnd() * 14); } x.globalAlpha = 1; if (kind === 'jup') { x.fillStyle = '#b5462e'; x.beginPath(); x.ellipse(w * .62, h * .64, 34, 16, 0, 0, 7); x.fill(); } }
+  else { x.filter = 'blur(6px)'; for (let i = 0; i < 60; i++) { x.fillStyle = P[1 + Math.floor(rnd() * 3)]; x.globalAlpha = .5; x.beginPath(); x.ellipse(rnd() * w, rnd() * h, 8 + rnd() * 40, 6 + rnd() * 24, 0, 0, 7); x.fill(); } x.globalAlpha = 1; } });
+const ringTex = tex(256, 8, (x, w, h) => { for (let i = 0; i < w; i++) { const a = i < 40 ? 0 : (.35 + .5 * Math.abs(Math.sin(i * .21)) * (i > 120 && i < 140 ? .2 : 1)); x.fillStyle = `rgba(232,212,160,${a})`; x.fillRect(i, 0, 1, h); } });
+const orbitM = new THREE.MeshBasicMaterial({ color: 0x9fb0ff, transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false });
+const planets = [];
+[['mer', 1.0, 15.5, .95, .2, 1.7, 0], ['ven', 1.4, 17.5, .85, -.35, 1.2, 2.1], ['mars', 1.2, 19.5, .78, .55, .95, 4.2], ['jup', 2.5, 21.5, .9, -.15, .62, 1.0], ['sat', 2.0, 23.5, .82, .3, .48, 3.3]].forEach(([k, r, R0, tilt, yaw, sp, ph]) => {
+  const pivot = new THREE.Group(); pivot.rotation.set(tilt, yaw, 0); scene.add(pivot);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(R0, .05, 4, 160), orbitM); ring.rotation.x = Math.PI / 2; pivot.add(ring);
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 24), new THREE.MeshStandardMaterial({ map: planetTex(k), color: 0xd8d0c8, roughness: .85, emissive: 0x120c1c, emissiveIntensity: .3 })); pivot.add(m);
+  if (k === 'sat') { const rg = new THREE.RingGeometry(r * 1.35, r * 2.3, 64); const pos = rg.attributes.position, uv = rg.attributes.uv; for (let i = 0; i < pos.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(pos, i); uv.setXY(i, (v.length() - r * 1.35) / (r * .95), .5); }
+    const rr = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ map: ringTex, transparent: true, side: THREE.DoubleSide, depthWrite: false })); rr.rotation.x = 1.25; m.add(rr); }
+  planets.push({ m, R0, sp, ph });
+});
+
+// ---------- Chanda Mama ----------
+const moonTex = tex(1024, 512, (x, w, h) => { x.fillStyle = '#f6ebc8'; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 90; i++) { const r = 6 + Math.pow(rnd(), 2) * 46, cx = rnd() * w, cy = h * .12 + rnd() * h * .76; if (cx > w * .62 && cx < w * .88 && cy > h * .28 && cy < h * .78) continue;
+    const g = x.createRadialGradient(cx - r * .25, cy - r * .25, r * .1, cx, cy, r); g.addColorStop(0, 'rgba(200,175,120,.55)'); g.addColorStop(.8, 'rgba(215,195,150,.35)'); g.addColorStop(1, 'rgba(255,250,230,.0)'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); }
+  x.filter = 'blur(20px)'; for (let i = 0; i < 12; i++) { x.fillStyle = 'rgba(225,205,160,.35)'; x.beginPath(); x.ellipse(rnd() * w, rnd() * h, 60 + rnd() * 120, 30 + rnd() * 60, 0, 0, 7); x.fill(); } });
+const host = new THREE.Group(); scene.add(host);          // moves as a whole (bob, spin scale)
+const moon = new THREE.Group(); host.add(moon);           // turns (spin, sway)
+const body = new THREE.Mesh(new THREE.SphereGeometry(10, 96, 64), new THREE.MeshStandardMaterial({ map: moonTex, roughness: .75, emissive: 0x7a6436, emissiveIntensity: .45 })); body.rotation.y = -Math.PI / 2 - .25; moon.add(body);
+const glows = [[30, .85], [52, .45], [90, .18]].map(([s, o]) => { const g = spr(radial([[0, 'rgba(255,244,200,1)'], [.3, 'rgba(255,228,160,.55)'], [1, 'rgba(160,150,255,0)']]), s, o); g.position.z = -6; host.add(g); return [g, o]; });
+const onFace = (obj, ax, ay, r = 10.02) => { const v = new THREE.Vector3(Math.sin(ax) * Math.cos(ay), Math.sin(ay), Math.cos(ax) * Math.cos(ay)).multiplyScalar(r); obj.position.copy(v); obj.lookAt(v.clone().multiplyScalar(2)); moon.add(obj); return obj; };
+const black = new THREE.MeshStandardMaterial({ color: 0x2a1a2e, roughness: .25, metalness: .1 }), white = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const irisTex = tex(512, 256, (x, w, h) => { x.fillStyle = '#fbf7ff'; x.fillRect(0, 0, w, h); const cx = w * .25, cy = h * .5;
+  const g = x.createRadialGradient(cx, cy, 4, cx, cy, 70); g.addColorStop(0, '#0b0a1a'); g.addColorStop(.32, '#0b0a1a'); g.addColorStop(.36, '#3a2a7a'); g.addColorStop(.75, '#6a52c8'); g.addColorStop(1, '#2a1e5a'); x.fillStyle = g; x.beginPath(); x.ellipse(cx, cy, 64, 74, 0, 0, 7); x.fill();
+  x.strokeStyle = 'rgba(160,140,255,.35)'; x.lineWidth = 2; for (let a = 0; a < 6.28; a += .2) { x.beginPath(); x.moveTo(cx + Math.cos(a) * 26, cy + Math.sin(a) * 30); x.lineTo(cx + Math.cos(a) * 60, cy + Math.sin(a) * 70); x.stroke(); } });
+const eyeM = new THREE.MeshStandardMaterial({ map: irisTex, roughness: .15, metalness: 0 });
+const eyes = [-1, 1].map((sd) => { const g = new THREE.Group(); const e = new THREE.Mesh(new THREE.SphereGeometry(1.35, 48, 32), eyeM); e.scale.set(.85, 1.08, .5); g.add(e);
+  const lid = new THREE.Mesh(new THREE.SphereGeometry(1.42, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ map: moonTex, color: 0xf3e3b8, roughness: .8 })); lid.scale.set(.88, 1.1, .56); lid.rotation.x = -1.5; g.add(lid); g.userData.lid = lid;
+  const lash = new THREE.Mesh(new THREE.TorusGeometry(1.25, .09, 6, 24, Math.PI * .8), black); lash.position.set(0, .05, .35); lash.rotation.z = Math.PI * .1; lash.scale.set(.9, 1.1, 1); g.add(lash); g.userData.lash = lash;
+  const h1 = new THREE.Mesh(new THREE.SphereGeometry(.38, 16, 12), white); h1.position.set(-.32 * sd + .1, .42, .5); g.add(h1); const h2 = new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 8), white); h2.position.set(.3, -.32, .5); g.add(h2);
+  onFace(g, sd * .36, .12); return g; });
+const brows = [-1, 1].map((sd) => { const b = new THREE.Mesh(new THREE.TorusGeometry(1.3, .17, 8, 24, Math.PI * .6), new THREE.MeshStandardMaterial({ color: 0xb89a60, roughness: .8 })); onFace(b, sd * .37, .34, 10.05); b.rotateZ(Math.PI * .2); b.userData.y0 = b.position.y; return b; });
+// mouth drawn fresh every frame: o = how open (0..1), r = how round; the corners always smile
+const mouthCv = document.createElement('canvas'); mouthCv.width = 512; mouthCv.height = 320; const mx = mouthCv.getContext('2d');
+const mouthTex = new THREE.CanvasTexture(mouthCv); mouthTex.encoding = THREE.sRGBEncoding;
+let lastMouth = '';
+function drawMouth(o, r) {
+  const k = o.toFixed(2) + '/' + r.toFixed(2); if (k === lastMouth) return; lastMouth = k;
+  mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, 512, 320); mx.translate(256, 70);
+  const W = 150 - r * 55 - o * 10, cy = -14;
+  if (o < .07) {
+    mx.strokeStyle = '#8a3a2a'; mx.lineWidth = 14; mx.lineCap = 'round'; mx.beginPath(); mx.moveTo(-W, cy - 6); mx.quadraticCurveTo(0, 62, W, cy - 6); mx.stroke();
+    mx.lineWidth = 8; [-1, 1].forEach((sd) => { mx.beginPath(); mx.arc(sd * (W + 6), cy - 14, 12, sd > 0 ? 2.2 : -.1, sd > 0 ? 3.3 : 1); mx.stroke(); });
+  } else {
+    const top = 6 - o * 6, bot = 46 + o * 175 + r * 20;
+    mx.beginPath(); mx.moveTo(-W, cy); mx.quadraticCurveTo(0, top + 22, W, cy); mx.quadraticCurveTo(W * .85, bot, 0, bot); mx.quadraticCurveTo(-W * .85, bot, -W, cy); mx.closePath();
+    mx.fillStyle = '#5a1420'; mx.fill(); mx.save(); mx.clip();
+    if (o > .2) { mx.fillStyle = '#ffffff'; mx.beginPath(); mx.moveTo(-W, cy); mx.quadraticCurveTo(0, top + 22, W, cy); mx.lineTo(W, cy + 18 + o * 14); mx.quadraticCurveTo(0, top + 40 + o * 16, -W, cy + 18 + o * 14); mx.fill(); }
+    if (o > .3) { mx.fillStyle = '#ef6f7c'; mx.beginPath(); mx.ellipse(0, bot - 18, W * .55, 26 + o * 22, 0, 0, 7); mx.fill(); }
+    mx.restore();
+    mx.strokeStyle = '#8a3a2a'; mx.lineWidth = 11; mx.lineJoin = 'round'; mx.beginPath(); mx.moveTo(-W, cy); mx.quadraticCurveTo(0, top + 22, W, cy); mx.quadraticCurveTo(W * .85, bot, 0, bot); mx.quadraticCurveTo(-W * .85, bot, -W, cy); mx.closePath(); mx.stroke();
+    mx.lineWidth = 8; mx.lineCap = 'round'; [-1, 1].forEach((sd) => { mx.beginPath(); mx.arc(sd * (W + 8), cy - 10, 11, sd > 0 ? 2.3 : -.2, sd > 0 ? 3.4 : .9); mx.stroke(); });
+  }
+  mouthTex.needsUpdate = true;
+}
+drawMouth(0, 0);
+const smile = new THREE.Mesh(new THREE.SphereGeometry(10.06, 48, 32, Math.PI / 2 - 0.36, 0.72, Math.PI / 2 + .04, 0.46), new THREE.MeshStandardMaterial({ map: mouthTex, transparent: true, roughness: .5 })); moon.add(smile);
+[-1, 1].forEach((sd) => { const c = spr(radial([[0, 'rgba(255,120,140,.75)'], [1, 'rgba(255,120,140,0)']]), 4.4, .9, false); const v = new THREE.Vector3(Math.sin(sd * .6) * Math.cos(-.1), Math.sin(-.1), Math.cos(sd * .6) * Math.cos(-.1)).multiplyScalar(10.4); c.position.copy(v); moon.add(c); });
+const tilak = new THREE.Mesh(new THREE.SphereGeometry(.42, 16, 12), new THREE.MeshStandardMaterial({ color: 0xe0262e, emissive: 0x400000 })); tilak.scale.set(1, 1, .4); onFace(tilak, 0, .48, 10.05);
+const nose = new THREE.Mesh(new THREE.SphereGeometry(.55, 16, 12), new THREE.MeshStandardMaterial({ map: moonTex, color: 0xf3dfb0, roughness: .9 })); onFace(nose, 0, -.02, 10.1);
+// soft clouds he floats on
+const cloudM = new THREE.MeshStandardMaterial({ color: 0xf2eeff, roughness: 1, emissive: 0x3a3a7a, emissiveIntensity: .35 }); const clouds = new THREE.Group(); host.add(clouds);
+[[-11, -11, 4, 5], [-5, -12.5, 2, 6.2], [2, -12, 3, 6.6], [9, -11.5, 2, 5.4], [14, -10, 1, 4], [-15, -9.5, 0, 3.6], [0, -15, 4, 6], [-8, -15.5, 3, 5], [8, -15.2, 3, 5.2]].forEach(([x, y, z, r]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), cloudM); m.position.set(x, y, z); m.scale.y = .78; clouds.add(m); }); clouds.scale.setScalar(.62); clouds.position.y = -6;
+
+// ---------- hands: soft cartoon hands with golden bangles, floating beside him ----------
+const handM = new THREE.MeshStandardMaterial({ color: 0xf3dfae, roughness: .7, emissive: 0x6a5228, emissiveIntensity: .3 });
+const goldM = new THREE.MeshStandardMaterial({ color: 0xffc94a, metalness: .9, roughness: .3, emissive: 0x5a3800, emissiveIntensity: .5 });
+function makeHand(sd) {   // sd = -1 hand on the left of the screen, +1 on the right; the thumb points in toward him
+  const g = new THREE.Group(), palm = new THREE.Group(); g.add(palm); palm.position.y = 1.7;
+  const p = new THREE.Mesh(new THREE.SphereGeometry(1.45, 32, 24), handM); p.scale.set(1.05, 1.08, .62); palm.add(p);
+  const fingers = [];
+  [[-.78, 1.05, .9], [-.27, 1.32, 1.08], [.27, 1.32, 1.12], [.78, 1.08, .92]].forEach(([x, y, l]) => { const piv = new THREE.Group(); piv.position.set(x * sd * -1, y, 0); piv.rotation.z = x * -.18 * sd * -1;
+    const f = new THREE.Mesh(new THREE.CapsuleGeometry(.37, l, 6, 14), handM); f.position.y = l / 2 + .2; piv.add(f); palm.add(piv); fingers.push(piv); });
+  const tp = new THREE.Group(); tp.position.set(-sd * 1.15, -.2, .15); tp.rotation.z = -sd * .95; const th = new THREE.Mesh(new THREE.CapsuleGeometry(.4, .85, 6, 14), handM); th.position.y = .7; tp.add(th); palm.add(tp);
+  const cuff = new THREE.Mesh(new THREE.TorusGeometry(.95, .26, 12, 32), goldM); cuff.rotation.x = Math.PI / 2; cuff.position.y = .05; g.add(cuff);
+  const cuff2 = new THREE.Mesh(new THREE.TorusGeometry(.9, .14, 8, 28), goldM); cuff2.rotation.x = Math.PI / 2; cuff2.position.y = -.45; g.add(cuff2);
+  g.scale.setScalar(1.22); g.userData = { fingers, tp, sd }; host.add(g); return g;
+}
+const hands = [makeHand(-1), makeHand(1)];
+// hand poses: x, y, z, rz (tilt), ry (turn), curl (0 open .. 1 closed)
+const P = {
+  rest: (sd) => [sd * 12.6, -5.2, 4, -sd * .35, 0, .35],
+  up: (sd) => [sd * 13.2, 1.5, 3, -sd * .55, 0, .05],          // spin: arms thrown out
+  present: (sd) => [sd * 11.8, -9.2, 6.5, -sd * 2.05, sd * .25, .05],   // open palm pointing down to the card
+  bye: (sd) => [sd * 12.6, 2.4, 5.5, -sd * .12, 0, 0],
+};
+const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+function handPose(h, t, a) {
+  const sd = h.userData.sd; let q = P.rest(sd);
+  // talking: little bounces with the voice, an open gesture now and then
+  const ph = sd > 0 ? 0 : 1.7, talk = Math.min(1, a * 1.6);
+  q[1] += Math.sin(t * 2.3 + ph) * .45 + talk * .9 * Math.sin(t * 6.5 + ph);
+  q[0] += Math.sin(t * 1.3 + ph) * .3; q[3] += Math.sin(t * 1.9 + ph) * .14 - sd * talk * .25; q[5] = .35 - talk * .3 + .12 * Math.sin(t * 3 + ph);
+  const gest = Math.max(0, Math.sin(t * .9 + ph * 2)); q = mix(q, [sd * 13.4, -1.6, 5, -sd * 1.05, 0, 0], smooth(.55, 1, gest) * .8);
+  // at every new rashi the hand on the right points to the card
+  if (sd > 0) for (const c of SPEC.cues) { const w = smooth(c - .3, c + .25, t) * (1 - smooth(c + 1.5, c + 2.1, t)); if (w > 0) q = mix(q, P.present(sd), w); }
+  // spin intro, then bye-bye
+  q = mix(q, P.up(sd), 1 - smooth(SPEC.spinEnd - .2, SPEC.spinEnd + .6, t));
+  const b = smooth(SPEC.byeStart, SPEC.byeStart + .5, t);
+  if (b > 0) { const by = P.bye(sd); by[3] += sd * .5 * Math.sin((t - SPEC.byeStart) * 2 * Math.PI * 2.1) - sd * .1; by[0] += .5 * Math.sin((t - SPEC.byeStart) * 2 * Math.PI * 2.1); q = mix(q, by, b); }
+  h.position.set(q[0], q[1], q[2]); h.rotation.set(0, q[4], q[3]);
+  h.userData.fingers.forEach((f, i) => f.rotation.x = q[5] * (1.1 + i * .12)); h.userData.tp.rotation.x = q[5] * .6;
+}
+
+// ---------- the cards (HTML on top of the 3D picture) ----------
+const cards = document.getElementById('cards');
+const SC = SPEC.scenes.map((s, i) => { const d = document.createElement('div'); d.className = 'sc ' + (s.cls || ''); if (s.acc) d.style.setProperty('--acc', s.acc); d.innerHTML = s.html; cards.appendChild(d); return d; });
+function fit() {   // shrink a card's text until it fits
+  SC.forEach((d) => { d.style.display = 'flex'; let z = 1; while (d.scrollHeight > d.clientHeight + 2 && z > .6) { z -= .03; d.style.setProperty('--z', z); } d.style.display = 'none'; d.querySelectorAll('.g').forEach((g) => g.style.opacity = 0); });
+}
+function cardsAt(t) {
+  SPEC.scenes.forEach((s, i) => { const d = SC[i]; const on = t >= s.t0 && t < s.t1; d.style.display = on ? 'flex' : 'none'; if (!on) return;
+    const fi = smooth(s.t0, s.t0 + .35, t), fo = 1 - smooth(s.t1 - .3, s.t1, t); d.style.opacity = Math.min(fi, fo); d.style.transform = `translateY(${(1 - fi) * 30}px) scale(${.97 + .03 * fi})`;
+    d.querySelectorAll('.g').forEach((g) => { const gt = s.g[g.dataset.g] ?? s.t0; const k = smooth(gt, gt + .45, t); g.style.opacity = k; g.style.transform = `translateY(${(1 - k) * (1 - k) * 36}px)`; }); });
+  document.getElementById('top').style.opacity = smooth(.2, 1.2, t); document.getElementById('foot').style.opacity = smooth(1.5, 2.5, t);
+}
+
+window.frame = (t, a = 0, r = 0) => {
+  drawMouth(a, r);
+  // spin intro: ten fast turns while he grows in, then he settles and smiles
+  const S = SPEC.spinEnd, k = Math.min(1, t / S), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const spin = t < S ? e * Math.PI * 2 * 10 : 0;
+  const grow = .35 + .65 * smooth(0, 1.1, t), settle = t > S ? 1 + .06 * Math.sin((t - S) * 9) * Math.exp(-(t - S) * 3) : 1;
+  host.scale.setScalar(grow * settle); host.position.y = Math.sin(t * 1.4) * .45;
+  moon.rotation.y = spin + Math.sin(t * .6) * .12 * smooth(S, S + 1, t); moon.rotation.z = Math.sin(t * .9) * .05 + (t < S ? Math.sin(t * 6) * .08 : 0);
+  hands.forEach((h) => { handPose(h, t, a); if (t < S) { const ang = spin, sd = h.userData.sd; h.position.x = Math.cos(ang) * sd * 13.2; h.position.z = -Math.sin(ang) * sd * 13.2 + 2; } });
+  clouds.position.y = -6 + Math.sin(t * 1.1) * .25;
+  glows.forEach(([g, o]) => g.material.opacity = o * (1 + .6 * (1 - smooth(S - .5, S + .8, t))));
+  // a happy look: eyebrows lift with the voice, eyes blink
+  brows.forEach((b) => b.position.y = b.userData.y0 + Math.min(1, a * 1.5) * .25 + (t > SPEC.byeStart ? .3 : 0));
+  const bl = ((t % 3.6) > 3.42) ? 1 : 0; eyes.forEach((g) => { g.userData.lid.rotation.x = bl ? .2 : -1.5; g.userData.lash.visible = !bl; });
+  planets.forEach((p) => { const an = p.ph + t * p.sp * .55; p.m.position.set(Math.cos(an) * p.R0, 0, Math.sin(an) * p.R0); p.m.rotation.y = t * .8; });
+  stars.forEach(([s, p]) => s.material.opacity = .45 + .55 * Math.abs(Math.sin(t * 1.5 + p)));
+  cardsAt(t);
+  R.render(scene, cam);
+};
+document.fonts.ready.then(() => { fit(); window.frame(0); window.__ready = 1; });
+</script></body></html>

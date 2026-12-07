@@ -208,3 +208,44 @@ def faq(job, D, C):
 
 BUILDERS = dict(panchang=panchang, rashifal=rashifal, choghadiya=choghadiya, weekly=weekly, vrat=vrat, festival=festival, gochar=gochar, eclipse=eclipse,
                 learn=learn, nakshatra=nakshatra, numerology=numerology, mantra=mantra, remedy=remedy, faq=faq)
+
+
+# ---------- Chanda Mama hosts the four rashifal videos (engine/host.py) ----------
+from engine import host as HO
+ORD = ['पहले', 'दूसरे', 'तीसरे', 'चौथे', 'पाँचवें', 'छठे', 'सातवें', 'आठवें', 'नौवें', 'दसवें', 'ग्यारहवें', 'बारहवें']
+CATEGORY.update(monthly='मासिक राशिफल', yearly='वार्षिक राशिफल')
+OUTRO_HOST = 'वीडियो अच्छा लगे तो व्हाट्सऐप, फ़ेसबुक और इंस्टाग्राम पर शेयर करें, और चैनल को सब्सक्राइब करें।'
+
+def h_rashifal(job, D, C):
+    d, m = D['dateHi'].split(' ')[0], D['dateHi'].split(' ')[1]
+    S = [HO.card_title('चंदा मामा के साथ', 'आज का<br>राशिफल', f"{D['dateHi']} · {D['vara']}", f"चंद्रमा {D['moonSign']} राशि में", C['intro'])]
+    for i, rs in enumerate(D['rashis']):
+        L = C['lines'][i]
+        S.append(HO.card_rashi(i, rs['name'], L['text'], sub=f"चंद्रमा {ORD[rs['moonHouse'] - 1]} भाव में", tone=rs['tone'], meta=[('शुभ रंग', L['color']), ('शुभ अंक', L['number'])],
+                               spoken_meta=f"शुभ रंग {L['color']}, शुभ अंक {L['number']}।"))
+    S.append(HO.card_outro('आज के लिए बस इतना ही!', OUTRO_HOST, C.get('bye', 'आपका दिन शुभ हो। फिर मिलेंगे, बाय बाय!')))
+    return dict(name='rashifal', host=True, tag=f'दैनिक राशिफल · {d} {m}', scenes=S, speed=1.08)
+
+def h_weekly(job, D, C):
+    d = job['data']
+    S = [HO.card_title('चंदा मामा के साथ', 'साप्ताहिक<br>राशिफल', f"{d['from']} – {d['to']}", 'सभी 12 राशियाँ', C['intro'])]
+    S += [HO.card_rashi(i, RASHI[i], C['lines'][i], sub='इस सप्ताह') for i in range(12)]
+    S.append(HO.card_outro('इस सप्ताह के लिए बस इतना ही!', OUTRO_HOST, C.get('bye', 'आपका सप्ताह शुभ हो। फिर मिलेंगे, बाय बाय!')))
+    return dict(name='weekly', host=True, tag='साप्ताहिक राशिफल', scenes=S, speed=1.06)
+
+def h_monthly(job, D, C):
+    d = job['data']
+    S = [HO.card_title('चंदा मामा के साथ', f"{d['monthHi'].split()[0]}<br>मासिक राशिफल", d['monthHi'], 'सभी 12 राशियाँ', C['intro'])]
+    S += [HO.card_rashi(i, RASHI[i], C['lines'][i], sub=d['monthHi']) for i in range(12)]
+    S.append(HO.card_outro('इस महीने के लिए बस इतना ही!', OUTRO_HOST, C.get('bye', 'आपका महीना मंगलमय हो। फिर मिलेंगे, बाय बाय!')))
+    return dict(name='monthly', host=True, tag=f"मासिक राशिफल · {d['monthHi']}", scenes=S, speed=1.06)
+
+def h_yearly(job, D, C):
+    d = job['data']; i = d['idx']; y = d['year']
+    S = [HO.card_title('चंदा मामा के साथ', f"{d['rashi']} राशि<br>राशिफल {y}", 'करियर · धन · परिवार · सेहत · उपाय', 'गुरु और शनि का गोचर', C['intro'])]
+    for sec in C['sections']:
+        S.append(HO.card_rashi(i, sec['label'], sec['text'], sub=f"{d['rashi']} राशि · {y}", spoken_name=sec['label'] + '।'))
+    S.append(HO.card_outro(f'{d["rashi"]} राशि को नया साल मुबारक!', OUTRO_HOST, C.get('bye', 'नया साल आपके लिए शुभ हो। फिर मिलेंगे, बाय बाय!')))
+    return dict(name='yearly', host=True, tag=f'वार्षिक राशिफल {y}', scenes=S, speed=1.04)
+
+BUILDERS.update(rashifal=h_rashifal, weekly=h_weekly, monthly=h_monthly, yearly=h_yearly)

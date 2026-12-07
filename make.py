@@ -7,6 +7,7 @@ Needs out/DATE/plan.json (node plan.js), out/DATE/data.json (node data.js) and o
 import json, os, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine.video import build
+from engine.host import build_host
 from engine.builders import BUILDERS, CATEGORY
 from voice import say, SR as VSR, prefetch
 
@@ -36,15 +37,16 @@ for j in jobs:
     C = content(j['type'])
     if C is not None: specs[j['type']] = BUILDERS[j['type']](j, D, C)
 if '--frames' not in args and specs:   # ask GitHub for all of today's Google voice lines in one go
-    prefetch([sc.get('voice') for sp in specs.values() for sc in sp['scenes']], tag=f"{DATE}-{'-'.join(specs)}")
+    prefetch([x for sp in specs.values() for sc in sp['scenes'] for x in ([g['text'] for g in sc['segs']] if 'segs' in sc else [sc.get('voice')])], tag=f"{DATE}-{'-'.join(specs)}")
 for j in jobs:
     t = j['type']; C = content(t)
     if C is None: print('skip (no content):', t); continue
     spec = specs[t]
     work = os.path.join(OUT, t); out = os.path.join(OUT, f'{t}.mp4')
+    B = build_host if spec.get('host') else build   # Chanda Mama hosts the rashifal videos
     if '--frames' in args:
-        build(spec, out, work, say, VSR, frames_only=True); print('frames:', work); continue
-    secs = build(spec, out, work, say, VSR, speed=spec.get('speed', 1.0))
+        B(spec, out, work, say, VSR, frames_only=True); print('frames:', work); continue
+    secs = B(spec, out, work, say, VSR, speed=spec.get('speed', 1.0))
     desc = C['yt_desc'].rstrip() + f"\n\n📞 कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए संपर्क करें: 9729222224\n🌐 https://www.babajyotish.com (🔗 लिंक बायो में)\n\nशेयर करें: WhatsApp · Facebook · Instagram\n\nश्रेणी: {CATEGORY[t]}"
     posts.append(dict(type=t, time=j['post'], title=C['yt_title'][:100], description=desc[:4900], tags=C.get('tags', [])[:15], file=f'{t}.mp4', seconds=secs))
     print(f'{t}: {secs} s → {out}')

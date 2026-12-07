@@ -48,6 +48,27 @@ if (wd === 0) {
   job('weekly', '07:30', { data: { from: hiDate(Y, M, D), to: hiDate(y6, m6, d6), days, planets } });
 }
 
+// 2b) monthly rashifal on the 1st of every month, and the next year's rashifal one rashi a day from 20 to 31 December
+const ORD = ['पहले', 'दूसरे', 'तीसरे', 'चौथे', 'पाँचवें', 'छठे', 'सातवें', 'आठवें', 'नौवें', 'दसवें', 'ग्यारहवें', 'बारहवें'];
+const SLOW = ['Jupiter', 'Saturn', 'Rahu', 'Ketu'];
+const evList = (y0, m0, y1, m1) => { const a = jdOf(y0, m0, 1, 0), b = jdOf(y1, m1, 1, 0);
+  return [...A.yearTransits(y0), ...(y1 !== y0 ? A.yearTransits(y1) : [])].filter((e) => e.jd >= a && e.jd < b && e.planet !== 'Moon')
+    .map((e) => ({ planet: PLANET_HI[e.planet], kind: e.kind === 'ingress' ? 'राशि परिवर्तन' : e.kind === 'retro' ? 'वक्री' : 'मार्गी', sign: RASHI_HI[e.kind === 'ingress' ? e.sign : A.signOf(A.sidereal(e.jd)[e.planet])], at: when(e.jd).dateHi, slow: SLOW.includes(e.planet) })); };
+const signsAt = (jd) => { const s = A.sidereal(jd), o = {}; for (const k of ['Sun', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']) o[k] = A.signOf(s[k]); return o; };
+if (D === 1) {
+  const s0 = signsAt(jdOf(Y, M, 1, 6)); const [ny, nm] = M === 12 ? [Y + 1, 1] : [Y, M + 1];
+  const ecl = [...A.eclipses(Y)].filter((e) => { const t = L(e.jd); return t.y === Y && t.m === M; }).map((e) => ({ kind: e.kind === 'Solar' ? 'सूर्य ग्रहण' : 'चंद्र ग्रहण', at: when(e.jd).dateHi }));
+  job('monthly', '07:45', { data: { monthHi: `${GM[M - 1]} ${Y}`, planets: Object.fromEntries(Object.entries(s0).map(([k, v]) => [PLANET_HI[k], RASHI_HI[v]])), events: evList(Y, M, ny, nm), eclipses: ecl,
+    houses: RASHI_HI.map((n, i) => ({ rashi: n, ...Object.fromEntries(SLOW.concat(['Sun']).map((k) => [PLANET_HI[k], ORD[(s0[k] - i + 12) % 12]])) })) } });
+}
+if (M === 12 && D >= 20) {
+  const i = D - 20, YY = Y + 1, s0 = signsAt(jdOf(YY, 1, 1, 6));
+  const ev = evList(YY, 1, YY + 1, 1).filter((e) => e.slow).map((e) => ({ ...e, house: ORD[(RASHI_HI.indexOf(e.sign) - i + 12) % 12] }));
+  const ecl = A.eclipses(YY).map((e) => ({ kind: e.kind === 'Solar' ? 'सूर्य ग्रहण' : 'चंद्र ग्रहण', at: when(e.jd).dateHi, sign: RASHI_HI[A.signOf(A.sidereal(e.jd).Moon)] }));
+  job('yearly', '16:00', { data: { idx: i, rashi: RASHI_HI[i], year: YY, start: Object.fromEntries(SLOW.map((k) => [PLANET_HI[k], { sign: RASHI_HI[s0[k]], house: ORD[(s0[k] - i + 12) % 12] }])), events: ev, eclipses: ecl,
+    sadeSati: [((s0.Saturn - i + 12) % 12) + 1].map((h) => h === 12 ? 'साढ़ेसाती का पहला चरण' : h === 1 ? 'साढ़ेसाती का दूसरा चरण' : h === 2 ? 'साढ़ेसाती का अंतिम चरण' : h === 4 || h === 8 ? 'शनि की ढैय्या' : '')[0] } });
+}
+
 // 3) evening series by weekday (Sunday has the weekly video instead)
 const SERIES = { 1: 'learn', 2: 'nakshatra', 3: 'numerology', 4: 'mantra', 5: 'remedy', 6: 'faq' };
 if (SERIES[wd]) {
@@ -90,7 +111,7 @@ for (const e of ecl) {
 }
 
 // 8) one article a day, on the most interesting subject of the day
-const PRI = ['festival', 'gochar', 'eclipse', 'vrat', 'weekly', 'learn', 'nakshatra', 'numerology', 'mantra', 'remedy', 'faq'];
+const PRI = ['festival', 'gochar', 'eclipse', 'vrat', 'monthly', 'yearly', 'weekly', 'learn', 'nakshatra', 'numerology', 'mantra', 'remedy', 'faq'];
 const basis = PRI.map((t) => jobs.find((j) => j.type === t)).find(Boolean) || jobs.find((j) => j.type === 'panchang');
 const blog = { publish: '09:00', basedOn: basis.type, slugHint: `${basis.type}-${DATE}` };
 const plan = { date: DATE, dateHi: hiDate(Y, M, D), vara: VARA[wd], weekNo, jobs, blog };

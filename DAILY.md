@@ -25,14 +25,28 @@ painted look, run with `BJ_3D=0`.
 | type | when | look |
 |---|---|---|
 | panchang | daily 06:00 | 3D sunrise over riverside temples |
-| rashifal | daily 06:30 | 3D Navagraha around the Sun, flying to the Moon |
+| rashifal | daily 06:30 | **Chanda Mama hosts** (see below) |
 | choghadiya | daily 07:00 | 3D turning brass astrolabe |
-| weekly | Sunday 07:30 | deep space with Jupiter |
+| weekly | Sunday 07:30 | **Chanda Mama hosts** |
+| monthly | the 1st of every month 07:45 | **Chanda Mama hosts** |
+| yearly | 20–31 December 16:00, one rashi a day (मेष on the 20th … मीन on the 31st), for the coming year | **Chanda Mama hosts** |
 | learn / nakshatra / numerology / mantra / remedy / faq | Mon–Sat 18:00 | parchment / Moon / sacred geometry / temple / garden / parchment |
 | vrat | 19:30, the evening before a vrat or festival | diyas and marigolds |
 | festival | 12:00, 3 days before a major festival | diyas and marigolds |
 | gochar | 12:00, when a planet changes sign or turns retrograde/direct (today 12:00 to tomorrow 12:00) | deep space with that planet |
 | eclipse | 12:30, 3 days before | eclipse corona |
+
+**Chanda Mama videos** (rashifal, weekly, monthly, yearly; engine/host.py + engine/host/host.html): he spins in ten
+times, speaks every line in first person as the Moon ("मैं आज आपके आठवें भाव में हूँ…") with a lip-synced smiling mouth and
+moving hands, planets revolve around him, the text appears on a card under him with a pause before each heading and
+sentence, and he waves bye with both hands at the end. Every content file for these has `intro` (spoken first, starting
+"नमस्ते दोस्तों! मैं हूँ आपका चंदा मामा।") and `bye` (the last words, ending "फिर मिलेंगे, बाय बाय!"). Rendering takes
+about 10 minutes per minute of video.
+- **monthly:** `plan.json` gives the month's planet signs, sign changes with dates, eclipses, and for each rashi the house
+  of Jupiter, Saturn, Rahu, Ketu and the Sun. One line per rashi, 16–24 words, mentioning the biggest change for that rashi.
+- **yearly:** one rashi per video (`data.idx`, `data.rashi`), with the year's Jupiter/Saturn/Rahu/Ketu sign changes and
+  the house each falls in from that rashi, the eclipses and `sadeSati`. `sections`: exactly 5 — साल कैसा रहेगा,
+  करियर और काम, धन और निवेश, परिवार और सेहत, उपाय — 20–32 words each. The `bye` names tomorrow's rashi.
 
 ## 2. Write the text: `out/DATE/content/<type>.json`, one file per job
 Use the file of the same name in `examples/` as the model for its fields; every field shown there is needed.
@@ -44,6 +58,7 @@ Use the file of the same name in `examples/` as the model for its fields; every 
   name. Never invent a festival, a time or a mantra.
   - Mantra texts come from `topics.json` only.
   - Translate festival names into their usual Hindi names (e.g. "Pradosh Vrat" on a Sunday → "रवि प्रदोष व्रत").
+- **Already written?** If `out/DATE/content/<type>.json` is already in the repo (written ahead of time), keep it as it is.
 - **Lengths** (they are spoken, and every video must stay under 3 minutes):
   - rashifal lines: 14–20 words
   - weekly and gochar lines: 12–18 words
@@ -69,7 +84,7 @@ too long, shorten it in the content file and run `--frames` again.
 ```
 python3 make.py DATE              # renders every video (about 6–8 minutes per minute of video) and writes out/DATE/posts.json
 ```
-Render the morning videos first (`python3 make.py DATE panchang rashifal choghadiya`), then the rest. If a video
+Before rendering, call Metricool `getScheduledPosts` for today: a video whose YouTube title is already scheduled was made ahead of time, so leave it out of the render (and of posting). Render the morning videos first (`python3 make.py DATE panchang rashifal choghadiya`), then the rest. If a video
 fails, fix it and render just that type again.
 
 ## 4. Host the files
@@ -98,7 +113,7 @@ Make **one `createScheduledPost` per entry in `out/DATE/posts.json`**, with ever
 - **AI labels:** the videos are graphics and text, not realistic people or events, so the AI / "altered or synthetic
   content" labels do not apply.
 - **Duplicates:** first call `getScheduledPosts` for today (extendedRange true). If a post with the same YouTube title
-  already exists, skip it.
+  already exists, skip it — and don't render that video at all (it was made and scheduled ahead of time).
 - **If a network rejects the post** (e.g. Instagram is not a professional account), schedule it again without that
   network and say so in the report.
 
