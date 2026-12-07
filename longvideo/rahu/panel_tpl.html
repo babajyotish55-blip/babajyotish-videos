@@ -1,0 +1,191 @@
+<!doctype html><html><head><meta charset="utf-8"><style>/*FONTS*/
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:Mukta,'DejaVu Sans',sans-serif}
+#base{position:absolute;inset:0;width:1920px;height:1080px}
+#panel{position:absolute;left:860px;top:0;width:1040px;height:1080px}
+.brand{position:absolute;top:22px;right:34px;display:flex;align-items:center;gap:10px;color:#fff;font:600 34px Mukta,'DejaVu Sans',sans-serif;text-shadow:0 2px 8px #000;z-index:5}
+.brand img{width:52px}
+.phone{position:absolute;left:24px;bottom:22px;background:#f08a24;color:#fff;font:700 30px Mukta,'DejaVu Sans',sans-serif;padding:6px 22px;border-radius:30px;border:3px solid #fff3dc;z-index:5}
+.prog{position:absolute;left:0;right:0;top:0;height:7px;background:rgba(255,255,255,.15);z-index:6}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb020,#ff5a1a)}
+.ch{position:absolute;inset:0;opacity:0}
+.kick{position:absolute;top:92px;left:20px;font:700 32px Mukta,'DejaVu Sans',sans-serif;color:#ffd27a;background:rgba(40,8,50,.7);border:2px solid #f2c24e;border-radius:30px;padding:4px 22px}
+.ctitle{position:absolute;top:140px;left:20px;right:20px;padding-bottom:24px;font:400 86px/1.15 'Yatra One';background:linear-gradient(#fff3b0,#ffb020 55%,#e0500a);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,120,20,.6)) drop-shadow(0 4px 0 #2a0602)}
+.a{opacity:0}
+/* hook */
+.htitle{position:absolute;top:230px;left:0;right:0;padding-bottom:60px;text-align:center;font:400 250px/1.1 'Yatra One';background:linear-gradient(#fff3b0,#ffb020 45%,#e0400a 85%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(255,120,20,.9)) drop-shadow(0 8px 0 #3a0a02)}
+.hsub{position:absolute;top:560px;left:0;right:0;text-align:center;font:700 58px Mukta,'DejaVu Sans',sans-serif;color:#ffe2a8;text-shadow:0 0 18px rgba(255,120,20,.9)}
+/* story */
+.stage{position:absolute;top:270px;left:170px;width:700px;height:480px;text-align:center}
+.stage .ic{position:absolute;inset:0 0 90px 0;opacity:0}
+.stage .ic svg{width:380px;height:380px;filter:drop-shadow(0 0 30px rgba(255,170,60,.7))}
+.stage .lb{position:absolute;left:0;right:0;bottom:-10px;font:400 64px 'Yatra One';color:#ffd23f;text-shadow:0 4px 0 #2a0602;opacity:0}
+.strip{position:absolute;top:790px;left:20px;right:20px;display:flex;gap:16px;justify-content:center}
+.strip div{width:120px;height:120px;border-radius:24px;background:rgba(40,10,60,.7);border:3px solid rgba(242,194,78,.7);opacity:0;padding:10px}
+.strip svg{width:100%;height:100%}
+/* facts */
+.facts{position:absolute;top:290px;left:20px;right:20px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.tile{background:linear-gradient(160deg,rgba(70,16,90,.88),rgba(24,6,36,.9));border:3px solid #f2c24e;border-radius:28px;padding:18px 26px;box-shadow:0 0 30px rgba(255,150,60,.35);height:170px}
+.tile b{display:block;font:400 64px/1.1 'Yatra One';color:#ffd23f}
+.tile span{font:700 34px Mukta,'DejaVu Sans',sans-serif;color:#fff}
+/* houses */
+.kundli{position:absolute;top:270px;left:30px;width:580px;height:580px}
+.hcard{position:absolute;top:300px;left:650px;width:370px;background:linear-gradient(160deg,rgba(70,16,90,.9),rgba(24,6,36,.92));border:3px solid #f2c24e;border-radius:28px;padding:26px;text-align:center}
+.hcard b{display:block;font:400 76px 'Yatra One';color:#ffd23f}
+.hcard span{display:block;font:700 40px/1.3 Mukta,'DejaVu Sans',sans-serif;color:#fff;margin-top:8px}
+.note{position:absolute;top:500px;left:650px;width:370px;background:rgba(255,248,232,.95);color:#4a1a08;border-radius:24px;padding:22px;font:700 34px/1.35 Mukta,'DejaVu Sans',sans-serif;border:3px solid #f2c24e}
+/* kaal */
+.week{position:absolute;top:760px;left:20px;right:20px;display:flex;gap:12px}
+.week div{flex:1;background:rgba(255,246,227,.95);border:3px solid #5a2a0c;border-radius:20px;text-align:center;padding:8px 2px;opacity:0}
+.week b{display:block;font:700 34px Mukta,'DejaVu Sans',sans-serif;color:#5a2a0c}.week span{font:700 50px Khand,'DejaVu Sans';color:#c2410c}
+.week div.hl{background:#e63946;border-color:#fff}.week div.hl b,.week div.hl span{color:#fff}
+.dos{position:absolute;top:760px;left:20px;right:20px;display:flex;gap:20px}
+.dos div{flex:1;border-radius:24px;padding:14px 18px;font:700 36px Mukta,'DejaVu Sans',sans-serif;color:#fff}
+.dos .no{background:#b8303a;border:3px solid #ffd0cc}.dos .ok{background:#2a8a4a;border:3px solid #c8f0c0}
+.site{position:absolute;top:900px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffd23f;color:#3a0a02;font:700 40px Mukta,'DejaVu Sans',sans-serif;padding:8px 30px;border-radius:40px}
+/* good / remedy lists */
+.quote{position:absolute;top:300px;left:40px;right:40px;text-align:center;font:400 72px/1.25 'Yatra One';color:#fff3dc;text-shadow:0 0 20px rgba(255,140,40,.7)}
+.list{position:absolute;top:290px;left:30px;right:30px}
+.li{display:flex;align-items:center;gap:22px;background:linear-gradient(90deg,rgba(60,14,80,.92),rgba(24,6,36,.85));border:3px solid #f2c24e;border-radius:24px;padding:14px 22px;margin-bottom:18px;font:700 42px Mukta,'DejaVu Sans',sans-serif;color:#fff}
+.li i{flex:none;width:62px;height:62px;border-radius:50%;background:#2a9d4a;color:#fff;font:700 40px/62px 'DejaVu Sans';text-align:center;font-style:normal}
+.li.warn i{background:#e0a020}
+.scroll{position:absolute;top:290px;left:60px;right:60px;background:linear-gradient(#fff8e6,#f3dcab);border:6px solid #a8641a;border-radius:20px;padding:30px;text-align:center;box-shadow:0 0 50px rgba(255,190,90,.6)}
+.scroll small{display:block;font:700 36px 'Tiro Devanagari Hindi';color:#a8321a}.scroll b{display:block;font:400 76px/1.3 'Tiro Devanagari Hindi';color:#5a1a08;margin-top:10px}
+/* myths */
+.myth{position:absolute;top:300px;left:30px;right:30px}
+.mc{border-radius:28px;padding:24px 28px;margin-bottom:26px;display:flex;gap:22px;align-items:center;font:700 46px/1.25 Mukta,'DejaVu Sans',sans-serif;color:#fff;opacity:0}
+.mc i{flex:none;width:90px;height:90px;border-radius:50%;font:700 56px/90px 'DejaVu Sans';text-align:center;font-style:normal;background:#fff}
+.mc small{display:block;font:700 30px Mukta;opacity:.85}
+.mc.m{background:#9a2030;border:4px solid #ffb0b0}.mc.m i{color:#c0202a}.mc.t{background:#1f7a40;border:4px solid #b0f0c0}.mc.t i{color:#1f7a40}
+/* outro */
+.cta{position:absolute;top:300px;left:60px;right:60px;text-align:center;background:linear-gradient(160deg,rgba(70,16,90,.92),rgba(24,6,36,.94));border:4px solid #f2c24e;border-radius:34px;padding:30px;box-shadow:0 0 40px rgba(255,150,60,.5)}
+.cta div{font:700 40px Mukta,'DejaVu Sans',sans-serif;color:#ffe2a8}.cta b{display:block;font:700 96px Mukta,'DejaVu Sans',sans-serif;color:#fff;margin:6px 0}.cta small{font:700 40px Mukta;color:#ffd27a}
+.subb{position:absolute;top:720px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#e62117;color:#fff;font:700 56px Mukta,'DejaVu Sans',sans-serif;padding:14px 46px;border-radius:20px;box-shadow:0 8px 0 #8a0f0a}
+/* captions */
+#cap{position:absolute;left:880px;width:1000px;bottom:44px;text-align:center;z-index:4}
+#cap span.box{display:inline-block;background:rgba(10,3,16,.72);border-radius:22px;padding:6px 24px 12px;font:700 46px/1.3 Mukta,'DejaVu Sans',sans-serif;color:#fff}
+#cap .on{color:#ffb020}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 25% 50%,#fff,#ffe6b0 55%,#ffb060);opacity:0;z-index:9}
+</style></head><body>
+<img id="base">
+<div class="prog"><i id="pg"></i></div>
+<div class="brand"><img src="{A}/favicon.svg">Baba ज्योतिष</div>
+<div class="phone">📞 9729222224</div>
+<div id="panel"></div>
+<div id="cap"></div><div id="flash"></div>
+<script>
+/*DATA*/
+const ease = x => x<0?0:x>1?1:1-Math.pow(1-x,3);
+const back = x => { if(x<=0) return 0; if(x>=1) return 1; const c=1.7; return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2); };
+const ICON = {
+ ocean: '<svg viewBox="0 0 200 200"><path d="M100 30 L140 130 L60 130 Z" fill="#6a4a2a" stroke="#ffd27a" stroke-width="4"/><path d="M40 90 C70 70 130 110 160 90" stroke="#3a8a3a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M10 140 C30 125 50 155 70 140 C90 125 110 155 130 140 C150 125 170 155 190 140 L190 190 L10 190 Z" fill="#1f6ab0" stroke="#9ad0ff" stroke-width="4"/><path d="M10 165 C30 150 50 180 70 165 C90 150 110 180 130 165 C150 150 170 180 190 165" stroke="#9ad0ff" stroke-width="4" fill="none"/></svg>',
+ kalash: '<svg viewBox="0 0 200 200"><path d="M60 70 C30 100 40 170 100 175 C160 170 170 100 140 70 Z" fill="#e0a020" stroke="#fff0a8" stroke-width="5"/><rect x="70" y="55" width="60" height="20" rx="6" fill="#c07a10" stroke="#fff0a8" stroke-width="4"/><path d="M85 55 C80 30 120 30 115 55" fill="#3aa04a" stroke="#cff0b0" stroke-width="4"/><circle cx="100" cy="115" r="16" fill="#d0101e"/><path d="M60 40 C70 20 90 30 100 15 C110 30 130 20 140 40" fill="none" stroke="#bfe8ff" stroke-width="4"/></svg>',
+ lotus: '<svg viewBox="0 0 200 200"><g fill="#f58ab6" stroke="#ffe0ee" stroke-width="4"><path d="M100 40 C120 80 120 120 100 150 C80 120 80 80 100 40 Z"/><path d="M100 150 C60 140 40 110 40 80 C70 90 90 110 100 150 Z"/><path d="M100 150 C140 140 160 110 160 80 C130 90 110 110 100 150 Z"/></g><ellipse cx="100" cy="160" rx="70" ry="14" fill="#3a8a4a"/></svg>',
+ sunmoon: '<svg viewBox="0 0 200 200"><circle cx="65" cy="100" r="40" fill="#ffc030" stroke="#fff0a8" stroke-width="4"/><g stroke="#ffc030" stroke-width="6">'+[...Array(12)].map((_,i)=>{const a=i/12*6.283;return `<line x1="${65+Math.cos(a)*48}" y1="${100+Math.sin(a)*48}" x2="${65+Math.cos(a)*60}" y2="${100+Math.sin(a)*60}"/>`}).join('')+'</g><circle cx="145" cy="100" r="36" fill="#e8e8f8"/><circle cx="160" cy="92" r="32" fill="#1a0a2a"/><circle cx="105" cy="160" r="20" fill="#1a1030" stroke="#b080ff" stroke-width="4"/></svg>',
+ chakra: '<svg viewBox="0 0 200 200"><g class="spin"><circle cx="100" cy="100" r="62" fill="none" stroke="#ffd060" stroke-width="12"/>'+[...Array(16)].map((_,i)=>{const a=i/16*6.283;return `<path d="M${100+Math.cos(a)*68} ${100+Math.sin(a)*68} L${100+Math.cos(a+.12)*90} ${100+Math.sin(a+.12)*90} L${100+Math.cos(a-.08)*74} ${100+Math.sin(a-.08)*74} Z" fill="#ffb020"/>`}).join('')+'<circle cx="100" cy="100" r="18" fill="#ffd060"/>'+[...Array(8)].map((_,i)=>{const a=i/8*6.283;return `<line x1="100" y1="100" x2="${100+Math.cos(a)*58}" y2="${100+Math.sin(a)*58}" stroke="#ffd060" stroke-width="5"/>`}).join('')+'</g></svg>',
+ rahuketu: '<svg viewBox="0 0 200 200"><circle cx="65" cy="80" r="40" fill="#2a3558" stroke="#ffd060" stroke-width="5"/><path d="M35 55 L45 25 L55 45 L65 18 L75 45 L85 25 L95 55 Z" fill="#ffc030"/><circle cx="52" cy="80" r="6" fill="#ff9020"/><circle cx="78" cy="80" r="6" fill="#ff9020"/><path d="M120 150 C140 110 175 120 170 90 C165 70 140 80 150 100" fill="none" stroke="#6a5aa0" stroke-width="16" stroke-linecap="round"/><text x="65" y="165" font-size="36" text-anchor="middle" fill="#fff" font-family="DejaVu Sans">☊</text><text x="150" y="190" font-size="36" text-anchor="middle" fill="#fff" font-family="DejaVu Sans">☋</text></svg>',
+};
+const P = document.getElementById('panel'); const CH = [];
+D.TL.forEach((c, ci) => {
+  const el = document.createElement('div'); el.className = 'ch'; let h = '';
+  if (c.kind !== 'hook') h += `<div class="kick a" data-t="${c.t0+1.0}">${c.num ? 'अध्याय ' + c.num : 'अंत में'}</div><div class="ctitle a" data-t="${c.t0+1.1}" data-k="pop">${c.title}</div>`;
+  const B = c.beats;
+  if (c.kind === 'hook') h += `<div class="htitle a" data-t="${D.HOOK-.2}" data-k="pop">${c.title}</div><div class="hsub a" data-t="${D.HOOK+.6}">${c.sub}</div>`;
+  if (c.kind === 'story') { h += '<div class="stage">' + B.map((b,i)=>`<div class="ic" data-i="${i}">${ICON[b.vis.icon]}</div><div class="lb" data-i="${i}">${b.vis.label}</div>`).join('') + '</div><div class="strip">' + B.map((b,i)=>`<div class="a" data-t="${(B[i+1]||{t0:1e9}).t0}">${ICON[b.vis.icon]}</div>`).join('') + '</div>'; }
+  if (c.kind === 'nodes' || c.kind === 'kaal') h += `<canvas class="cv" width="1000" height="${c.kind==='kaal'?470:640}" style="position:absolute;top:${c.kind==='kaal'?270:260}px;left:20px"></canvas>`;
+  if (c.kind === 'kaal') { const WK=[['सोम',2],['शनि',3],['शुक्र',4],['बुध',5],['गुरु',6],['मंगल',7],['रवि',8]]; const b=B.find(x=>x.vis.step==='week');
+    h += '<div class="week">' + WK.map(([d,n],i)=>`<div data-t="${b.t0 + (b.t1-b.t0)*i/7}"><b>${d}</b><span>${n}</span></div>`).join('') + '</div>';
+    const d2=B.find(x=>x.vis.step==='dos'); h += `<div class="dos a" data-t="${d2.t0}"><div class="no">✕ नया काम, सौदा, यात्रा</div><div class="ok">✓ रोज़ का काम, पूजा-पाठ</div></div>`;
+    const s=B.find(x=>x.vis.step==='site'); h += `<div class="site a" data-t="${s.t0}" data-k="pop">babajyotish.com · रोज़ का पंचांग</div>`; }
+  if (c.kind === 'facts') h += '<div class="facts">' + B.map(b=>`<div class="tile a" data-t="${b.t0}" data-k="pop"><b>${b.vis.big}</b><span>${b.vis.small}</span></div>`).join('') + '</div>';
+  if (c.kind === 'houses') {
+    const HC = [[300,150],[150,60],[60,150],[150,300],[60,450],[150,540],[300,450],[450,540],[540,450],[450,300],[540,150],[450,60]];
+    h += `<svg class="kundli" viewBox="0 0 600 600"><rect x="4" y="4" width="592" height="592" fill="rgba(255,246,227,.95)" stroke="#a8641a" stroke-width="8"/><path d="M4 4 L596 596 M596 4 L4 596 M300 4 L596 300 L300 596 L4 300 Z" stroke="#a8321a" stroke-width="5" fill="none"/>` +
+      HC.map(([x,y],i)=>`<text x="${x}" y="${y+14}" text-anchor="middle" font-size="38" font-family="Khand,DejaVu Sans" font-weight="700" fill="#7a3a1a">${i+1}</text>`).join('') +
+      `<g id="rmark${ci}" opacity="0"><circle r="46" fill="#3a1a6a" stroke="#ffd060" stroke-width="5"/><text y="16" text-anchor="middle" font-size="44" fill="#ffd060" font-family="DejaVu Sans">☊</text></g></svg>`;
+    h += '<div class="hcard a" data-t="' + B[1].t0 + '"><b class="hn"></b><span class="ht"></span></div>';
+    const n = B.find(b=>b.vis.note); h += `<div class="note a" data-t="${n.t0}">ये सामान्य संकेत हैं। पूरा फल कुंडली, दशा और बाकी ग्रहों से तय होता है।</div>`;
+    c._hc = HC; }
+  if (c.kind === 'good') h += `<div class="quote a" data-t="${B[0].t0}" data-k="pop" data-out="${B[1].t0}">"मैं केवल परेशानी<br>नहीं देता।"</div><div class="list">` + B.slice(1).map(b=>`<div class="li a" data-t="${b.t0}" data-k="slide"><i>✓</i>${b.vis.item}</div>`).join('') + '</div>';
+  if (c.kind === 'remedy') h += `<div class="scroll a" data-t="${B[0].t0}" data-k="pop" data-out="${B[1].t0}"><small>॥ राहु बीज मंत्र ॥</small><b>ॐ भ्रां भ्रीं भ्रौं<br>सः राहवे नमः॥</b></div><div class="list">` + B.slice(1).map(b=>`<div class="li ${b.vis.warn?'warn':''} a" data-t="${b.t0}" data-k="slide"><i>${b.vis.warn?'!':'✓'}</i>${b.vis.item}</div>`).join('') + '</div>';
+  if (c.kind === 'myth') h += B.map((b,i)=>{ const tw = b.wt[b.words.findIndex(w=>w.startsWith('सच'))] || b.t0+2; return `<div class="myth" data-i="${i}"><div class="mc m" data-t="${b.t0}"><i>✕</i><div><small>भ्रम</small>${b.vis.myth}</div></div><div class="mc t" data-t="${tw}"><i>✓</i><div><small>सच</small>${b.vis.truth}</div></div></div>`}).join('');
+  if (c.kind === 'outro') { h += `<div class="quote a" data-t="${B[0].t0}" data-k="pop" data-out="${B[1].t0}">"मैं छाया हूँ, और छाया<br>वहीं बनती है जहाँ<br>रोशनी होती है।"</div>`;
+    h += `<div class="cta a" data-t="${B[1].t0}" data-k="pop"><div>अपनी कुंडली में राहु की स्थिति जानें</div><b>📞 9729222224</b><small>www.babajyotish.com</small></div><div class="subb a" data-t="${B[2].t0}" data-k="pop">▶ सब्सक्राइब करें</div>`; }
+  el.innerHTML = h; P.appendChild(el); CH.push(el);
+});
+const base = document.getElementById('base');
+function drawNodes(cv, t, b) {
+  const g = cv.getContext('2d'), w = cv.width, h = cv.height, cx = w/2, cy = h/2 + 20; g.clearRect(0,0,w,h);
+  const mode = b ? b.vis.mode : 'myth', lt = b ? t - b.t0 : 0;
+  if (mode === 'myth') { const sx = cx, sy = cy, R = 170; const sg = g.createRadialGradient(sx,sy,10,sx,sy,R*1.9); sg.addColorStop(0,'rgba(255,230,150,1)'); sg.addColorStop(.5,'rgba(255,140,40,.5)'); sg.addColorStop(1,'rgba(255,60,10,0)');
+    g.fillStyle = sg; g.beginPath(); g.arc(sx,sy,R*1.9,0,7); g.fill(); g.fillStyle = '#ffc030'; g.beginPath(); g.arc(sx,sy,R,0,7); g.fill();
+    const mx = sx - 420 + Math.min(1, lt/3.5)*420; g.fillStyle = '#0a0410'; g.beginPath(); g.arc(mx, sy, R*1.02, 0, 7); g.fill();
+    g.fillStyle = '#ff9020'; g.beginPath(); g.arc(mx-50, sy-30, 12, 0, 7); g.arc(mx+20, sy-30, 12, 0, 7); g.fill();
+    g.font = "700 40px Mukta"; g.textAlign = 'center'; g.fillStyle = '#ffe2a8'; g.fillText('पौराणिक कथा: राहु सूर्य को निगलता है', cx, h - 20); return; }
+  const tilt = .2, rx = 420, ry = 150;
+  const pE = a => [cx + Math.cos(a)*rx, cy + Math.sin(a)*ry];
+  const pM = a => { const x = Math.cos(a)*rx, y = Math.sin(a)*ry; return [cx + x*Math.cos(tilt) - y*Math.sin(tilt), cy + x*Math.sin(tilt) + y*Math.cos(tilt)]; };
+  const al = mode === 'plain' ? Math.min(1, lt/1.5) : 1;
+  g.globalAlpha = al; g.lineWidth = 5;
+  g.strokeStyle = '#ffc040'; g.beginPath(); for (let a=0;a<=6.3;a+=.05){const p=pE(a); a?g.lineTo(...p):g.moveTo(...p);} g.stroke();
+  g.strokeStyle = '#c8d0ff'; g.setLineDash([12,10]); g.beginPath(); for (let a=0;a<=6.3;a+=.05){const p=pM(a); a?g.lineTo(...p):g.moveTo(...p);} g.stroke(); g.setLineDash([]);
+  g.font = "700 30px Mukta"; g.fillStyle = '#ffc040'; g.textAlign='left'; g.fillText('सूर्य का पथ', 30, cy - ry - 20); g.fillStyle = '#c8d0ff'; g.fillText('चंद्रमा का पथ', 30, cy + ry + 60);
+  // nodes: where the two paths cross (found numerically)
+  let best = [[1e9,0],[1e9,0]]; for (let a=0;a<6.283;a+=.002){ const p=pE(a); let dmin=1e9; for(let b2=a-.6;b2<a+.6;b2+=.01){const q=pM(b2); const d=Math.hypot(p[0]-q[0],p[1]-q[1]); if(d<dmin)dmin=d;} const k = Math.cos(a)>0?0:1; if(dmin<best[k][0]) best[k]=[dmin,a]; }
+  const nodes = [pE(best[1][1]), pE(best[0][1])];
+  const show = mode === 'plain' ? 0 : Math.min(1, lt/1.2);
+  if (show > 0 || mode === 'eclipse') { [['राहु ☊','#b080ff'],['केतु ☋','#ff9a60']].forEach(([lab,col],i)=>{ const [x,y]=nodes[i]; g.globalAlpha = mode==='eclipse'?1:show; g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 30; g.beginPath(); g.arc(x,y,20,0,7); g.fill(); g.shadowBlur = 0;
+    g.font = "700 40px Mukta, DejaVu Sans"; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(lab, x, y - 36); }); }
+  g.globalAlpha = 1;
+  g.fillStyle = '#3a8aff'; g.beginPath(); g.arc(cx,cy,26,0,7); g.fill(); g.font = "700 28px Mukta"; g.textAlign = 'center'; g.fillStyle='#bfe0ff'; g.fillText('पृथ्वी', cx, cy + 62);
+  let sa, ma; if (mode === 'eclipse') { const k = Math.min(1, lt/3.2); sa = best[1][1] - 1.2*(1-k); ma = best[1][1] + 2.4*(1-k); } else { sa = t*.15; ma = t*.6; }
+  const S2 = pE(sa), M2 = pM(ma); g.fillStyle = '#ffc030'; g.shadowColor = '#ffa020'; g.shadowBlur = 40; g.beginPath(); g.arc(...S2, 34, 0, 7); g.fill(); g.shadowBlur = 0;
+  g.fillStyle = '#e8e8f8'; g.beginPath(); g.arc(...M2, 22, 0, 7); g.fill();
+  if (mode === 'eclipse' && lt > 3.2) { const k = Math.min(1,(lt-3.2)/1); g.fillStyle = `rgba(10,4,16,${.9*k})`; g.beginPath(); g.arc(...S2, 33, 0, 7); g.fill(); g.font = "700 44px Mukta"; g.fillStyle = '#ffe2a8'; g.fillText('ग्रहण!', S2[0], S2[1] - 60); }
+  if (mode === 'plain') { g.globalAlpha = 1; g.font = "400 60px 'Yatra One'"; g.fillStyle = '#ffd23f'; g.textAlign='center'; g.fillText('राहु = एक बिंदु, कोई पिंड नहीं', cx, h - 30); }
+}
+function drawKaal(cv, t, c, b) {
+  const g = cv.getContext('2d'), w = cv.width, h = cv.height, cx = w/2, cy = h - 30, R = 400, r = 230; g.clearRect(0,0,w,h);
+  const step = b ? b.vis.step : 'parts', bt = c.beats[0].t0;
+  for (let i=0;i<8;i++) { const k = Math.min(1, Math.max(0, (t - bt - .3 - i*.25)/.3)); if (k<=0) continue;
+    const a0 = Math.PI*(1-i/8), a1 = Math.PI*(1-(i+1)/8); const hl = step !== 'parts' && i === 1;
+    g.globalAlpha = k; g.fillStyle = hl ? '#e63946' : (i%2 ? '#ffe7b0' : '#ffd27a'); g.strokeStyle = '#5a2a0c'; g.lineWidth = 5;
+    g.beginPath(); g.arc(cx, cy, R, Math.PI + i*Math.PI/8, Math.PI + (i+1)*Math.PI/8); g.arc(cx, cy, r, Math.PI + (i+1)*Math.PI/8, Math.PI + i*Math.PI/8, true); g.closePath(); g.fill(); g.stroke();
+    const am = Math.PI + (i+.5)*Math.PI/8; g.font = "700 46px Khand, DejaVu Sans"; g.textAlign='center'; g.fillStyle = hl ? '#fff' : '#5a2a0c'; g.fillText(i+1, cx + Math.cos(am)*(R+r)/2, cy + Math.sin(am)*(R+r)/2 + 16); }
+  g.globalAlpha = 1; g.font = "700 30px Mukta"; g.fillStyle='#fff'; g.textAlign='center'; g.fillText('सूर्योदय', cx - R + 50, cy + 30); g.fillText('सूर्यास्त', cx + R - 50, cy + 30);
+  const sg = g.createRadialGradient(cx,cy,10,cx,cy,160); sg.addColorStop(0,'#fff3c0'); sg.addColorStop(.5,'#ffc030'); sg.addColorStop(1,'rgba(255,120,20,0)'); g.fillStyle = sg; g.beginPath(); g.arc(cx,cy,160,Math.PI,0); g.fill();
+  if (step !== 'parts') { g.font = "700 38px Mukta"; g.fillStyle = '#ffd23f'; g.fillText('उदाहरण: सोमवार का राहु काल', cx, 40); }
+}
+async function render(t, url) {
+  base.src = url; await base.decode();
+  document.getElementById('pg').style.width = (100*t/D.T) + '%';
+  let ci = 0; D.TL.forEach((c,i)=>{ if (t >= c.t0) ci = i; }); const c = D.TL[ci];
+  let b = null; c.beats.forEach(x=>{ if (t >= x.t0 - .1) b = x; });
+  CH.forEach((el,i)=>{ el.style.opacity = i===ci ? 1 : 0; });
+  const el = CH[ci];
+  el.querySelectorAll('.a').forEach(a => { const x = (t - parseFloat(a.dataset.t))/0.45, k = a.dataset.k, out = a.dataset.out ? Math.max(0, Math.min(1,(t - parseFloat(a.dataset.out))/0.4)) : 0;
+    const bx = /\b(site|subb)\b/.test(a.className) ? 'translateX(-50%) ' : '';
+    a.style.opacity = ease(x) * (1-out);
+    if (k==='pop') a.style.transform = bx + 'scale(' + (0.5 + 0.5*back(x)) + ')'; else if (k==='slide') a.style.transform = 'translateX(' + (120*(1-ease(x))) + 'px)'; else a.style.transform = bx + 'translateY(' + (30*(1-ease(x))) + 'px)'; });
+  if (c.kind === 'story') { const bi = b ? c.beats.indexOf(b) : -1;
+    el.querySelectorAll('.ic,.lb').forEach(n => { const i = +n.dataset.i, x = i === bi ? (t - c.beats[i].t0)/0.5 : 0; n.style.opacity = i === bi ? ease(x) : 0; n.style.transform = 'scale(' + (0.6 + 0.4*back(x)) + ')'; });
+    el.querySelectorAll('.spin').forEach(s => { s.setAttribute('transform', `rotate(${(t*240)%360} 100 100)`); }); }
+  if (c.kind === 'nodes') drawNodes(el.querySelector('.cv'), t, b);
+  if (c.kind === 'kaal') { drawKaal(el.querySelector('.cv'), t, c, b);
+    el.querySelectorAll('.week div').forEach((d,i,all) => { const tt = parseFloat(d.dataset.t); d.style.opacity = t >= tt - .3 ? 1 : 0; d.classList.toggle('hl', t >= tt && t < (i+1<all.length ? parseFloat(all[i+1].dataset.t) : 1e9) && b && b.vis.step === 'week'); }); }
+  if (c.kind === 'houses') { const hb = c.beats.filter(x=>x.vis.h>0); let cur = null; hb.forEach(x=>{ if (t >= x.t0 - .1) cur = x; });
+    const m = document.getElementById('rmark'+ci); const HC = c._hc;
+    if (cur && !(b && b.vis.note)) { const i = cur.vis.h - 1, j = Math.max(0, i - 1); const k = ease((t - cur.t0 + .1)/.6); const x = HC[j][0] + (HC[i][0]-HC[j][0])*(i?k:1), y = HC[j][1] + (HC[i][1]-HC[j][1])*(i?k:1);
+      m.setAttribute('transform', `translate(${x} ${y}) scale(${1 + .12*Math.sin(t*5)})`); m.setAttribute('opacity', 1);
+      el.querySelector('.hn').textContent = 'भाव ' + cur.vis.h; el.querySelector('.ht').textContent = cur.vis.tag; el.querySelector('.hcard').style.visibility = 'visible'; }
+    else { m.setAttribute('opacity', b && b.vis.note ? .4 : 0); if (b && b.vis.note) el.querySelector('.hcard').style.visibility = 'hidden'; } }
+  if (c.kind === 'myth') { const bi = b ? c.beats.indexOf(b) : -1; el.querySelectorAll('.myth').forEach(m => { const on = +m.dataset.i === bi; m.style.display = on ? 'block' : 'none';
+    m.querySelectorAll('.mc').forEach(x => { const k = (t - parseFloat(x.dataset.t))/.45; x.style.opacity = ease(k); x.style.transform = 'scale(' + (.6 + .4*back(k)) + ')'; }); }); }
+  // chapter flash
+  let fl = Math.max(0, 1 - Math.abs(t - D.HOOK)/.25); D.TL.slice(1).forEach(x => { fl = Math.max(fl, .9*Math.max(0, 1 - Math.abs(t - (x.t0 + .8))/.2)); }); document.getElementById('flash').style.opacity = fl;
+  // captions
+  const cap = document.getElementById('cap'); let s = null; c.beats.forEach(x => { if (t >= x.t0 && t <= x.t1 + .4) s = x; });
+  if (!s) { cap.innerHTML = ''; return; }
+  let wi = 0; s.wt.forEach((w,i)=>{ if (t >= w) wi = i; }); const c0 = Math.floor(wi/7)*7;
+  cap.innerHTML = '<span class="box">' + s.words.slice(c0, c0+7).map((w,i)=>`<span class="${c0+i===wi?'on':''}">${w}</span>`).join(' ') + '</span>';
+}
+</script></body></html>

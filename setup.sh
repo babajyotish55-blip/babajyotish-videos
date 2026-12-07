@@ -15,3 +15,4 @@ np.savez('voices-hi.npz', **{n: np.fromfile(f'package/voices/{n}.bin', dtype=np.
   rm -rf package *.tgz
 fi
 echo "voice model ready"
+pip install --break-system-packages -q pedalboard rembg 2>/dev/null || true   # long videos
