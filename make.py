@@ -8,10 +8,12 @@ import json, os, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine.video import build
 from engine.host import build_host
+from engine.babavideo import build_baba, lines as baba_lines
 from engine.builders import BUILDERS, CATEGORY
 from voice import say, SR as VSR, prefetch
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+OLD = os.environ.get('BJ_OLD_LOOK') == '1'
 DATE = sys.argv[1]; args = sys.argv[2:]
 OUT = os.path.join(ROOT, 'out', DATE)
 plan = json.load(open(os.path.join(OUT, 'plan.json'), encoding='utf-8'))
@@ -37,13 +39,14 @@ for j in jobs:
     C = content(j['type'])
     if C is not None: specs[j['type']] = BUILDERS[j['type']](j, D, C)
 if '--frames' not in args and specs:   # ask GitHub for all of today's Google voice lines in one go
-    prefetch([x for sp in specs.values() for sc in sp['scenes'] for x in ([g['text'] for g in sc['segs']] if 'segs' in sc else [sc.get('voice')])], tag=f"{DATE}-{'-'.join(specs)}")
+    prefetch([x for sp in specs.values() for x in (baba_lines(sp) if not sp.get('host') and not OLD else [x for sc in sp['scenes'] for x in ([g['text'] for g in sc['segs']] if 'segs' in sc else [sc.get('voice')])])], tag=f"{DATE}-{'-'.join(specs)}")
 for j in jobs:
     t = j['type']; C = content(t)
     if C is None: print('skip (no content):', t); continue
     spec = specs[t]
     work = os.path.join(OUT, t); out = os.path.join(OUT, f'{t}.mp4')
-    B = build_host if spec.get('host') else build   # Chanda Mama hosts the rashifal videos
+    # Chanda Mama hosts the rashifal videos; Baba ji presents every other type (BJ_OLD_LOOK=1 brings back the 3D look)
+    B = build_host if spec.get('host') else (build if OLD else build_baba)
     if '--frames' in args:
         B(spec, out, work, say, VSR, frames_only=True); print('frames:', work); continue
     secs = B(spec, out, work, say, VSR, speed=spec.get('speed', 1.0))

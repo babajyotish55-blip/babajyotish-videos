@@ -1,6 +1,6 @@
 # Baba ज्योतिष: daily videos runbook
 
-The scheduled task follows this every morning at about 04:37 IST. Everything on screen and in the voice-over is
+The scheduled task follows this every morning at about 04:07 IST. Everything on screen and in the voice-over is
 Hindi. The date (DATE) is today's date in IST, written YYYY-MM-DD.
 
 ## 0. Setup (fresh machine)
@@ -18,23 +18,39 @@ node plan.js DATE    # which videos to make today, and the facts for each → ou
 Every video shows the contact line "📞 कुंडली · गुण मिलान: 9729222224" throughout, and ends with a contact card whose
 number is read aloud (engine/video.py PHONE, engine/builders.py CONTACT_V). Every post's text includes it too (make.py).
 
-Every video has an animated **3D world** behind the Hindi text (engine/three/world.js, about 4 minutes per
-minute of video). If the 3D step fails, the engine falls back to the painted background by itself; to force the
-painted look, run with `BJ_3D=0`.
+## Owner's standing preferences (7 Dec 2026)
+- **Two looks only.** Chanda Mama hosts rashifal, weekly, monthly and yearly — no changes to those videos.
+  **Baba ji presents every other type** (panchang, choghadiya, learn, nakshatra, numerology, mantra, remedy, faq, vrat,
+  festival, gochar, eclipse).
+- **Voice:** the Google voice chosen by the owner (voice.py, `hi-IN-Chirp3-HD-Orus`), made by the GitHub `voice` workflow
+  with the `GOOGLE_TTS_KEY` secret. The offline voice is only a fallback.
+- **Light background music** under every video, quieter while the voice speaks.
+- **Baba ji videos** (engine/babavideo.py, character in engine/baba/): Baba ji appears as an **avatar** — on a floating
+  pink lotus, golden aura, a halo/chakra that **rotates** behind his head — and his first appearance is a **chamatkaar**:
+  darkness, a pillar of light from the sky, a bright flash with a chime and a burst of sparkles. Every **change of screen
+  has a white-gold flash** with sparkles and a soft swish. Backgrounds: **planets (navagraha) revolving around the Sun**
+  over teal / purple / orange / red (keep this colour combination; no spinning rays), with painted **temples and trees**
+  along the bottom; the first and last screens are a dusk sky over the temples. **Rahu's picture** appears wherever Rahu /
+  Rahu kaal is mentioned. Captions show the spoken word highlighted; text cards light up word by word. Baba ji's mouth
+  moves with the voice, he blinks and changes pose (teaching, pointing, namaste, holding the kundli, blessing).
+- Content files and their rules (section 2) are the same for both looks; engine/builders.py turns them into scenes.
+
+Baba ji videos render at about 3–4 minutes per minute of video (plus a few minutes for the Google voice to arrive).
+`BJ_OLD_LOOK=1 python3 make.py …` brings back the old 3D look for the non-Chanda types, only if the new one fails.
 
 | type | when | look |
 |---|---|---|
-| panchang | daily 06:00 | 3D sunrise over riverside temples |
+| panchang | daily 06:00 | Baba ji |
 | rashifal | daily 06:30 | **Chanda Mama hosts** (see below) |
-| choghadiya | daily 07:00 | 3D turning brass astrolabe |
+| choghadiya | daily 07:00 | Baba ji |
 | weekly | Sunday 07:30 | **Chanda Mama hosts** |
 | monthly | the 1st of every month 07:45 | **Chanda Mama hosts** |
 | yearly | 20–31 December 16:00, one rashi a day (मेष on the 20th … मीन on the 31st), for the coming year | **Chanda Mama hosts** |
-| learn / nakshatra / numerology / mantra / remedy / faq | Mon–Sat 18:00 | parchment / Moon / sacred geometry / temple / garden / parchment |
-| vrat | 19:30, the evening before a vrat or festival | diyas and marigolds |
-| festival | 12:00, 3 days before a major festival | diyas and marigolds |
-| gochar | 12:00, when a planet changes sign or turns retrograde/direct (today 12:00 to tomorrow 12:00) | deep space with that planet |
-| eclipse | 12:30, 3 days before | eclipse corona |
+| learn / nakshatra / numerology / mantra / remedy / faq | Mon–Sat 18:00 | Baba ji |
+| vrat | 19:30, the evening before a vrat or festival | Baba ji |
+| festival | 12:00, 3 days before a major festival | Baba ji |
+| gochar | 12:00, when a planet changes sign or turns retrograde/direct (today 12:00 to tomorrow 12:00) | Baba ji |
+| eclipse | 12:30, 3 days before | Baba ji |
 
 **Chanda Mama videos** (rashifal, weekly, monthly, yearly; engine/host.py + engine/host/host.html): he spins in ten
 times, speaks every line in first person as the Moon ("मैं आज आपके आठवें भाव में हूँ…") with a lip-synced smiling mouth and
@@ -82,7 +98,7 @@ python3 make.py DATE --frames     # writes out/DATE/<type>/prev_*.jpg
 Look at a few previews (Read the JPGs). The text must fit inside its card and nothing may overlap. If something is
 too long, shorten it in the content file and run `--frames` again.
 ```
-python3 make.py DATE              # renders every video (about 6–8 minutes per minute of video) and writes out/DATE/posts.json
+python3 make.py DATE              # renders every video (Baba ji about 3–4, Chanda Mama about 10 minutes per minute of video) and writes out/DATE/posts.json
 ```
 Before rendering, call Metricool `getScheduledPosts` for today: a video whose YouTube title is already scheduled was made ahead of time, so leave it out of the render (and of posting). Render the morning videos first (`python3 make.py DATE panchang rashifal choghadiya`), then the rest. If a video
 fails, fix it and render just that type again.
