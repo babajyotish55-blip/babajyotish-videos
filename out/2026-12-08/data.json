@@ -1,0 +1,190 @@
+{
+ "date": "2026-12-08",
+ "place": "नई दिल्ली",
+ "dateHi": "8 दिसंबर 2026",
+ "vara": "मंगलवार",
+ "samvat": "विक्रम संवत 2083",
+ "shaka": "शक 1948",
+ "month": "मार्गशीर्ष (पूर्णिमांत) / कार्तिक (अमांत)",
+ "paksha": "कृष्ण पक्ष",
+ "ritu": "हेमंत",
+ "tithi": [
+  {
+   "name": "कृष्ण अमावस्या",
+   "till": "06:20, 9 दिस"
+  },
+  {
+   "name": "शुक्ल प्रतिपदा",
+   "till": "08:44, 10 दिस"
+  }
+ ],
+ "nakshatra": [
+  {
+   "name": "अनुराधा",
+   "till": "18:14"
+  },
+  {
+   "name": "ज्येष्ठा",
+   "till": "20:58, 9 दिस"
+  }
+ ],
+ "yoga": [
+  {
+   "name": "सुकर्मा",
+   "till": "08:04"
+  },
+  {
+   "name": "धृति",
+   "till": "08:36, 9 दिस"
+  }
+ ],
+ "karana": [
+  {
+   "name": "चतुष्पद",
+   "till": "17:15"
+  },
+  {
+   "name": "नाग",
+   "till": "06:20, 9 दिस"
+  }
+ ],
+ "moonSign": "वृश्चिक",
+ "sunSign": "वृश्चिक",
+ "moonNak": "अनुराधा",
+ "sunrise": "07:01",
+ "sunset": "17:24",
+ "moonrise": "06:24",
+ "moonset": "16:38",
+ "rahukaal": "14:48 – 16:06",
+ "yamaganda": "09:37 – 10:55",
+ "gulika": "12:12 – 13:30",
+ "abhijit": "11:52 – 12:33",
+ "brahma": "05:12 – 06:06",
+ "festivals_en": [
+  {
+   "name": "Bhaumvati Kartika Amavasya",
+   "kind": "vrat",
+   "desc": "New Moon; tarpan for the ancestors."
+  }
+ ],
+ "planets_en": {
+  "Sun": "Scorpio",
+  "Mars": "Leo",
+  "Mercury": "Scorpio",
+  "Jupiter": "Leo",
+  "Venus": "Libra",
+  "Saturn": "Pisces",
+  "Rahu": "Capricorn",
+  "Ketu": "Cancer"
+ },
+ "rashis": [
+  {
+   "idx": 0,
+   "name": "मेष",
+   "en": "Mesha",
+   "moonHouse": 8,
+   "tone": "सावधानी",
+   "saturnHouse": 12,
+   "jupiterHouse": 5
+  },
+  {
+   "idx": 1,
+   "name": "वृषभ",
+   "en": "Vrishabha",
+   "moonHouse": 7,
+   "tone": "शुभ",
+   "saturnHouse": 11,
+   "jupiterHouse": 4
+  },
+  {
+   "idx": 2,
+   "name": "मिथुन",
+   "en": "Mithuna",
+   "moonHouse": 6,
+   "tone": "शुभ",
+   "saturnHouse": 10,
+   "jupiterHouse": 3
+  },
+  {
+   "idx": 3,
+   "name": "कर्क",
+   "en": "Karka",
+   "moonHouse": 5,
+   "tone": "मिश्रित",
+   "saturnHouse": 9,
+   "jupiterHouse": 2
+  },
+  {
+   "idx": 4,
+   "name": "सिंह",
+   "en": "Simha",
+   "moonHouse": 4,
+   "tone": "सावधानी",
+   "saturnHouse": 8,
+   "jupiterHouse": 1
+  },
+  {
+   "idx": 5,
+   "name": "कन्या",
+   "en": "Kanya",
+   "moonHouse": 3,
+   "tone": "शुभ",
+   "saturnHouse": 7,
+   "jupiterHouse": 12
+  },
+  {
+   "idx": 6,
+   "name": "तुला",
+   "en": "Tula",
+   "moonHouse": 2,
+   "tone": "मिश्रित",
+   "saturnHouse": 6,
+   "jupiterHouse": 11
+  },
+  {
+   "idx": 7,
+   "name": "वृश्चिक",
+   "en": "Vrishchika",
+   "moonHouse": 1,
+   "tone": "शुभ",
+   "saturnHouse": 5,
+   "jupiterHouse": 10
+  },
+  {
+   "idx": 8,
+   "name": "धनु",
+   "en": "Dhanu",
+   "moonHouse": 12,
+   "tone": "सावधानी",
+   "saturnHouse": 4,
+   "jupiterHouse": 9
+  },
+  {
+   "idx": 9,
+   "name": "मकर",
+   "en": "Makara",
+   "moonHouse": 11,
+   "tone": "शुभ",
+   "saturnHouse": 3,
+   "jupiterHouse": 8
+  },
+  {
+   "idx": 10,
+   "name": "कुंभ",
+   "en": "Kumbha",
+   "moonHouse": 10,
+   "tone": "शुभ",
+   "saturnHouse": 2,
+   "jupiterHouse": 7
+  },
+  {
+   "idx": 11,
+   "name": "मीन",
+   "en": "Meena",
+   "moonHouse": 9,
+   "tone": "मिश्रित",
+   "saturnHouse": 1,
+   "jupiterHouse": 6
+  }
+ ]
+}

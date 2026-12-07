@@ -69,7 +69,7 @@ def prefetch(texts, tag='day', wait=720):
     rq = os.path.join(ROOT, 'voice', 'requests', f'{tag}-{int(_time.time())}.json')
     _json.dump({'voice': GVOICE, 'lines': [{'id': _gid(t), 'text': speakable(t)} for t in miss]}, open(rq, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     # only the newest few requests are kept, so the folder stays small
-    for old in sorted(os.listdir(os.path.dirname(rq)))[:-6]: _git('rm', '-q', '--cached', os.path.join('voice', 'requests', old)); os.remove(os.path.join(os.path.dirname(rq), old))
+    for old in sorted(os.listdir(os.path.dirname(rq)), key=lambda n: os.path.getmtime(os.path.join(os.path.dirname(rq), n)))[:-6]: _git('rm', '-q', '--cached', os.path.join('voice', 'requests', old)); os.remove(os.path.join(os.path.dirname(rq), old))
     _git('add', 'voice/requests'); _git('-c', 'user.name=Baba Jyotish', '-c', 'user.email=noreply@babajyotish.com', 'commit', '-qm', f'voice request {tag}')
     if _git('-c', 'push.negotiate=true', 'push', '-q', 'origin', 'HEAD:main').returncode != 0:
         _git('pull', '-q', '--rebase', 'origin', 'main'); _git('-c', 'push.negotiate=true', 'push', '-q', 'origin', 'HEAD:main')
