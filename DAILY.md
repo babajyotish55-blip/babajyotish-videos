@@ -99,9 +99,9 @@ python3 make.py DATE --frames     # writes out/DATE/<type>/prev_*.jpg
 Look at a few previews (Read the JPGs). The text must fit inside its card and nothing may overlap. If something is
 too long, shorten it in the content file and run `--frames` again.
 ```
-python3 make.py DATE              # renders every video (Baba ji about 3–4, Chanda Mama about 10 minutes per minute of video) and writes out/DATE/posts.json
+python3 make.py DATE              # renders every video (then: python3 thumbs.py DATE for the covers) (Baba ji about 3–4, Chanda Mama about 10 minutes per minute of video) and writes out/DATE/posts.json
 ```
-Before rendering, call Metricool `getScheduledPosts` for today: a video whose YouTube title is already scheduled was made ahead of time, so leave it out of the render (and of posting). Render the morning videos first (`python3 make.py DATE panchang rashifal choghadiya`), then the rest. If a video
+Before rendering, list today's Zernio posts (step 5): a video already scheduled there (same externalId or YouTube title) was made ahead of time, so leave it out of the render (and of posting). Render the morning videos first (`python3 make.py DATE panchang rashifal choghadiya`), then the rest. If a video
 fails, fix it and render just that type again.
 
 ## 4. Host the files
