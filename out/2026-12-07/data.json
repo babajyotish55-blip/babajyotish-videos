@@ -1,0 +1,190 @@
+{
+ "date": "2026-12-07",
+ "place": "नई दिल्ली",
+ "dateHi": "7 दिसंबर 2026",
+ "vara": "सोमवार",
+ "samvat": "विक्रम संवत 2083",
+ "shaka": "शक 1948",
+ "month": "मार्गशीर्ष (पूर्णिमांत) / कार्तिक (अमांत)",
+ "paksha": "कृष्ण पक्ष",
+ "ritu": "हेमंत",
+ "tithi": [
+  {
+   "name": "कृष्ण चतुर्दशी",
+   "till": "04:13, 8 दिस"
+  },
+  {
+   "name": "कृष्ण अमावस्या",
+   "till": "06:20, 9 दिस"
+  }
+ ],
+ "nakshatra": [
+  {
+   "name": "विशाखा",
+   "till": "15:48"
+  },
+  {
+   "name": "अनुराधा",
+   "till": "18:14, 8 दिस"
+  }
+ ],
+ "yoga": [
+  {
+   "name": "अतिगंड",
+   "till": "07:46"
+  },
+  {
+   "name": "सुकर्मा",
+   "till": "08:04, 8 दिस"
+  }
+ ],
+ "karana": [
+  {
+   "name": "विष्टि (भद्रा)",
+   "till": "15:16"
+  },
+  {
+   "name": "शकुनि",
+   "till": "04:13, 8 दिस"
+  }
+ ],
+ "moonSign": "तुला",
+ "sunSign": "वृश्चिक",
+ "moonNak": "विशाखा",
+ "sunrise": "07:00",
+ "sunset": "17:24",
+ "moonrise": "05:26",
+ "moonset": "15:54",
+ "rahukaal": "08:18 – 09:36",
+ "yamaganda": "10:54 – 12:12",
+ "gulika": "13:30 – 14:48",
+ "abhijit": "11:51 – 12:33",
+ "brahma": "05:11 – 06:06",
+ "festivals_en": [
+  {
+   "name": "Masik Shivaratri",
+   "kind": "vrat",
+   "desc": ""
+  }
+ ],
+ "planets_en": {
+  "Sun": "Scorpio",
+  "Mars": "Leo",
+  "Mercury": "Scorpio",
+  "Jupiter": "Leo",
+  "Venus": "Libra",
+  "Saturn": "Pisces",
+  "Rahu": "Capricorn",
+  "Ketu": "Cancer"
+ },
+ "rashis": [
+  {
+   "idx": 0,
+   "name": "मेष",
+   "en": "Mesha",
+   "moonHouse": 7,
+   "tone": "शुभ",
+   "saturnHouse": 12,
+   "jupiterHouse": 5
+  },
+  {
+   "idx": 1,
+   "name": "वृषभ",
+   "en": "Vrishabha",
+   "moonHouse": 6,
+   "tone": "शुभ",
+   "saturnHouse": 11,
+   "jupiterHouse": 4
+  },
+  {
+   "idx": 2,
+   "name": "मिथुन",
+   "en": "Mithuna",
+   "moonHouse": 5,
+   "tone": "मिश्रित",
+   "saturnHouse": 10,
+   "jupiterHouse": 3
+  },
+  {
+   "idx": 3,
+   "name": "कर्क",
+   "en": "Karka",
+   "moonHouse": 4,
+   "tone": "सावधानी",
+   "saturnHouse": 9,
+   "jupiterHouse": 2
+  },
+  {
+   "idx": 4,
+   "name": "सिंह",
+   "en": "Simha",
+   "moonHouse": 3,
+   "tone": "शुभ",
+   "saturnHouse": 8,
+   "jupiterHouse": 1
+  },
+  {
+   "idx": 5,
+   "name": "कन्या",
+   "en": "Kanya",
+   "moonHouse": 2,
+   "tone": "मिश्रित",
+   "saturnHouse": 7,
+   "jupiterHouse": 12
+  },
+  {
+   "idx": 6,
+   "name": "तुला",
+   "en": "Tula",
+   "moonHouse": 1,
+   "tone": "शुभ",
+   "saturnHouse": 6,
+   "jupiterHouse": 11
+  },
+  {
+   "idx": 7,
+   "name": "वृश्चिक",
+   "en": "Vrishchika",
+   "moonHouse": 12,
+   "tone": "सावधानी",
+   "saturnHouse": 5,
+   "jupiterHouse": 10
+  },
+  {
+   "idx": 8,
+   "name": "धनु",
+   "en": "Dhanu",
+   "moonHouse": 11,
+   "tone": "शुभ",
+   "saturnHouse": 4,
+   "jupiterHouse": 9
+  },
+  {
+   "idx": 9,
+   "name": "मकर",
+   "en": "Makara",
+   "moonHouse": 10,
+   "tone": "शुभ",
+   "saturnHouse": 3,
+   "jupiterHouse": 8
+  },
+  {
+   "idx": 10,
+   "name": "कुंभ",
+   "en": "Kumbha",
+   "moonHouse": 9,
+   "tone": "मिश्रित",
+   "saturnHouse": 2,
+   "jupiterHouse": 7
+  },
+  {
+   "idx": 11,
+   "name": "मीन",
+   "en": "Meena",
+   "moonHouse": 8,
+   "tone": "सावधानी",
+   "saturnHouse": 1,
+   "jupiterHouse": 6
+  }
+ ]
+}
