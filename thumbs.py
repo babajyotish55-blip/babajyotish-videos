@@ -11,12 +11,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine.video import FONTS, A
 ROOT = os.path.dirname(os.path.abspath(__file__))
 # where the title screen is fully visible in each look (seconds)
-FRAME_AT = {'chanda': 8.0, 'baba': 4.6}
+FRAME_AT = {'chanda': 8.0, 'baba': 5.0}
 HEAD = {'panchang': 'आज का पंचांग', 'rashifal': 'आज का राशिफल', 'choghadiya': 'आज का चौघड़िया', 'weekly': 'साप्ताहिक राशिफल', 'monthly': 'मासिक राशिफल',
         'yearly': 'वार्षिक राशिफल', 'vrat': None, 'festival': None, 'gochar': None, 'eclipse': None, 'learn': None, 'nakshatra': None,
         'numerology': None, 'mantra': None, 'remedy': None, 'faq': None}
 
-def page(bg, headline, sub, wide, fade=False):
+def page(bg, headline, sub, wide, fade=False, top=960):
     W, H = (1280, 720) if wide else (1080, 1920)
     e = html.escape
     if wide:
@@ -30,16 +30,16 @@ def page(bg, headline, sub, wide, fade=False):
     else:
         body = (f'<img class="bg" src="{bg}">' + ('<div class="fade"></div>' if fade else '') + f'<div class="band"><b>{e(headline)}</b><i>{e(sub).replace(chr(10), "<br>")}</i></div>'
                 f'<div class="brand"><img src="{A}/favicon.svg">Baba ज्योतिष</div>')
-        css = (".bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}.fade{position:absolute;left:0;right:0;top:820px;bottom:0;background:linear-gradient(rgba(8,4,26,0),rgba(8,4,26,.97) 160px)}"
-               ".band{position:absolute;left:40px;right:40px;top:960px;text-align:center;background:linear-gradient(160deg,rgba(40,8,60,.94),rgba(10,4,24,.94));border:6px solid #f2c24e;border-radius:44px;padding:34px 20px 40px;box-shadow:0 0 60px rgba(255,170,60,.6)}"
+        css = (".bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}.fade{position:absolute;left:0;right:0;top:"+str(top-140)+"px;bottom:0;background:linear-gradient(rgba(8,4,26,0),rgba(8,4,26,.97) 160px)}"
+               ".band{position:absolute;left:40px;right:40px;top:"+str(top)+"px;text-align:center;background:linear-gradient(160deg,rgba(40,8,60,.94),rgba(10,4,24,.94));border:6px solid #f2c24e;border-radius:44px;padding:34px 20px 40px;box-shadow:0 0 60px rgba(255,170,60,.6)}"
                ".band b{display:block;font:400 128px/1.12 'Yatra One';background:linear-gradient(#fff3b0,#ffc030 55%,#ff7a1a);-webkit-background-clip:text;color:transparent;padding-bottom:14px}"
                ".band i{display:block;font:700 58px/1.2 Mukta,'DejaVu Sans',sans-serif;font-style:normal;color:#fff}"
-               ".brand{position:absolute;left:0;right:0;top:1500px;display:flex;justify-content:center;align-items:center;gap:14px;font:700 52px Mukta,'DejaVu Sans',sans-serif;color:#fff;text-shadow:0 3px 10px #000}.brand img{width:76px}")
+               ".brand{position:absolute;left:0;right:0;top:"+str(min(1780, top+540))+"px;display:flex;justify-content:center;align-items:center;gap:14px;font:700 52px Mukta,'DejaVu Sans',sans-serif;color:#fff;text-shadow:0 3px 10px #000}.brand img{width:76px}")
     return W, H, f'<!doctype html><html><head><meta charset=utf-8><style>{FONTS}*{{margin:0;padding:0}}html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}{css}</style></head><body>{body}</body></html>'
 
-def render(bg_path, out, headline, sub, wide=False, fade=False):
+def render(bg_path, out, headline, sub, wide=False, fade=False, top=960):
     from playwright.sync_api import sync_playwright
-    W, H, h = page('file://' + os.path.abspath(bg_path), headline, sub, wide, fade)
+    W, H, h = page('file://' + os.path.abspath(bg_path), headline, sub, wide, fade, top)
     hp = out + '.html'; open(hp, 'w', encoding='utf-8').write(h)
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--allow-file-access-from-files']); pg = b.new_page(viewport={'width': W, 'height': H})
@@ -60,10 +60,12 @@ def covers(date):
         chanda = t in ('rashifal', 'weekly', 'monthly', 'yearly')
         title = p['title'].replace('#shorts', '').strip()
         headline = HEAD.get(t) or title.split('|')[0].strip()
-        if len(headline) > 22: headline = headline[:22].rsplit(' ', 1)[0]
+        import re
+        headline = re.sub(r'\s*\d{1,2}\s+\S+\s+\d{4}', '', headline).strip()        # the date goes in the sub line
+        if len(headline) > 24: headline = headline[:24].rsplit(' ', 1)[0]
         sub = plan.get('dateHi', '') if t in ('panchang', 'rashifal', 'choghadiya') else (title.split('|')[1].strip() if '|' in title else plan.get('dateHi', ''))
         bg = frame(v, FRAME_AT['chanda' if chanda else 'baba'], os.path.join(od, f'{t}_frame.jpg'))
-        render(bg, os.path.join(od, f'{t}_cover.jpg'), headline, sub[:40], fade=True); os.remove(bg)
+        render(bg, os.path.join(od, f'{t}_cover.jpg'), headline, sub[:40], fade=True, top=960 if chanda else 1300); os.remove(bg)
         print('cover:', t, headline, '·', sub)
 
 if __name__ == '__main__':
