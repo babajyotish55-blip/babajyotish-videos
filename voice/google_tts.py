@@ -29,7 +29,7 @@ def speak(text, voice, rate):
             raise SystemExit(f'Google TTS error {e.code}: {msg}')
 made = 0
 for f in sorted(glob.glob('voice/requests/*.json')):
-    rq = json.load(open(f)); voice = rq.get('voice', 'hi-IN-Chirp3-HD-Charon')
+    rq = json.load(open(f)); voice = rq.get('voice', 'hi-IN-Chirp3-HD-Orus')
     for ln in rq['lines']:
         out = f"voice_out/{ln['id']}.mp3"
         if os.path.exists(out): continue

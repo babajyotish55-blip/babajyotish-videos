@@ -51,7 +51,7 @@ def speakable(t):
 # ---------- Google Cloud voice (made on GitHub, see .github/workflows/voice.yml) ----------
 import hashlib, json as _json, subprocess as _sp, time as _time
 ENGINE = os.environ.get('BJ_VOICE_ENGINE', 'google')          # google | kokoro
-GVOICE = os.environ.get('BJ_GOOGLE_VOICE', 'hi-IN-Chirp3-HD-Charon')
+GVOICE = os.environ.get('BJ_GOOGLE_VOICE', 'hi-IN-Chirp3-HD-Orus')   # chosen by the owner on 7 Dec 2026
 GCACHE = os.path.join(ROOT, 'cache', 'voice')
 def _gid(text): return hashlib.sha1((GVOICE + '|' + speakable(text)).encode()).hexdigest()[:20]
 def _git(*a): return _sp.run(['git', '-C', ROOT, *a], capture_output=True, text=True)
