@@ -111,28 +111,39 @@ git add out/DATE && git commit -m "Videos DATE" && git push origin main
 ```
 File URL: `https://raw.githubusercontent.com/babajyotish55-blip/babajyotish-videos/media/DATE/<type>.mp4`
 
-## 5. Schedule with Metricool (YouTube, plus Facebook and Instagram when connected)
-First call `getBrandSettings`. Under `networksData`:
-- `youtubeData`: post to YouTube.
-- `facebookData` (a Facebook Page) and/or `instagramData` (an Instagram professional account): also post there.
+## 5. Schedule with Zernio (YouTube and Instagram) — owner's choice, 8 Dec 2026
+**Metricool is no longer used** (its plan allows only 20 posts a month). **Facebook is left out for now.**
+Use the Zernio connector (tools `mcp__Zernio__*`; load with ToolSearch "+Zernio"):
+- YouTube account `babajyotish.official` = accountId `6b17061dd4ee0bbfcbcfdfdb`
+- Instagram account `babajyotish552026` = accountId `6b1706418d50a374ae0f8479`
+(re-check with `accounts_list` if a call says the account is unknown.)
 
-Make **one `createScheduledPost` per entry in `out/DATE/posts.json`**, with every connected network in `providers`:
-- **Common settings:**
-  - blogId `8575300`, timezone `Asia/Calcutta`, `autoPublish: true`
-  - date: the entry's `time` today; if that time has already passed, use 10 minutes from now
-  - `text` = the entry's `description`, `media` = [the file URL]
-- **YouTube:** `youtubeData`: `{title, type: "short", privacy: "public", madeForKids: false, isAiGeneratedContent: false,
-  category: "PEOPLE_BLOGS", tags}`.
-- **Facebook:** `facebookData`: `{type: "REEL"}` if the entry's `seconds` ≤ 90; otherwise
-  `{type: "POST", title: <the title without #shorts>}`, because Facebook Reels must be 90 seconds or shorter.
-- **Instagram:** `instagramData`: `{type: "REEL", showReelOnFeed: true, isAiGenerated: false}`. Instagram links are not
-  clickable, so the description already says to look for the link in the bio.
-- **AI labels:** the videos are graphics and text, not realistic people or events, so the AI / "altered or synthetic
-  content" labels do not apply.
-- **Duplicates:** first call `getScheduledPosts` for today (extendedRange true). If a post with the same YouTube title
-  already exists, skip it — and don't render that video at all (it was made and scheduled ahead of time).
-- **If a network rejects the post** (e.g. Instagram is not a professional account), schedule it again without that
-  network and say so in the report.
+**Covers (owner's wish: the cover must show clearly what the video is about):** after rendering run
+`python3 thumbs.py DATE` → `out/DATE/<type>_cover.jpg` (the clearest title frame + a big headline band). `publish_media.sh`
+uploads them too: cover URL `https://raw.githubusercontent.com/babajyotish55-blip/babajyotish-videos/media/DATE/<type>_cover.jpg`.
+Look at the covers (Read the JPGs) before scheduling.
+
+**Duplicates:** first `call_tool` `posts_list_posts` (or `posts_list`) for today; if a post with the same `externalId`
+(`DATE-<type>`) or the same YouTube title exists, skip that video — and don't render it at all.
+
+Make **one post per entry in `out/DATE/posts.json`** with `call_tool` name `posts_create_post` and arguments:
+```
+content: the entry's description (+ "\n\n#shorts" for YouTube Shorts is already in the title)
+media_items: [{type: "video", url: <file URL>, thumbnail: <cover URL>, instagramThumbnail: <cover URL>}]
+platforms: [
+  {platform: "youtube", accountId: "6b17061dd4ee0bbfcbcfdfdb",
+   platformSpecificData: {title: <entry title, ≤100 chars>, visibility: "public", categoryId: "22", madeForKids: false}},
+  {platform: "instagram", accountId: "6b1706418d50a374ae0f8479", customContent: <short Instagram caption: 1–2 lines,
+   the phone line, "🔗 लिंक बायो में", 4–6 hashtags>, platformSpecificData: {shareToFeed: true}}]
+scheduled_for: "DATE" + "T" + entry time + ":00+05:30"  (if the time has passed: 10 minutes from now)
+timezone: "Asia/Kolkata", tags: the entry's tags, external_id: "DATE-<type>"
+```
+- Instagram Reels must be 3 minutes or shorter (ours are); a longer video goes to YouTube only.
+- Long videos (16:9, longer than 3 minutes) go to YouTube only, with a 1280x720 thumbnail (`thumbs.py image … wide`)
+  and categoryId "27" (Education); a vertical ≤90 s cut goes to Instagram as a Reel.
+- The AI label does not apply (graphics and text, not realistic people or events).
+- If a platform rejects the post, schedule it again without that platform and say so in the report.
+- Check a while later with `posts_get` that the status became `published`.
 
 The website picks up new YouTube videos and sorts them into playlists by itself.
 
@@ -162,13 +173,13 @@ git add inbox && git commit -m "Article DATE" && git push origin main
 Look at the cover (Read the JPG in inbox/covers/). The website imports the article at 09:00 IST, publishes it, and
 sends a phone notification. It also notifies people about every new video by itself.
 
-**Share the article on Facebook and Instagram** (only the networks connected in Metricool; skip if none): one
-`createScheduledPost` at **09:15** today with providers facebook and/or instagram:
-- `media`: [the cover's URL,
-  `https://raw.githubusercontent.com/babajyotish55-blip/babajyotish-videos/main/inbox/covers/<the cover file name>`]
-- `text`: the title, a blank line, the excerpt, a blank line, `पूरा लेख पढ़ें: https://www.babajyotish.com/blog/<slug>`, then
+**Share the article on Instagram** through Zernio (Facebook is left out for now): one `posts_create_post` at **09:15**
+today, platform instagram only, with the cover image as the media item:
+- `media_items`: [{type: "image", url: the cover's URL,
+  `https://raw.githubusercontent.com/babajyotish55-blip/babajyotish-videos/main/inbox/covers/<the cover file name>`}]
+- `content`: the title, a blank line, the excerpt, a blank line, `पूरा लेख पढ़ें: https://www.babajyotish.com/blog/<slug>`, then
   the line `📞 कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए संपर्क करें: 9729222224`, then 3–5 Hindi hashtags. For Instagram add the line `🔗 लिंक बायो में`.
-- `facebookData`: `{type: "POST"}`; `instagramData`: `{type: "POST", isAiGenerated: false}`.
+- `platforms`: [{platform: "instagram", accountId: "6b1706418d50a374ae0f8479"}], `scheduled_for`: DATE + "T09:15:00+05:30".
 
 ## 7. Report
 Send a short message listing each video with its title and time, the article's title, and anything that went wrong. If a video fails to
