@@ -63,7 +63,7 @@ def card_text(heading, text, acc='#ffd479'):
     h = f'<h2 class="g" data-g="1">{e(heading)}</h2><div class="tx c g" data-g="2">{e(text)}</div>'
     return dict(html=h, acc=acc, segs=[dict(text=heading + '।', g=1, head=True)] + [dict(text=s, g=2) for s in sentences(text)], cue=True)
 
-CONTACT_V = 'कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए, बाबा ज्योतिष डॉट कॉम पर जाएँ, या कॉल करें: नौ, सात, दो, नौ, दो, दो, दो, दो, दो, चार।'
+CONTACT_V = 'कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए, बाबा ज्योतिष डॉट कॉम पर जाएँ, या स्क्रीन पर दिए गए नंबर पर संपर्क करें।'
 def card_outro(heading='आज के लिए बस इतना ही!', share_v='वीडियो अच्छा लगा हो तो व्हाट्सऐप, फ़ेसबुक और इंस्टाग्राम पर शेयर करें, और चैनल को सब्सक्राइब करें।', bye='फिर मिलेंगे। बाय बाय!'):
     h = (f'<h2 class="g" data-g="1">{e(heading)}</h2>'
          f'<div class="share g" data-g="2"><figure>{icon("wa")}<figcaption>WhatsApp</figcaption></figure><figure>{icon("fb")}<figcaption>Facebook</figcaption></figure><figure>{icon("ig")}<figcaption>Instagram</figcaption></figure><figure>{icon("tg")}<figcaption>Telegram</figcaption></figure></div>'

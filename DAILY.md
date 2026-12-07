@@ -15,8 +15,9 @@ node plan.js DATE    # which videos to make today, and the facts for each → ou
 ```
 `plan.json` lists `jobs`, each with a `type`, a posting time (`post`) and its facts (`data`).
 
-Every video shows the contact line "📞 कुंडली · गुण मिलान: 9729222224" throughout, and ends with a contact card whose
-number is read aloud (engine/video.py PHONE, engine/builders.py CONTACT_V). Every post's text includes it too (make.py).
+Every video shows the contact line "📞 कुंडली · गुण मिलान: 9729222224" throughout, and ends with a contact card showing
+the number. The number is **not read aloud** (owner's wish, 7 Dec 2026): the voice says "…स्क्रीन पर दिए गए नंबर पर
+संपर्क करें।" (engine/builders.py and engine/host.py CONTACT_V). Never write the phone number into spoken text. Every post's text includes it too (make.py).
 
 ## Owner's standing preferences (7 Dec 2026)
 - **Two looks only.** Chanda Mama hosts rashifal, weekly, monthly and yearly — no changes to those videos.
