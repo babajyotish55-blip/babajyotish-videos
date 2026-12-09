@@ -45,6 +45,13 @@ the number. The number is **not read aloud** (owner's wish, 7 Dec 2026): the voi
     videos; every YouTube post gets a **first comment** (posts.json `first_comment`) with the same; every Instagram
     caption gets the line in posts.json `ig_line`.
   - The earlier videos come from **videos.json** (see step 5b: keep it up to date).
+- **Tags (owner's list, 10 Dec 2026):** make.py adds the owner's must-have tags in Hindi and English (engine/tags.py:
+  babajyotish.com, 9729222224, ज्योतिष/astrology, ज्योतिषी/astrologer, कुंडली मिलान, गुण मिलान, ग्रह चाल, अंक ज्योतिष,
+  लाल किताब, वैदिक ज्योतिष, हस्तरेखा, जीवनसाथी, राहु…चंद्र, मांगलिक, पितृ दोष, अष्टकवर्ग, ग्रह मैत्री, शादी/नौकरी/मकान…)
+  after the video's own tags, planets and topics the video talks about first, within YouTube's 500-character limit; the
+  whole list goes at the end of every description. Keep writing 5–9 video-specific `tags` in each content file (Hindi and
+  English). Every YouTube post sends posts.json `tags` as platformSpecificData.tags and as tags. Instagram captions end
+  with 5–8 hashtags: 3–4 about the video plus #ज्योतिष #astrology #kundalimilan #babajyotish.
 - **Watermark (owner's wish, 10 Dec 2026):** every video shows "🌐 www.babajyotish.com" all the way through, as a gold
   pill with a moving shine and a soft pulsing glow, under the phone bar (Baba ji: bottom of the screen; Chanda Mama: under
   the card). Automatic in engine/babavideo.py and engine/host/host.html + host.css.
@@ -101,7 +108,8 @@ Use the file of the same name in `examples/` as the model for its fields; every 
 - **Rashifal and gochar:** follow `rashis[i].moonHouse` and `tone` (rashifal) or `data.houses` (gochar) for each rashi.
 - **No repetition:** don't repeat yesterday's wording. Check `out/<yesterday>/content/`.
 - **YouTube text:** `yt_title` must be under 100 characters, include the date where it applies and end with `#shorts`.
-  `yt_desc` is 1–3 sentences. `tags` has 5–9 entries. The category line, share line and website link are added
+  `yt_desc` is 1–3 sentences. `tags` has 5–9 video-specific entries in Hindi and English (the owner's must-have
+  tags are added by make.py). The category line, share line and website link are added
   automatically.
 
 Then run `python3 make.py DATE --check`; it must say `missing: none`.
@@ -147,7 +155,7 @@ media_items: [{type: "video", url: <file URL>, thumbnail: <cover URL>, instagram
 platforms: [
   {platform: "youtube", accountId: "6b17061dd4ee0bbfcbcfdfdb",
    platformSpecificData: {title: <entry title, ≤100 chars>, visibility: "public", categoryId: "22", madeForKids: false,
-                          firstComment: <the entry's first_comment>}},
+                          firstComment: <the entry's first_comment>, tags: <the entry's tags>}},
   {platform: "instagram", accountId: "6b1706418d50a374ae0f8479", customContent: <short Instagram caption: 1–2 lines,
    "🔔 फ़ॉलो करें", the phone line, the entry's ig_line (if any), "🔗 लिंक बायो में", 4–6 hashtags>,
    platformSpecificData: {shareToFeed: true}}]

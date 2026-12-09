@@ -11,6 +11,7 @@ from engine.host import build_host
 from engine.babavideo import build_baba, lines as baba_lines
 from engine.builders import BUILDERS, CATEGORY, add_cta
 from engine.related import pick as related
+from engine.tags import yt_tags, search_block
 from voice import say, SR as VSR, prefetch
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -58,12 +59,12 @@ for j in jobs:
     desc = (C['yt_desc'].rstrip() + "\n\n🔔 ऐसी ही रोज़ की जानकारी के लिए बाबा ज्योतिष चैनल को सब्सक्राइब करें और घंटी दबाएँ।"
             + f"\n📞 कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए संपर्क करें: 9729222224\n🌐 https://www.babajyotish.com (🔗 लिंक बायो में)"
             + (f"\n\n▶ यह भी देखें:{watch}" if rel else '')
-            + f"\n\nशेयर करें: WhatsApp · Facebook · Instagram\n\nश्रेणी: {CATEGORY[t]}")
+            + f"\n\nशेयर करें: WhatsApp · Facebook · Instagram\n\nश्रेणी: {CATEGORY[t]}\n\n" + search_block())
     comment = ("🙏 वीडियो कैसा लगा? कमेंट में बताएँ और चैनल को सब्सक्राइब करें 🔔"
                + (f"\n▶ यह भी देखें: {rel[0]['label']} {rel[0]['youtube']}" if rel else '')
                + "\n📞 कुंडली · गुण मिलान · ज्योतिषी से सलाह: 9729222224 | www.babajyotish.com")
     ig_line = f"👉 हमारी प्रोफ़ाइल पर यह भी देखें: {rel[0]['label']}" if rel else ''
-    posts.append(dict(type=t, time=j['post'], title=C['yt_title'][:100], description=desc[:4900], tags=C.get('tags', [])[:15], file=f'{t}.mp4', seconds=secs,
+    posts.append(dict(type=t, time=j['post'], title=C['yt_title'][:100], description=desc[:4900], tags=yt_tags(C.get('tags', []), json.dumps(C, ensure_ascii=False), DATE), file=f'{t}.mp4', seconds=secs,
                       first_comment=comment, ig_line=ig_line, related=[dict(label=v['label'], youtube=v['youtube']) for v in rel]))
     print(f'{t}: {secs} s → {out}')
 if '--frames' not in args:
