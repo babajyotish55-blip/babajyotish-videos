@@ -68,7 +68,7 @@ def card_outro(heading='आज के लिए बस इतना ही!', sh
     h = (f'<h2 class="g" data-g="1">{e(heading)}</h2>'
          f'<div class="share g" data-g="2"><figure>{icon("wa")}<figcaption>WhatsApp</figcaption></figure><figure>{icon("fb")}<figcaption>Facebook</figcaption></figure><figure>{icon("ig")}<figcaption>Instagram</figcaption></figure><figure>{icon("tg")}<figcaption>Telegram</figcaption></figure></div>'
          f'<div class="contact g" data-g="3"><b>कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए</b><span>📞 9729222224</span><small>www.babajyotish.com</small></div>'
-         f'<div class="subbtn g" data-g="4">{icon("yt", 58)} सब्सक्राइब करें</div>')
+         f'<div class="subbtn g" data-g="2">{icon("yt", 58)} सब्सक्राइब करें</div>')
     return dict(html=h, segs=[dict(text=heading, g=1, head=True), dict(text=share_v, g=2), dict(text=CONTACT_V, g=3), dict(text=bye, g=4, bye=True)])
 
 # ---------- timeline ----------

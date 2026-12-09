@@ -20,6 +20,38 @@ def outro(heading='वीडियो अच्छा लगा?', voice=OUTRO_V
     return dict(layout='outro', heading=heading, voice=voice + ' ' + CONTACT_V, min=7)
 
 
+# ---------- subscribe, contact and "watch next" (owner's wish, 10 Dec 2026) ----------
+SUB_EARLY = 'बाबा ज्योतिष चैनल को अभी सब्सक्राइब करें और घंटी दबाएँ, ताकि रोज़ की जानकारी आपसे न छूटे।'
+SUB_HOST = 'अगर आप पहली बार आए हैं, तो बाबा ज्योतिष चैनल को सब्सक्राइब कर लीजिए।'
+SUB_END = 'अगर आपने अभी तक सब्सक्राइब नहीं किया है, तो अभी बाबा ज्योतिष चैनल को सब्सक्राइब करें और घंटी दबाएँ। वीडियो को परिवार और दोस्तों के साथ शेयर करें।'
+
+
+def spoken_label(v): return v['label'].replace(':', '').replace(',', '').replace('|', ' ')
+
+
+def watch_v(rel): return f"हमारे चैनल पर {spoken_label(rel[0])} वाला वीडियो भी ज़रूर देखें।" if rel else ''
+
+
+def add_cta(spec, rel):
+    """Ask to subscribe near the start and again at the end, point to an earlier video, and keep the contact card.
+    Baba ji videos: one line after the hook, then the end screen (subscribe button, "यह भी देखें" card, contact card).
+    Chanda Mama videos: one spoken line after the intro and new words on the last card (look as approved; the
+    subscribe button on the last card now appears while he asks)."""
+    S = spec['scenes']
+    if spec.get('host'):
+        S[0] = dict(S[0], segs=S[0]['segs'][:-1] + [dict(text=SUB_HOST, g=2)] + S[0]['segs'][-1:])
+        o = S[-1]
+        for g in o['segs']:
+            if g.get('g') == 2: g['text'] = SUB_END + (' ' + watch_v(rel) if rel else '')
+        return spec
+    S[0] = dict(S[0], voice=(S[0].get('voice') or '').rstrip() + ' ' + SUB_EARLY)
+    o = S[-1]
+    if o.get('layout') == 'outro':
+        S[-1] = dict(o, voice=SUB_END + (' ' + watch_v(rel) if rel else '') + ' ' + CONTACT_V,
+                     watch=rel[0]['label'] if rel else None, min=9)
+    return spec
+
+
 def seq(arr): a = arr[0]; return (a['name'], f"{a['till']} तक")
 
 

@@ -1,0 +1,11 @@
+{
+ "_about": "Videos already on the channel, used to point viewers to them (engine/related.py). Add each new evergreen video after it is published: date, type, label (short Hindi name, also spoken), youtube URL (posts_get → platformPostUrl), instagram URL, keywords.",
+ "videos": [
+  {"date": "2026-12-07", "type": "long", "label": "राहु: छाया ग्रह का पूरा रहस्य", "youtube": "https://www.youtube.com/watch?v=P7GgWqiCiUk", "keywords": ["राहु", "ग्रहण", "राहु काल"]},
+  {"date": "2026-12-08", "type": "nakshatra", "label": "श्रवण नक्षत्र", "youtube": "https://www.youtube.com/watch?v=-7a9uIRApv8", "instagram": "https://www.instagram.com/reel/DgsAqTpTkua/", "keywords": ["नक्षत्र", "विष्णु", "चंद्र"]},
+  {"date": "2026-12-08", "type": "devotional", "label": "जय जय राम सीताराम, राम धुन", "youtube": "https://www.youtube.com/watch?v=aXSmg4OCHgs", "keywords": ["राम", "हनुमान"]},
+  {"date": "2026-12-08", "type": "devotional", "label": "त्रिकूट वाली माँ, जागरण भजन", "youtube": "https://www.youtube.com/watch?v=v3v7gFgyL5o", "keywords": ["माता", "देवी", "नवरात्र"]},
+  {"date": "2026-12-08", "type": "devotional", "label": "माँ वैष्णो देवी यात्रा", "youtube": "https://www.youtube.com/watch?v=NBX6a2x79Nk", "keywords": ["वैष्णो", "माता", "देवी"]},
+  {"date": "2026-12-09", "type": "numerology", "label": "मूलांक 4", "youtube": "https://www.youtube.com/watch?v=D_nrQQ7yGyM", "instagram": "https://www.instagram.com/reel/Dguljlgum6H/", "keywords": ["मूलांक", "अंक ज्योतिष", "राहु"]}
+ ]
+}

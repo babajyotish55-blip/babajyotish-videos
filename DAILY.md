@@ -34,6 +34,17 @@ the number. The number is **not read aloud** (owner's wish, 7 Dec 2026): the voi
   along the bottom; the first and last screens are a dusk sky over the temples. **Rahu's picture** appears wherever Rahu /
   Rahu kaal is mentioned. Captions show the spoken word highlighted; text cards light up word by word. Baba ji's mouth
   moves with the voice, he blinks and changes pose (teaching, pointing, namaste, holding the kundli, blessing).
+- **Subscribe, contact and "watch next" (owner's wish, 10 Dec 2026)** — automatic in make.py (engine/builders.py
+  `add_cta`, engine/related.py), nothing to write by hand:
+  - Baba ji videos: right after the hook Baba ji says "बाबा ज्योतिष चैनल को अभी सब्सक्राइब करें और घंटी दबाएँ…"; a red
+    "▶ सब्सक्राइब" badge sits top right all through the video and jumps out whenever "सब्सक्राइब" is spoken; the end screen
+    has the big subscribe button, a "▶ चैनल पर यह भी देखें" card naming an earlier video (spoken too), and the contact card.
+  - Chanda Mama videos: he asks new viewers to subscribe after the intro, and on the last card asks to subscribe and to
+    watch the earlier video (the subscribe button appears while he asks). Their look is otherwise unchanged.
+  - Every YouTube description gets a subscribe line, the contact line and "▶ यह भी देखें:" with links to 1–2 earlier
+    videos; every YouTube post gets a **first comment** (posts.json `first_comment`) with the same; every Instagram
+    caption gets the line in posts.json `ig_line`.
+  - The earlier videos come from **videos.json** (see step 5b: keep it up to date).
 - Content files and their rules (section 2) are the same for both looks; engine/builders.py turns them into scenes.
 
 Baba ji videos render at about 3–4 minutes per minute of video (plus a few minutes for the Google voice to arrive).
@@ -132,9 +143,11 @@ content: the entry's description (+ "\n\n#shorts" for YouTube Shorts is already 
 media_items: [{type: "video", url: <file URL>, thumbnail: <cover URL>, instagramThumbnail: <cover URL>}]
 platforms: [
   {platform: "youtube", accountId: "6b17061dd4ee0bbfcbcfdfdb",
-   platformSpecificData: {title: <entry title, ≤100 chars>, visibility: "public", categoryId: "22", madeForKids: false}},
+   platformSpecificData: {title: <entry title, ≤100 chars>, visibility: "public", categoryId: "22", madeForKids: false,
+                          firstComment: <the entry's first_comment>}},
   {platform: "instagram", accountId: "6b1706418d50a374ae0f8479", customContent: <short Instagram caption: 1–2 lines,
-   the phone line, "🔗 लिंक बायो में", 4–6 hashtags>, platformSpecificData: {shareToFeed: true}}]
+   "🔔 फ़ॉलो करें", the phone line, the entry's ig_line (if any), "🔗 लिंक बायो में", 4–6 hashtags>,
+   platformSpecificData: {shareToFeed: true}}]
 scheduled_for: "DATE" + "T" + entry time + ":00+05:30"  (if the time has passed: 10 minutes from now)
 timezone: "Asia/Kolkata", tags: the entry's tags, external_id: "DATE-<type>"
 ```
@@ -144,6 +157,16 @@ timezone: "Asia/Kolkata", tags: the entry's tags, external_id: "DATE-<type>"
 - The AI label does not apply (graphics and text, not realistic people or events).
 - If a platform rejects the post, schedule it again without that platform and say so in the report.
 - Check a while later with `posts_get` that the status became `published`.
+
+### 5b. Keep videos.json up to date (the list of earlier videos the new ones point to)
+At the **start** of every run (before rendering), and again after checking that the morning posts are published:
+for every evergreen video of the last days (learn, nakshatra, numerology, mantra, remedy, faq, vrat, festival, gochar,
+eclipse, long videos and devotional uploads — not panchang/rashifal/choghadiya/weekly/monthly/yearly) that is published
+on YouTube but not yet in `videos.json`, call `call_tool` `posts_get_post` and add
+`{date, type, label, youtube: platformPostUrl, instagram: platformPostUrl, keywords}` — `label` is a short Hindi name
+that reads well aloud after "हमारे चैनल पर … वाला वीडियो" (e.g. "मूलांक 4", "श्रवण नक्षत्र", "राहु: छाया ग्रह का पूरा रहस्य"),
+`keywords` 2–4 Hindi words from its subject. Yesterday's 18:00 video is published only after yesterday's run ended,
+so it is added the next morning. Commit videos.json with the day's other files.
 
 The website picks up new YouTube videos and sorts them into playlists by itself.
 

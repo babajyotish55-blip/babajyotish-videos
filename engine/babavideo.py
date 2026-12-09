@@ -129,8 +129,9 @@ def scene_html(sc, i, side, cue):
         h.append(f'<div class="pairs">{cards}</div>')
     elif L == 'outro':
         h.append(f'<div {anim(0.1, "pop", "title small")}>{e(sc.get("heading", "वीडियो अच्छा लगा?"))}</div>')
-        h.append(f'<div {anim(0.6, "fade", "share")}>व्हाट्सऐप · फ़ेसबुक · इंस्टाग्राम पर शेयर करें</div>')
-        h.append(f'<div {anim(cue("सब्सक्राइब", 1.2) - 0.2, "pop", "sub")}>▶ सब्सक्राइब करें</div>')
+        h.append(f'<div {anim(max(0.4, cue("सब्सक्राइब", 1.2) - 0.2), "pop", "sub")}>▶ सब्सक्राइब करें 🔔</div>')
+        if sc.get('watch'):
+            h.append(f'<div {anim(cue("हमारे", 3.5) - 0.2, "rise", "watch")}><small>▶ चैनल पर यह भी देखें</small><b>{e(sc["watch"])}</b></div>')
         h.append(f'<div {anim(cue("कुंडली", 2.2) - 0.2, "pop", "contact")}><div>कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह</div><b>📞 9729222224</b><small>www.babajyotish.com</small></div>')
     return '\n'.join(h)
 
@@ -222,8 +223,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .pair b{font:700 46px Mukta,'DejaVu Sans',sans-serif;color:#7a2e0c}
 .pair p{font:600 40px/1.3 Mukta,'DejaVu Sans',sans-serif;color:#3a1c0a}
 .share{position:absolute;top:430px;left:0;right:0;text-align:center;font:700 40px Mukta,'DejaVu Sans',sans-serif;color:#fff3dc;text-shadow:0 3px 8px rgba(0,0,0,.6);z-index:3}
-.sub{position:absolute;top:530px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#e62117;color:#fff;font:700 50px Mukta,'DejaVu Sans',sans-serif;padding:16px 44px;border-radius:18px;box-shadow:0 8px 0 #8a0f0a;z-index:3}
-.contact{position:absolute;top:690px;left:110px;right:110px;background:rgba(40,10,30,.8);border:4px solid #f2c24e;border-radius:30px;text-align:center;color:#ffe2a8;padding:22px;font:600 34px Mukta,'DejaVu Sans',sans-serif;z-index:3}
+.sub{position:absolute;top:360px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#e62117;color:#fff;font:700 50px Mukta,'DejaVu Sans',sans-serif;padding:16px 44px;border-radius:18px;box-shadow:0 8px 0 #8a0f0a;z-index:3}
+.watch{position:absolute;top:500px;left:90px;right:90px;background:rgba(255,248,232,.97);border:5px solid #e62117;border-radius:28px;text-align:center;padding:14px 20px 18px;z-index:3;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.watch small{display:block;font:700 34px Mukta,'DejaVu Sans',sans-serif;color:#e62117}
+.watch b{display:block;font:700 50px/1.2 Mukta,'DejaVu Sans',sans-serif;color:#3a1c0a}
+#subb{position:absolute;top:48px;right:26px;z-index:31;background:#e62117;color:#fff;font:700 32px Mukta,'DejaVu Sans',sans-serif;padding:8px 20px;border-radius:14px;box-shadow:0 5px 0 #8a0f0a;transform-origin:100% 0;opacity:0}
+.contact{position:absolute;top:700px;left:110px;right:110px;background:rgba(40,10,30,.8);border:4px solid #f2c24e;border-radius:30px;text-align:center;color:#ffe2a8;padding:22px;font:600 34px Mukta,'DejaVu Sans',sans-serif;z-index:3}
 .contact b{display:block;font:700 76px Mukta,'DejaVu Sans',sans-serif;color:#fff;margin:6px 0}
 .contact small{font:600 34px Mukta,'DejaVu Sans',sans-serif;color:#ffd27a}
 .cap{position:absolute;left:40px;right:40px;bottom:190px;text-align:center;z-index:30;font:700 60px/1.25 Mukta,'DejaVu Sans',sans-serif;color:#fff;text-shadow:0 0 10px rgba(0,0,0,.9),0 4px 0 rgba(0,0,0,.7)}
@@ -271,6 +276,11 @@ function show(id,on){ const el=document.getElementById(id); if(el) el.style.disp
 const R = n => { const x = Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); };
 function render(t, f){
   document.getElementById('pg').style.width = (100*t/TOTAL)+'%';
+  { const sb = document.getElementById('subb'); let bump = 0;
+    for (const s of SUBT) if (t >= s-0.2 && t < s+2.6) bump = Math.max(bump, Math.sin(Math.PI*Math.min(1,(t-s+0.2)/2.8)));
+    const tick = (t % 9) < 0.6 ? Math.sin(Math.PI*(t % 9)/0.6)*0.12 : 0;
+    sb.style.opacity = (t > F0+1.2 && t < OUT0) ? 1 : 0;
+    sb.style.transform = 'scale('+(1+tick+0.45*bump)+')'; sb.style.boxShadow = '0 5px 0 #8a0f0a, 0 0 '+Math.round(40*bump)+'px rgba(255,80,60,'+(0.9*bump).toFixed(2)+')'; }
   let cur = TL[0]; for (const s of TL) if (t >= s.t0) cur = s;
   for (const s of TL) {
     const el = document.getElementById('s-'+s.i); const on = s === cur; el.style.opacity = on ? 1 : 0; if (!on) continue;
@@ -419,15 +429,20 @@ def build_baba(spec, out_path, work, say, VSR, speed=1.0, frames_only=False, lim
     # ---- page ----
     BG = {'land': land_bg()}; BG.update({k: planet_bg(k) for k in COLS})
     tl = [{k: v for k, v in s.items() if k != 'html'} for s in TLs]
+    # the small subscribe badge (top right) jumps out whenever "सब्सक्राइब" is spoken, and hides on the end screen
+    SUBT = [s['wt'][k] for s in TLs for k, w in enumerate(s['words']) if w.startswith('सब्सक्राइब')]
+    OUT0 = next((s['t0'] for s in TLs if scenes[s['i']]['layout'] == 'outro'), TOTAL + 1)
     page = (f'<!doctype html><html><head><meta charset="utf-8"><style>{FONTS}{CSS}</style></head><body>'
             '<div class="prog"><i id="pg"></i></div>'
             f'<div class="brand"><img src="{A}/favicon.svg">Baba ज्योतिष</div>'
+            '<div id="subb">▶ सब्सक्राइब</div>'
             + ''.join(f'<div class="scene" id="s-{s["i"]}">{BG[s["bg"]]}{s["html"]}</div>' for s in TLs)
             + '<div id="dim"></div><div id="pillar"><i></i></div>'
             f'<div id="babawrap">{baba_svg("rest", all_poses=True, width=600).replace("<svg ", "<svg class=\"baba\" ", 1)}</div>'
             '<canvas id="fx" width="1080" height="1920"></canvas><div id="flash"></div>'
             '<div class="cap" id="cap"></div><div class="foot"><span>📞 कुंडली · गुण मिलान: 9729222224</span></div>'
             f'<script>const TL = {json.dumps(tl, ensure_ascii=False)}; const TOTAL = {TOTAL:.3f}; const F0 = {FLASH0};'
+            f'const SUBT = {json.dumps(SUBT)}; const OUT0 = {OUT0:.3f};'
             f'const RMS = {json.dumps([round(float(x), 3) for x in rms])};{JS}</script></body></html>')
     hp = os.path.join(work, 'baba.html'); open(hp, 'w', encoding='utf-8').write(page)
     with sync_playwright() as p:

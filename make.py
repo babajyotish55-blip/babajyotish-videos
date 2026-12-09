@@ -9,7 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine.video import build
 from engine.host import build_host
 from engine.babavideo import build_baba, lines as baba_lines
-from engine.builders import BUILDERS, CATEGORY
+from engine.builders import BUILDERS, CATEGORY, add_cta
+from engine.related import pick as related
 from voice import say, SR as VSR, prefetch
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -34,10 +35,12 @@ if '--check' in args:
 posts = []
 pf = os.path.join(OUT, 'posts.json')
 if os.path.exists(pf): posts = [p for p in json.load(open(pf, encoding='utf-8')) if p['type'] not in [j['type'] for j in jobs]]
-specs = {}
+specs = {}; REL = {}
 for j in jobs:
     C = content(j['type'])
-    if C is not None: specs[j['type']] = BUILDERS[j['type']](j, D, C)
+    if C is not None:
+        REL[j['type']] = related(j['type'], DATE, json.dumps(C, ensure_ascii=False))
+        specs[j['type']] = add_cta(BUILDERS[j['type']](j, D, C), REL[j['type']])
 if '--frames' not in args and specs:   # ask GitHub for all of today's Google voice lines in one go
     prefetch([x for sp in specs.values() for x in (baba_lines(sp) if not sp.get('host') and not OLD else [x for sc in sp['scenes'] for x in ([g['text'] for g in sc['segs']] if 'segs' in sc else [sc.get('voice')])])], tag=f"{DATE}-{'-'.join(specs)}")
 for j in jobs:
@@ -50,8 +53,18 @@ for j in jobs:
     if '--frames' in args:
         B(spec, out, work, say, VSR, frames_only=True); print('frames:', work); continue
     secs = B(spec, out, work, say, VSR, speed=spec.get('speed', 1.0))
-    desc = C['yt_desc'].rstrip() + f"\n\n📞 कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए संपर्क करें: 9729222224\n🌐 https://www.babajyotish.com (🔗 लिंक बायो में)\n\nशेयर करें: WhatsApp · Facebook · Instagram\n\nश्रेणी: {CATEGORY[t]}"
-    posts.append(dict(type=t, time=j['post'], title=C['yt_title'][:100], description=desc[:4900], tags=C.get('tags', [])[:15], file=f'{t}.mp4', seconds=secs))
+    rel = REL.get(t, [])
+    watch = ''.join(f"\n{v['label']}: {v['youtube']}" for v in rel)
+    desc = (C['yt_desc'].rstrip() + "\n\n🔔 ऐसी ही रोज़ की जानकारी के लिए बाबा ज्योतिष चैनल को सब्सक्राइब करें और घंटी दबाएँ।"
+            + f"\n📞 कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए संपर्क करें: 9729222224\n🌐 https://www.babajyotish.com (🔗 लिंक बायो में)"
+            + (f"\n\n▶ यह भी देखें:{watch}" if rel else '')
+            + f"\n\nशेयर करें: WhatsApp · Facebook · Instagram\n\nश्रेणी: {CATEGORY[t]}")
+    comment = ("🙏 वीडियो कैसा लगा? कमेंट में बताएँ और चैनल को सब्सक्राइब करें 🔔"
+               + (f"\n▶ यह भी देखें: {rel[0]['label']} {rel[0]['youtube']}" if rel else '')
+               + "\n📞 कुंडली · गुण मिलान · ज्योतिषी से सलाह: 9729222224 | www.babajyotish.com")
+    ig_line = f"👉 हमारी प्रोफ़ाइल पर यह भी देखें: {rel[0]['label']}" if rel else ''
+    posts.append(dict(type=t, time=j['post'], title=C['yt_title'][:100], description=desc[:4900], tags=C.get('tags', [])[:15], file=f'{t}.mp4', seconds=secs,
+                      first_comment=comment, ig_line=ig_line, related=[dict(label=v['label'], youtube=v['youtube']) for v in rel]))
     print(f'{t}: {secs} s → {out}')
 if '--frames' not in args:
     json.dump(sorted(posts, key=lambda p: p['time']), open(pf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
