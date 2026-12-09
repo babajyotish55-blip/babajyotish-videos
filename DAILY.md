@@ -47,7 +47,7 @@ the number. The number is **not read aloud** (owner's wish, 7 Dec 2026): the voi
   - The earlier videos come from **videos.json** (see step 5b: keep it up to date).
 - **Tags (owner's list, 10 Dec 2026):** make.py adds the owner's must-have tags in Hindi and English (engine/tags.py:
   babajyotish.com, 9729222224, ज्योतिष/astrology, ज्योतिषी/astrologer, कुंडली मिलान, गुण मिलान, ग्रह चाल, अंक ज्योतिष,
-  लाल किताब, वैदिक ज्योतिष, हस्तरेखा, जीवनसाथी, राहु…चंद्र, मांगलिक, पितृ दोष, अष्टकवर्ग, ग्रह मैत्री, शादी/नौकरी/मकान…)
+  लाल किताब, वैदिक ज्योतिष, हस्तरेखा, जीवनसाथी, राहु…चंद्र, मांगलिक, पितृ दोष, अष्टकवर्ग, ग्रह मैत्री, शादी/नौकरी/मकान…, भविष्य, भविष्यवाणी/prediction, प्रेम जीवन/love life, भाग्य, भाग्यांक)
   after the video's own tags, planets and topics the video talks about first, within YouTube's 500-character limit; the
   whole list goes at the end of every description. Keep writing 5–9 video-specific `tags` in each content file (Hindi and
   English). Every YouTube post sends posts.json `tags` as platformSpecificData.tags and as tags. Instagram captions end
