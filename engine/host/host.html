@@ -3,7 +3,7 @@
 </head><body>
 <div id="top"><div class="brand"><img src="../../assets/favicon.svg"><b>Baba ज्योतिष</b></div><div class="tag"><span id="tag"></span></div></div>
 <div id="cards"></div>
-<div id="foot"><span>📞 कुंडली · गुण मिलान: <b>9729222224</b></span><i>www.babajyotish.com</i></div>
+<div id="foot"><span>📞 कुंडली · गुण मिलान: <b>9729222224</b></span><div id="wm"><b id="wmt">🌐 www.babajyotish.com</b></div></div>
 <script src="../three/three.min.js"></script>
 <script>
 // Chanda Mama host. Python sets window.SPEC = {tag, scenes:[{html, t0, t1, g:{"1":time,...}}], spinEnd, byeStart, T, cues:[scene start times]}
@@ -161,6 +161,7 @@ function cardsAt(t) {
 
 window.frame = (t, a = 0, r = 0) => {
   drawMouth(a, r);
+  { const wm = document.getElementById('wm'); if (wm) { const ph = (t % 4.5) / 4.5; wm.firstChild.style.backgroundPosition = (130 - 160 * ph) + '% 0'; const gl = 0.5 + 0.5 * Math.sin(t * 2.2); wm.style.boxShadow = '0 0 ' + Math.round(14 + 18 * gl) + 'px rgba(255,200,70,' + (0.35 + 0.35 * gl).toFixed(2) + '), 0 6px 18px rgba(0,0,0,.45)'; wm.style.borderColor = 'rgba(255,' + Math.round(200 + 40 * gl) + ',90,.95)'; } }
   // spin intro: ten fast turns while he grows in, then he settles and smiles
   const S = SPEC.spinEnd, k = Math.min(1, t / S), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
   const spin = t < S ? e * Math.PI * 2 * 10 : 0;

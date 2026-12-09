@@ -234,8 +234,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .cap{position:absolute;left:40px;right:40px;bottom:190px;text-align:center;z-index:30;font:700 60px/1.25 Mukta,'DejaVu Sans',sans-serif;color:#fff;text-shadow:0 0 10px rgba(0,0,0,.9),0 4px 0 rgba(0,0,0,.7)}
 .cap .w.on{color:#ffd23f}
 .cap>span.box{display:inline-block;background:rgba(20,6,16,.58);border-radius:26px;padding:8px 26px 14px}
-.foot{position:absolute;left:0;right:0;bottom:70px;text-align:center;z-index:30}
+.foot{position:absolute;left:0;right:0;bottom:86px;text-align:center;z-index:30}
 .foot span{background:#f08a24;color:#fff;font:700 38px Mukta,'DejaVu Sans',sans-serif;padding:10px 30px;border-radius:40px;border:3px solid #fff3dc}
+#wm{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;padding:5px 30px 9px;border-radius:99px;background:rgba(20,6,30,.66);border:3px solid #ffd25a;font:700 42px/1.15 Mukta,'DejaVu Sans',sans-serif;letter-spacing:1.5px;z-index:31}#wm b{font-weight:700;background:linear-gradient(100deg,#ffc83a 0%,#ffd86a 40%,#fffdf0 50%,#ffd86a 60%,#ffc83a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .prog{position:absolute;top:22px;left:60px;right:60px;height:10px;border-radius:5px;background:rgba(255,255,255,.25);z-index:30}
 .prog i{display:block;height:100%;border-radius:5px;background:#ffd23f;width:0}
 """
@@ -276,6 +277,7 @@ function show(id,on){ const el=document.getElementById(id); if(el) el.style.disp
 const R = n => { const x = Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); };
 function render(t, f){
   document.getElementById('pg').style.width = (100*t/TOTAL)+'%';
+  { const wm = document.getElementById('wm'); if (wm) { const ph = (t % 4.5) / 4.5; wm.firstChild.style.backgroundPosition = (130 - 160 * ph) + '% 0'; const gl = 0.5 + 0.5 * Math.sin(t * 2.2); wm.style.boxShadow = '0 0 ' + Math.round(14 + 18 * gl) + 'px rgba(255,200,70,' + (0.35 + 0.35 * gl).toFixed(2) + '), 0 6px 18px rgba(0,0,0,.45)'; wm.style.borderColor = 'rgba(255,' + Math.round(200 + 40 * gl) + ',90,.95)'; } }
   { const sb = document.getElementById('subb'); let bump = 0;
     for (const s of SUBT) if (t >= s-0.2 && t < s+2.6) bump = Math.max(bump, Math.sin(Math.PI*Math.min(1,(t-s+0.2)/2.8)));
     const tick = (t % 9) < 0.6 ? Math.sin(Math.PI*(t % 9)/0.6)*0.12 : 0;
@@ -440,7 +442,7 @@ def build_baba(spec, out_path, work, say, VSR, speed=1.0, frames_only=False, lim
             + '<div id="dim"></div><div id="pillar"><i></i></div>'
             f'<div id="babawrap">{baba_svg("rest", all_poses=True, width=600).replace("<svg ", "<svg class=\"baba\" ", 1)}</div>'
             '<canvas id="fx" width="1080" height="1920"></canvas><div id="flash"></div>'
-            '<div class="cap" id="cap"></div><div class="foot"><span>📞 कुंडली · गुण मिलान: 9729222224</span></div>'
+            '<div class="cap" id="cap"></div><div class="foot"><span>📞 कुंडली · गुण मिलान: 9729222224</span></div><div id="wm"><b>🌐 www.babajyotish.com</b></div>'
             f'<script>const TL = {json.dumps(tl, ensure_ascii=False)}; const TOTAL = {TOTAL:.3f}; const F0 = {FLASH0};'
             f'const SUBT = {json.dumps(SUBT)}; const OUT0 = {OUT0:.3f};'
             f'const RMS = {json.dumps([round(float(x), 3) for x in rms])};{JS}</script></body></html>')

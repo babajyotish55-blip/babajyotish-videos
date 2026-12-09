@@ -45,6 +45,9 @@ the number. The number is **not read aloud** (owner's wish, 7 Dec 2026): the voi
     videos; every YouTube post gets a **first comment** (posts.json `first_comment`) with the same; every Instagram
     caption gets the line in posts.json `ig_line`.
   - The earlier videos come from **videos.json** (see step 5b: keep it up to date).
+- **Watermark (owner's wish, 10 Dec 2026):** every video shows "🌐 www.babajyotish.com" all the way through, as a gold
+  pill with a moving shine and a soft pulsing glow, under the phone bar (Baba ji: bottom of the screen; Chanda Mama: under
+  the card). Automatic in engine/babavideo.py and engine/host/host.html + host.css.
 - Content files and their rules (section 2) are the same for both looks; engine/builders.py turns them into scenes.
 
 Baba ji videos render at about 3–4 minutes per minute of video (plus a few minutes for the Google voice to arrive).
