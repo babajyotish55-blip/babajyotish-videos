@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 FRAME_AT = {'chanda': 2.5, 'baba': 2.5}   # the title is on screen from the first second (10 Dec 2026)
 HEAD = {'panchang': 'आज का पंचांग', 'rashifal': 'आज का राशिफल', 'choghadiya': 'आज का चौघड़िया', 'weekly': 'साप्ताहिक राशिफल', 'monthly': 'मासिक राशिफल',
         'yearly': 'वार्षिक राशिफल', 'vrat': None, 'festival': None, 'gochar': None, 'eclipse': None, 'learn': None, 'nakshatra': None,
-        'numerology': None, 'mantra': None, 'remedy': None, 'faq': None, 'problem': None}
+        'numerology': None, 'mantra': None, 'remedy': None, 'faq': None, 'problem': None, 'promo': None}
 
 def page(bg, headline, sub, wide, fade=False, top=960):
     W, H = (1280, 720) if wide else (1080, 1920)

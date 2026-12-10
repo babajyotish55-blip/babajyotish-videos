@@ -11,7 +11,7 @@ NEB = {  # nebula colours, so cosmos videos differ from each other
     'Rahu': [[60, 30, 110], [20, 60, 100], [110, 30, 90]], 'Moon': [[60, 70, 150], [40, 40, 120], [110, 110, 170]],
 }
 CATEGORY = {'panchang': 'दैनिक पंचांग', 'rashifal': 'दैनिक राशिफल', 'choghadiya': 'आज का चौघड़िया', 'weekly': 'साप्ताहिक राशिफल', 'vrat': 'व्रत और त्योहार', 'festival': 'व्रत और त्योहार',
-            'gochar': 'ग्रह गोचर और ग्रहण', 'eclipse': 'ग्रह गोचर और ग्रहण', 'learn': 'ज्योतिष सीखें', 'nakshatra': '27 नक्षत्र', 'numerology': 'अंक ज्योतिष', 'mantra': 'मंत्र', 'remedy': 'ज्योतिष उपाय', 'faq': 'ज्योतिष सवाल-जवाब', 'problem': 'समस्या और समाधान'}
+            'gochar': 'ग्रह गोचर और ग्रहण', 'eclipse': 'ग्रह गोचर और ग्रहण', 'learn': 'ज्योतिष सीखें', 'nakshatra': '27 नक्षत्र', 'numerology': 'अंक ज्योतिष', 'mantra': 'मंत्र', 'remedy': 'ज्योतिष उपाय', 'faq': 'ज्योतिष सवाल-जवाब', 'problem': 'समस्या और समाधान', 'promo': 'बाबा ज्योतिष'}
 CONTACT_V = 'कुंडली और गुण मिलान के लिए स्क्रीन पर दिए नंबर पर संपर्क करें।'
 OUTRO_V = 'वीडियो काम का लगे तो लाइक करें और अपनों को भेजें।'
 
@@ -66,7 +66,7 @@ def add_cta(spec, rel, C=None):
             if g.get('g') == 2: g['text'] = 'कमेंट में ज़रूर लिखें, और ' + SUB_END
         return spec
     mids = [k for k, sc in enumerate(S) if sc.get('layout') not in ('title', 'outro', 'mantra', 'big')]
-    if mids:
+    if mids and not spec.get('nomid'):
         k = mids[len(mids) // 2]
         S[k] = dict(S[k], voice=(S[k].get('voice') or '').rstrip() + ' ' + SUB_MID)
     o = S[-1]
@@ -278,8 +278,18 @@ def problem(job, D, C):
     return dict(name='problem', theme='diya', tag='समस्या और समाधान', art={'seed': 111 + job['data']['index']}, scenes=S)
 
 
+def promo(job, D, C):
+    """17:00 daily: Baba ji invites viewers to visit the website and contact Baba ज्योतिष (owner's wish, 10 Dec 2026).
+    One of seven services by weekday (topics.json "promo"), so the daily video is never the same."""
+    S = [dict(layout='title', kicker='बाबा ज्योतिष', title=C['service'], sub='www.babajyotish.com', voice=C['hook']),
+         dict(layout='list', heading='आपको क्या मिलेगा', items=C['items'], voice=' '.join(C['items']) + '।'),
+         dict(layout='text', heading='आज ही विज़िट करें', text='🌐 www.babajyotish.com\n📞 9729222224', voice=C['visit_voice'], min=4),
+         outro()]
+    return dict(name='promo', theme=C.get('theme', 'temple'), tag='बाबा ज्योतिष', art={'seed': 131 + job['data']['index']}, scenes=S, nomid=True)
+
+
 BUILDERS = dict(panchang=panchang, rashifal=rashifal, choghadiya=choghadiya, weekly=weekly, vrat=vrat, festival=festival, gochar=gochar, eclipse=eclipse,
-                learn=learn, nakshatra=nakshatra, numerology=numerology, mantra=mantra, remedy=remedy, faq=faq, problem=problem)
+                learn=learn, nakshatra=nakshatra, numerology=numerology, mantra=mantra, remedy=remedy, faq=faq, problem=problem, promo=promo)
 
 
 # ---------- Chanda Mama hosts the four rashifal videos (engine/host.py) ----------

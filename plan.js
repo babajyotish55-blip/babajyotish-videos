@@ -76,6 +76,9 @@ if (SERIES[wd]) {
   job(t, '19:00', { data: { index: i, topic: list[i] } });   // 19:00 IST: evening prime time (was 18:00; best-time data, Dec 2026)
 }
 
+// 3a) 17:00 daily: visit the website and contact Baba ज्योतिष (owner's wish, 10 Dec 2026), a different service each weekday
+if (TOPICS.promo) job('promo', '17:00', { data: { index: wd, topic: TOPICS.promo[wd % TOPICS.promo.length] } });
+
 // 3b) "क्या आपकी…?" everyday problem + astrology, daily at 21:00 (from 10 Dec 2026; topics.json "problem", in order of demand)
 {
   const list = TOPICS.problem || [], k = Math.floor((Date.UTC(Y, M - 1, D) - Date.UTC(2026, 11, 10)) / 864e5);

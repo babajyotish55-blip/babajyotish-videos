@@ -33,7 +33,10 @@ import builtins; builtins.hash = lambda s: hash_(str(s))   # stable art seeds ac
 
 def content(t):
     p = os.path.join(OUT, 'content', f'{t}.json')
-    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else None
+    if os.path.exists(p): return json.load(open(p, encoding='utf-8'))
+    if t == 'promo':   # written ahead in topics.json, nothing to write by hand
+        return next((j['data']['topic'] for j in plan['jobs'] if j['type'] == 'promo'), None)
+    return None
 
 if '--check' in args:
     miss = sorted({j['type'] for j in jobs if content(j['type']) is None})

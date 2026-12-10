@@ -114,6 +114,7 @@ Baba ji videos render at about 3–4 minutes per minute of video (plus a few min
 | monthly | the 1st of every month 07:45 | **Chanda Mama hosts** |
 | yearly | 20–31 December 16:00, one rashi a day (मेष on the 20th … मीन on the 31st), for the coming year | **Chanda Mama hosts** |
 | learn / nakshatra / numerology / mantra / remedy / faq | Mon–Sat 19:00 | Baba ji |
+| promo (Baba ji: "आज ही हमारी वेबसाइट पर विज़िट करें और बाबा ज्योतिष से संपर्क करें", one of 7 services by weekday from topics.json `promo`; no content file to write) | daily 17:00 | Baba ji |
 | problem ("क्या आपकी…?" everyday problem + kundli reasons + simple remedies, topics.json `problem` in order of demand) | daily 21:00 | Baba ji |
 | vrat | 19:30, the evening before a vrat or festival | Baba ji |
 | festival | 12:00, 3 days before a major festival | Baba ji |
