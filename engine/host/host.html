@@ -3,7 +3,7 @@
 </head><body>
 <div id="top"><div class="brand"><img src="../../assets/favicon.svg"><b>Baba ज्योतिष</b></div><div class="tag"><span id="tag"></span></div></div>
 <div id="cards"></div>
-<div id="foot"><span>📞 कुंडली · गुण मिलान: <b>9729222224</b></span><div id="wm"><b id="wmt">🌐 www.babajyotish.com</b></div></div>
+<div id="foot"><div id="wm"><b id="wmt">🌐 www.babajyotish.com</b></div></div>
 <script src="../three/three.min.js"></script>
 <script>
 // Chanda Mama host. Python sets window.SPEC = {tag, scenes:[{html, t0, t1, g:{"1":time,...}}], spinEnd, byeStart, T, cues:[scene start times]}
@@ -12,7 +12,7 @@ const SPEC = window.SPEC || { tag: 'नमूना', scenes: [], spinEnd: 3, by
 document.getElementById('tag').textContent = SPEC.tag;
 const W = innerWidth, H = innerHeight, PR = window.PR || .75;
 const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(PR); R.setSize(W, H); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; document.body.prepend(R.domElement);
-const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, W / H, .1, 2000); cam.position.set(0, 0, 100);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, W / H, .1, 2000); cam.position.set(0, -11, 170);   // Chanda Mama higher and a little smaller, so the card sits above the phone's caption area
 cam.setViewOffset(W, H, 0, H * .208, W, H);   // Chanda Mama sits in the upper part, the card below him
 let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const tex = (w, h, d) => { const c = document.createElement('canvas'); c.width = w; c.height = h; d(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; };

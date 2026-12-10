@@ -52,6 +52,10 @@ plain daily ones. So, from now on (all automatic in the engine except what you w
   what was asked (e.g. a rashi → one line for that rashi from today's rashifal), thank them, and for personal questions
   invite them to call the number on screen. No predictions about a person's health, death, money or marriage dates, no
   guarantees, never argue; skip spam. Replies from the channel make YouTube and Instagram show the video to more people.
+- **Phone-safe layout (owner, 10 Dec 2026):** on phones the Shorts/Reels title, channel name and buttons cover the
+  bottom ~30 % and the right ~13 % of the screen. All text, the website pill and captions now sit above y≈1340 and
+  left of x≈930 (engine/babavideo.py CSS, engine/host/host.css, Chanda Mama camera in host.html). Keep new layouts
+  inside that area.
 - **Freedom to experiment (owner, 10 Dec 2026):** you may choose the look per video when it suits the topic or what is
   trending: in a Baba ji content file set `theme` (dawn, brass, diya, temple, cosmos, geometry, parchment, garden — the
   background colours and music) and/or `music` (tanpura, santoor, bells, cosmic). Try new hooks, title styles and
