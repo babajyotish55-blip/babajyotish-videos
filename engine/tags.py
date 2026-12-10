@@ -1,10 +1,11 @@
-"""YouTube tags and search words for every video (owner's list, 10 Dec 2026), in Hindi and English.
+"""YouTube tags for every video, in Hindi and English (owner's list, 10 Dec 2026; trimmed for reach 10 Dec 2026).
 
-yt_tags(own, text, date): the video's own tags (content file) first, then the owner's core tags, then the planets and
-topics this video talks about, then the rest of the owner's list (a different part each day), within YouTube's
-500-character limit for tags.  search_block(): the whole list, for the end of the description."""
+yt_tags(own, text, date): the video's own tags (content file) first, then the brand/core tags, then ONLY the owner's
+topic tags that this video actually talks about. Unrelated tags (e.g. "शादी नहीं हो रही" on a panchang) and the long
+keyword list at the end of descriptions were dropped: YouTube treats long lists of unrelated keywords as spam
+("keyword stuffing") and recommends such videos less.  search_block() is kept only for compatibility and returns ''."""
 # (english, hindi) — the owner's list
-CORE = [('babajyotish.com', 'बाबा ज्योतिष'), ('9729222224', None), ('astrology', 'ज्योतिष शास्त्र'), ('astrologer', 'ज्योतिषी'),
+CORE = [('babajyotish', 'बाबा ज्योतिष'), ('astrology', 'ज्योतिष शास्त्र'), ('astrologer', 'ज्योतिषी'),
         ('jyotish', 'ज्योतिष'), ('jyotishi', None), ('kundali milan', 'कुंडली मिलान'), ('gun milan', 'गुण मिलान')]
 TOPIC = [('grah chaal', 'ग्रह चाल', ['चाल', 'गोचर']), ('planet movements', 'ग्रहों की चाल', ['गोचर', 'वक्री']),
          ('jyotish vigyan', 'ज्योतिष विज्ञान', []), ('numerology', 'अंक ज्योतिष', ['मूलांक', 'अंक']),
@@ -36,12 +37,9 @@ def yt_tags(own, text='', date=''):
     for en, hi in CORE: add(en); add(hi)
     hit = [x for x in TOPIC if any(k in text for k in x[2])]
     for en, hi, _ in hit: add(hi); add(en)
-    rest = [x for x in TOPIC if x not in hit]
-    k = int((date or '0').replace('-', '')) % max(1, len(rest))
-    for en, hi, _ in rest[k:] + rest[:k]: add(hi); add(en)
     return out
 
 
 def search_block():
-    words = [w for en, hi in CORE for w in (en, hi) if w] + [w for en, hi, _ in TOPIC for w in (hi, en)]
-    return '🔎 ' + ', '.join(dict.fromkeys(words))
+    return ''
+

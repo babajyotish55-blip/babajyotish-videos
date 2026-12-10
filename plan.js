@@ -73,7 +73,7 @@ if (M === 12 && D >= 20) {
 const SERIES = { 1: 'learn', 2: 'nakshatra', 3: 'numerology', 4: 'mantra', 5: 'remedy', 6: 'faq' };
 if (SERIES[wd]) {
   const t = SERIES[wd], list = TOPICS[t], i = ((weekNo % list.length) + list.length) % list.length;
-  job(t, '18:00', { data: { index: i, topic: list[i] } });
+  job(t, '19:00', { data: { index: i, topic: list[i] } });   // 19:00 IST: evening prime time (was 18:00; best-time data, Dec 2026)
 }
 
 // 4) vrat / festival tomorrow (evening reminder)

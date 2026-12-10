@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, 'engine', 'host', 'host.html')
 W, H, FPS = 1080, 1920, 24
-SPIN = 3.0          # seconds of spinning at the start
+SPIN = 1.2          # seconds of spinning at the start (was 3.0; viewers decide in the first 2 seconds)
 LIMIT = 176         # stay under the 3-minute Shorts limit
 e = lambda s: html.escape(str(s))
 SIGN = '♈♉♊♋♌♍♎♏♐♑♒♓'
@@ -63,7 +63,7 @@ def card_text(heading, text, acc='#ffd479'):
     h = f'<h2 class="g" data-g="1">{e(heading)}</h2><div class="tx c g" data-g="2">{e(text)}</div>'
     return dict(html=h, acc=acc, segs=[dict(text=heading + '।', g=1, head=True)] + [dict(text=s, g=2) for s in sentences(text)], cue=True)
 
-CONTACT_V = 'कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए, बाबा ज्योतिष डॉट कॉम पर जाएँ, या स्क्रीन पर दिए गए नंबर पर संपर्क करें।'
+CONTACT_V = 'कुंडली और गुण मिलान के लिए स्क्रीन पर दिए नंबर पर संपर्क करें।'
 def card_outro(heading='आज के लिए बस इतना ही!', share_v='वीडियो अच्छा लगा हो तो व्हाट्सऐप, फ़ेसबुक और इंस्टाग्राम पर शेयर करें, और चैनल को सब्सक्राइब करें।', bye='फिर मिलेंगे। बाय बाय!'):
     h = (f'<h2 class="g" data-g="1">{e(heading)}</h2>'
          f'<div class="share g" data-g="2"><figure>{icon("wa")}<figcaption>WhatsApp</figcaption></figure><figure>{icon("fb")}<figcaption>Facebook</figcaption></figure><figure>{icon("ig")}<figcaption>Instagram</figcaption></figure><figure>{icon("tg")}<figcaption>Telegram</figcaption></figure></div>'
@@ -74,7 +74,7 @@ def card_outro(heading='आज के लिए बस इतना ही!', sh
 # ---------- timeline ----------
 def timeline(scenes, durs, pause=1.0):
     """durs[i][j] = seconds of segment j of scene i. Returns segment start times and scene windows."""
-    t = SPIN + 0.45; starts, win, cues, bye = [], [], [], None
+    t = 0.35; starts, win, cues, bye = [], [], [], None   # he speaks the hook while he spins in
     for i, sc in enumerate(scenes):
         if i: t += 0.95 * pause                      # pause between cards
         st = []; s0 = t
@@ -89,11 +89,11 @@ def timeline(scenes, durs, pause=1.0):
     T = t + 2.2
     scn = []
     for i, sc in enumerate(scenes):
-        t0 = 0.25 if i == 0 else win[i] - 0.4
+        t0 = -0.5 if i == 0 else win[i] - 0.4
         t1 = (win[i + 1] - 0.4) if i + 1 < len(scenes) else T + 1
         g = {}
         for sg, st in zip(sc['segs'], starts[i]): g.setdefault(str(sg['g']), st - 0.12)
-        if i == 0: g['1'] = 0.9                       # the title shows while he spins
+        if i == 0: g['1'] = -0.6; g['2'] = min(g.get('2', 0), -0.6)   # the title card is fully on screen from the first frame
         scn.append(dict(html=sc['html'], cls='', t0=round(t0, 3), t1=round(t1, 3), g={k: round(v, 3) for k, v in g.items()}, acc=sc.get('acc')))
     return starts, scn, cues, (bye if bye else T - 3), T
 

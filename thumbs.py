@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine.video import FONTS, A
 ROOT = os.path.dirname(os.path.abspath(__file__))
 # where the title screen is fully visible in each look (seconds)
-FRAME_AT = {'chanda': 8.0, 'baba': 5.0}
+FRAME_AT = {'chanda': 2.5, 'baba': 2.5}   # the title is on screen from the first second (10 Dec 2026)
 HEAD = {'panchang': 'आज का पंचांग', 'rashifal': 'आज का राशिफल', 'choghadiya': 'आज का चौघड़िया', 'weekly': 'साप्ताहिक राशिफल', 'monthly': 'मासिक राशिफल',
         'yearly': 'वार्षिक राशिफल', 'vrat': None, 'festival': None, 'gochar': None, 'eclipse': None, 'learn': None, 'nakshatra': None,
         'numerology': None, 'mantra': None, 'remedy': None, 'faq': None}
@@ -55,17 +55,20 @@ def covers(date):
     od = os.path.join(ROOT, 'out', date); posts = json.load(open(os.path.join(od, 'posts.json'), encoding='utf-8'))
     plan = json.load(open(os.path.join(od, 'plan.json'), encoding='utf-8'))
     for p in posts:
-        t = p['type']; v = os.path.join(od, p['file'])
+        t = p['type']; base = p.get('base') or t; v = os.path.join(od, p['file'])
         if not os.path.exists(v): continue
-        chanda = t in ('rashifal', 'weekly', 'monthly', 'yearly')
+        chanda = base in ('rashifal', 'weekly', 'monthly', 'yearly')
         title = p['title'].replace('#shorts', '').strip()
-        headline = HEAD.get(t) or title.split('|')[0].strip()
         import re
-        headline = re.sub(r'\s*\d{1,2}\s+\S+\s+\d{4}', '', headline).strip()        # the date goes in the sub line
-        if len(headline) > 24: headline = headline[:24].rsplit(' ', 1)[0]
-        sub = plan.get('dateHi', '') if t in ('panchang', 'rashifal', 'choghadiya') else (title.split('|')[1].strip() if '|' in title else plan.get('dateHi', ''))
+        if p.get('part'):   # rashifal in three parts: the four rashi names are the headline
+            headline = title.split(' राशिफल')[0].replace(', ', ' · ')
+        else:
+            headline = HEAD.get(base) or title.split('|')[0].strip()
+            headline = re.sub(r'\s*\d{1,2}\s+\S+\s+\d{4}', '', headline).strip()        # the date goes in the sub line
+            if len(headline) > 24: headline = headline[:24].rsplit(' ', 1)[0]
+        sub = (plan.get('dateHi', '') + (' · आज का राशिफल' if p.get('part') else '')) if base in ('panchang', 'rashifal', 'choghadiya') else (title.split('|')[1].strip() if '|' in title else plan.get('dateHi', ''))
         bg = frame(v, FRAME_AT['chanda' if chanda else 'baba'], os.path.join(od, f'{t}_frame.jpg'))
-        render(bg, os.path.join(od, f'{t}_cover.jpg'), headline, sub[:40], fade=True, top=960 if chanda else 1300); os.remove(bg)
+        render(bg, os.path.join(od, f'{t}_cover.jpg'), headline, sub[:40], fade=True, top=960 if chanda else 1110); os.remove(bg)
         print('cover:', t, headline, '·', sub)
 
 if __name__ == '__main__':

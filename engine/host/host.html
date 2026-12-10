@@ -156,7 +156,7 @@ function cardsAt(t) {
   SPEC.scenes.forEach((s, i) => { const d = SC[i]; const on = t >= s.t0 && t < s.t1; d.style.display = on ? 'flex' : 'none'; if (!on) return;
     const fi = smooth(s.t0, s.t0 + .35, t), fo = 1 - smooth(s.t1 - .3, s.t1, t); d.style.opacity = Math.min(fi, fo); d.style.transform = `translateY(${(1 - fi) * 30}px) scale(${.97 + .03 * fi})`;
     d.querySelectorAll('.g').forEach((g) => { const gt = s.g[g.dataset.g] ?? s.t0; const k = smooth(gt, gt + .45, t); g.style.opacity = k; g.style.transform = `translateY(${(1 - k) * (1 - k) * 36}px)`; }); });
-  document.getElementById('top').style.opacity = smooth(.2, 1.2, t); document.getElementById('foot').style.opacity = smooth(1.5, 2.5, t);
+  document.getElementById('top').style.opacity = smooth(0, .4, t); document.getElementById('foot').style.opacity = smooth(1.5, 2.5, t);
 }
 
 window.frame = (t, a = 0, r = 0) => {

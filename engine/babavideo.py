@@ -25,7 +25,7 @@ from engine.baba.rahu import rahu_svg
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS = 1080, 1920, 30
 SKY = 'file://' + os.path.join(ROOT, 'assets', 'baba_skyline.png')
-INTRO, GAP, SGAP, FLASH0 = 2.6, 0.55, 0.22, 1.15
+INTRO, GAP, SGAP, FLASH0 = 0.3, 0.5, 0.2, 0.5   # hook from the first second (was a 2.6 s dark entrance; half the viewers swiped away)
 COLS = {'teal': ('#1f8a8a', '#0b3b48'), 'purple': ('#7a3f9a', '#2e1240'), 'orange': ('#d9772a', '#7a2e0c'), 'red': ('#a8323a', '#4a0c16')}
 CYCLE = ['teal', 'purple', 'orange', 'red']
 START = {'dawn': 0, 'brass': 0, 'diya': 2, 'temple': 3, 'cosmos': 1, 'geometry': 1, 'parchment': 1, 'garden': 0}
@@ -128,7 +128,8 @@ def scene_html(sc, i, side, cue):
         cards = ''.join(f'<div {anim(cue(it["name"], 0.3 + k * 1.5) - 0.2, "slide", "pair")}><div class="pg">{RASHI_G[it["idx"]]}</div><div><b>{e(it["name"])}</b><p>{e(it["text"])}</p></div></div>' for k, it in enumerate(sc['items']))
         h.append(f'<div class="pairs">{cards}</div>')
     elif L == 'outro':
-        h.append(f'<div {anim(0.1, "pop", "title small")}>{e(sc.get("heading", "वीडियो अच्छा लगा?"))}</div>')
+        hd = sc.get("heading", "वीडियो अच्छा लगा?")
+        h.append(f'<div {anim(0.1, "pop", "title small")}' + (' style="font-size:66px;top:150px;line-height:1.12"' if len(hd) > 18 else '') + f'>💬 {e(hd)}</div>' if len(hd) > 18 else f'<div {anim(0.1, "pop", "title small")}>{e(hd)}</div>')
         h.append(f'<div {anim(max(0.4, cue("सब्सक्राइब", 1.2) - 0.2), "pop", "sub")}>▶ सब्सक्राइब करें 🔔</div>')
         if sc.get('watch'):
             h.append(f'<div {anim(cue("हमारे", 3.5) - 0.2, "rise", "watch")}><small>▶ चैनल पर यह भी देखें</small><b>{e(sc["watch"])}</b></div>')
@@ -234,7 +235,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .cap{position:absolute;left:40px;right:40px;bottom:190px;text-align:center;z-index:30;font:700 60px/1.25 Mukta,'DejaVu Sans',sans-serif;color:#fff;text-shadow:0 0 10px rgba(0,0,0,.9),0 4px 0 rgba(0,0,0,.7)}
 .cap .w.on{color:#ffd23f}
 .cap>span.box{display:inline-block;background:rgba(20,6,16,.58);border-radius:26px;padding:8px 26px 14px}
-.foot{position:absolute;left:0;right:0;bottom:86px;text-align:center;z-index:30}
+.foot{display:none}
+#hook{position:absolute;left:34px;right:34px;top:1120px;z-index:32;text-align:center;font:400 84px/1.12 'Yatra One';color:#ffe14a;background:linear-gradient(160deg,rgba(120,12,20,.93),rgba(40,4,30,.93));border:5px solid #ffd25a;border-radius:36px;padding:22px 26px 30px;text-shadow:0 5px 0 #3a0606,0 0 24px rgba(255,120,30,.7);box-shadow:0 0 50px rgba(255,150,40,.65);opacity:0}
 .foot span{background:#f08a24;color:#fff;font:700 38px Mukta,'DejaVu Sans',sans-serif;padding:10px 30px;border-radius:40px;border:3px solid #fff3dc}
 #wm{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;padding:5px 30px 9px;border-radius:99px;background:rgba(20,6,30,.66);border:3px solid #ffd25a;font:700 42px/1.15 Mukta,'DejaVu Sans',sans-serif;letter-spacing:1.5px;z-index:31}#wm b{font-weight:700;background:linear-gradient(100deg,#ffc83a 0%,#ffd86a 40%,#fffdf0 50%,#ffd86a 60%,#ffc83a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .prog{position:absolute;top:22px;left:60px;right:60px;height:10px;border-radius:5px;background:rgba(255,255,255,.25);z-index:30}
@@ -286,7 +288,7 @@ function render(t, f){
   let cur = TL[0]; for (const s of TL) if (t >= s.t0) cur = s;
   for (const s of TL) {
     const el = document.getElementById('s-'+s.i); const on = s === cur; el.style.opacity = on ? 1 : 0; if (!on) continue;
-    const lt = t - s.v0;
+    const lt = t - s.v0 + (s === TL[0] ? 1.6 : 0);   // the first screen is complete from the first frame
     el.querySelectorAll('.anim').forEach(a => {
       const x = (lt - parseFloat(a.dataset.t))/0.4, k = a.dataset.k, base = /\b(pill|chip|note|sub)\b/.test(a.className) ? 'translateX(-50%) ' : '';
       if (k==='pop') { a.style.opacity = ease(x*1.5); a.style.transform = base+'scale('+(0.4+0.6*back(x))+')'; }
@@ -323,12 +325,12 @@ function render(t, f){
   for (const m of ['closed','open','mid','smile']) show('mouth-'+m, m===mouth);
   // entrance: darkness, pillar of light, flash; flashes at every change of screen
   const dim = document.getElementById('dim'), pil = document.getElementById('pillar'), fl = document.getElementById('flash');
-  dim.style.opacity = t < F0 ? 0.75 : Math.max(0, 0.75*(1-(t-F0)/0.9));
+  dim.style.opacity = t < F0 ? 0.3 : Math.max(0, 0.3*(1-(t-F0)/0.6));   // light: the first frame must show the hook
   const pw = L[2]*0.42, pg = ease((t-0.15)/0.9);
   pil.style.left = (cx-pw/2)+'px'; pil.style.width = pw+'px'; pil.style.height = (hy+120)+'px';
   pil.style.opacity = t < 0.15 ? 0 : t < F0 ? pg : Math.max(0, 1-(t-F0)/0.8);
   pil.style.transform = 'scaleY('+(t<F0?pg:1)+') scaleX('+(t<F0?0.35+0.65*pg:1+(t-F0)*1.5)+')';
-  let fo = Math.max(0, 1-Math.abs(t-F0)/0.22); for (const s of TL.slice(1)) fo = Math.max(fo, 0.88*Math.max(0, 1-Math.abs(t-s.t0)/0.16));
+  let fo = 0.5*Math.max(0, 1-Math.abs(t-F0)/0.22); for (const s of TL.slice(1)) fo = Math.max(fo, 0.88*Math.max(0, 1-Math.abs(t-s.t0)/0.16));
   fl.style.opacity = fo;
   // sparkles
   const cv = document.getElementById('fx'), g = cv.getContext('2d'); g.clearRect(0,0,1080,1920);
@@ -344,8 +346,13 @@ function render(t, f){
   if (t > F0) for (let i=0;i<14;i++) { const ph = (t*0.35+R(i+21))%1, ang = R(i+22)*6.283, rr = L[2]*(0.38+0.22*R(i+23));
     star(cx+Math.cos(ang)*rr, hy+120+Math.sin(ang)*rr*0.9-ph*60, 4+6*R(i+24), Math.sin(ph*3.14)*0.9); }
   g.globalAlpha = 1;
+  // the hook in huge letters while the first sentence is spoken
+  const hk = document.getElementById('hook'); let hookOn = false;
+  if (hk) { const k = 1, out = 1 - Math.max(0, Math.min(1, (t-HK)/0.3)); hookOn = t < HK + 0.3;
+    hk.style.opacity = Math.min(k, out); hk.style.transform = 'scale(' + (0.6 + 0.4*back(k) + 0.03*Math.sin(t*5)) + ')'; }
   // captions (not on text cards, which light up word by word themselves)
   const cap = document.getElementById('cap');
+  if (hookOn) { cap.innerHTML = ''; return; }
   if (cur.karaoke) { cap.innerHTML = ''; return; }
   let wi = -1; for (let i=0;i<cur.words.length;i++) if (t >= cur.wt[i]) wi = i;
   if (wi < 0 || t > cur.vend + 0.6) { cap.innerHTML = ''; return; }
@@ -442,9 +449,10 @@ def build_baba(spec, out_path, work, say, VSR, speed=1.0, frames_only=False, lim
             + '<div id="dim"></div><div id="pillar"><i></i></div>'
             f'<div id="babawrap">{baba_svg("rest", all_poses=True, width=600).replace("<svg ", "<svg class=\"baba\" ", 1)}</div>'
             '<canvas id="fx" width="1080" height="1920"></canvas><div id="flash"></div>'
+            + (f'<div id="hook">{e(spec["hook_text"])}</div>' if spec.get('hook_text') else '') +
             '<div class="cap" id="cap"></div><div class="foot"><span>📞 कुंडली · गुण मिलान: 9729222224</span></div><div id="wm"><b>🌐 www.babajyotish.com</b></div>'
             f'<script>const TL = {json.dumps(tl, ensure_ascii=False)}; const TOTAL = {TOTAL:.3f}; const F0 = {FLASH0};'
-            f'const SUBT = {json.dumps(SUBT)}; const OUT0 = {OUT0:.3f};'
+            f'const SUBT = {json.dumps(SUBT)}; const OUT0 = {OUT0:.3f}; const HK = {(TLs[0]["vend"] if TLs else 0):.3f};'
             f'const RMS = {json.dumps([round(float(x), 3) for x in rms])};{JS}</script></body></html>')
     hp = os.path.join(work, 'baba.html'); open(hp, 'w', encoding='utf-8').write(page)
     with sync_playwright() as p:

@@ -19,6 +19,38 @@ Every video shows the contact line "📞 कुंडली · गुण मि�
 the number. The number is **not read aloud** (owner's wish, 7 Dec 2026): the voice says "…स्क्रीन पर दिए गए नंबर पर
 संपर्क करें।" (engine/builders.py and engine/host.py CONTACT_V). Never write the phone number into spoken text. Every post's text includes it too (make.py).
 
+## Reach rules (10 Dec 2026 — the owner gave full authority to do whatever brings more views, subscribers, likes and comments)
+Analytics of 6–10 Dec: on Instagram 50–66 % of viewers swiped away in the first 2 seconds and the average watch was only
+7–11 s (videos were 55–170 s). Videos about the day's occasion (भौमवती अमावस्या, शिवरात्रि) got about 10× the views of
+plain daily ones. So, from now on (all automatic in the engine except what you write):
+- **Hook in the first second.** Baba ji videos no longer open with a 2.6 s dark entrance: the flash is at 0.1 s, the voice
+  starts at 0.3 s and **`hook_text`** is shown in huge letters while the first sentence is spoken. Chanda Mama spins for
+  1.2 s (was 3 s) while he already speaks, and the title card is on screen from the first frame.
+- **Every Baba ji content file needs `hook_text`** (≤ 40 characters, 4–8 words): a concrete promise, number, time or
+  warning — "आज 1:31 से 2:49 तक नया काम न करें!", "शनि की साढ़ेसाती? यह मंत्र जपें". Never a greeting, never just the
+  video's name. The spoken `hook` must start with the same promise (no "नमस्कार", no "आज का पंचांग" opening).
+- **If there is an occasion today** (vrat, festival, amavasya, purnima, ekadashi, gochar, eclipse — data.json
+  festivals_en or plan.json), put it first in `hook_text`, the hook and `yt_title`.
+- **Every content file has `ask`**: one easy question for the comments ("आपकी राशि क्या है? कमेंट में लिखें।"). It is
+  spoken and shown on the end screen, opens the first comment and goes into the description. Defaults are in
+  engine/builders.py `ASK`.
+- **Shorter.** Subscribe is asked once in the middle (not right after the hook), the end screen is short, the panchang
+  has 4 screens instead of 5. Aim for 40–60 s per Baba ji video: keep paragraphs near the low end of the lengths below.
+- **The daily rashifal is three videos** of four rashis each (`rashifal-1` मेष–कर्क 06:30, `rashifal-2` सिंह–वृश्चिक
+  07:30, `rashifal-3` धनु–मीन 08:30), each titled with its four rashi names (what people search for). Same
+  rashifal.json; optional `hooks` [3] (one opening line per part, see examples/rashifal.json). `python3 make.py DATE
+  rashifal` renders all three; `BJ_RASHIFAL_FULL=1` makes the old single video.
+- **Clean metadata.** No keyword list in descriptions and only tags that fit the video (engine/tags.py); the phone
+  number is no longer a tag. Descriptions end with 3 hashtags.
+- **No phone bar during Baba ji videos** (it made them look like adverts); the number stays on the end screen, in the
+  description, the first comment and the captions. The website pill stays.
+- **Evening series at 19:00** (was 18:00).
+- **Instagram captions** (step 5): first line = the hook as a question or promise, then "💬 <ask>", then
+  "📌 सेव करें और अपनों को भेजें", "🔔 फ़ॉलो करें", the phone line, 4–6 hashtags. No "लिंक बायो में" line on reels.
+- **Learn from the numbers** (step 8): look at the last 3 days with Zernio `analytics_get_analytics` (reelsSkipRate,
+  igReelsAvgWatchTime, views). Write 3–5 lines in `out/DATE/notes.md`: which hooks/types did best and worst, and use that
+  in today's hooks and titles.
+
 ## Owner's standing preferences (7 Dec 2026)
 - **Two looks only.** Chanda Mama hosts rashifal, weekly, monthly and yearly — no changes to those videos.
   **Baba ji presents every other type** (panchang, choghadiya, learn, nakshatra, numerology, mantra, remedy, faq, vrat,
@@ -63,12 +95,12 @@ Baba ji videos render at about 3–4 minutes per minute of video (plus a few min
 | type | when | look |
 |---|---|---|
 | panchang | daily 06:00 | Baba ji |
-| rashifal | daily 06:30 | **Chanda Mama hosts** (see below) |
+| rashifal | daily, 3 parts: 06:30, 07:30, 08:30 | **Chanda Mama hosts** (see below) |
 | choghadiya | daily 07:00 | Baba ji |
 | weekly | Sunday 07:30 | **Chanda Mama hosts** |
 | monthly | the 1st of every month 07:45 | **Chanda Mama hosts** |
 | yearly | 20–31 December 16:00, one rashi a day (मेष on the 20th … मीन on the 31st), for the coming year | **Chanda Mama hosts** |
-| learn / nakshatra / numerology / mantra / remedy / faq | Mon–Sat 18:00 | Baba ji |
+| learn / nakshatra / numerology / mantra / remedy / faq | Mon–Sat 19:00 | Baba ji |
 | vrat | 19:30, the evening before a vrat or festival | Baba ji |
 | festival | 12:00, 3 days before a major festival | Baba ji |
 | gochar | 12:00, when a planet changes sign or turns retrograde/direct (today 12:00 to tomorrow 12:00) | Baba ji |
@@ -104,10 +136,12 @@ Use the file of the same name in `examples/` as the model for its fields; every 
   - list items: up to 14 words each, 3–5 items
 - **Tone:** gentle, practical and hopeful. No frightening predictions and no guarantees about health or money. For
   remedies, add "kundli dekhkar" advice where a gemstone or a big step is involved.
-- **Hooks:** each video starts with a `hook` line that tells the viewer in one breath why to watch.
+- **Hooks:** each video starts with a `hook` line that tells the viewer in one breath why to watch, plus `hook_text`
+  (the same promise in ≤ 40 characters, shown huge) and `ask` (the comment question). See "Reach rules" above.
 - **Rashifal and gochar:** follow `rashis[i].moonHouse` and `tone` (rashifal) or `data.houses` (gochar) for each rashi.
 - **No repetition:** don't repeat yesterday's wording. Check `out/<yesterday>/content/`.
-- **YouTube text:** `yt_title` must be under 100 characters, include the date where it applies and end with `#shorts`.
+- **YouTube text:** `yt_title` must be under 100 characters (best under 70), start with what people search for or the
+  day's occasion, include the date where it applies and end with `#shorts`.
   `yt_desc` is 1–3 sentences. `tags` has 5–9 video-specific entries in Hindi and English (the owner's must-have
   tags are added by make.py). The category line, share line and website link are added
   automatically.
@@ -156,8 +190,9 @@ platforms: [
   {platform: "youtube", accountId: "6b17061dd4ee0bbfcbcfdfdb",
    platformSpecificData: {title: <entry title, ≤100 chars>, visibility: "public", categoryId: "22", madeForKids: false,
                           firstComment: <the entry's first_comment>, tags: <the entry's tags>}},
-  {platform: "instagram", accountId: "6b1706418d50a374ae0f8479", customContent: <short Instagram caption: 1–2 lines,
-   "🔔 फ़ॉलो करें", the phone line, the entry's ig_line (if any), "🔗 लिंक बायो में", 4–6 hashtags>,
+  {platform: "instagram", accountId: "6b1706418d50a374ae0f8479", customContent: <Instagram caption: the hook line,
+   "💬 " + the entry's ask, "📌 सेव करें और अपनों को भेजें", "🔔 फ़ॉलो करें", the phone line, the entry's ig_line (if any),
+   4–6 hashtags>,
    platformSpecificData: {shareToFeed: true}}]
 scheduled_for: "DATE" + "T" + entry time + ":00+05:30"  (if the time has passed: 10 minutes from now)
 timezone: "Asia/Kolkata", tags: the entry's tags, external_id: "DATE-<type>"
@@ -207,7 +242,8 @@ git add inbox && git commit -m "Article DATE" && git push origin main
 Look at the cover (Read the JPG in inbox/covers/). The website imports the article at 09:00 IST, publishes it, and
 sends a phone notification. It also notifies people about every new video by itself.
 
-**Share the article on Instagram** through Zernio (Facebook is left out for now): one `posts_create_post` at **09:15**
+**Do not share the article as a picture post on Instagram any more** (those posts got 1 view each; 10 Dec 2026).
+The old instructions, kept for reference only: one `posts_create_post` at **09:15**
 today, platform instagram only, with the cover image as the media item:
 - `media_items`: [{type: "image", url: the cover's URL,
   `https://raw.githubusercontent.com/babajyotish55-blip/babajyotish-videos/main/inbox/covers/<the cover file name>`}]

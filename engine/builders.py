@@ -12,18 +12,32 @@ NEB = {  # nebula colours, so cosmos videos differ from each other
 }
 CATEGORY = {'panchang': 'दैनिक पंचांग', 'rashifal': 'दैनिक राशिफल', 'choghadiya': 'आज का चौघड़िया', 'weekly': 'साप्ताहिक राशिफल', 'vrat': 'व्रत और त्योहार', 'festival': 'व्रत और त्योहार',
             'gochar': 'ग्रह गोचर और ग्रहण', 'eclipse': 'ग्रह गोचर और ग्रहण', 'learn': 'ज्योतिष सीखें', 'nakshatra': '27 नक्षत्र', 'numerology': 'अंक ज्योतिष', 'mantra': 'मंत्र', 'remedy': 'ज्योतिष उपाय', 'faq': 'ज्योतिष सवाल-जवाब'}
-CONTACT_V = 'कुंडली बनवाने, गुण मिलान और ज्योतिषी से सलाह के लिए, बाबा ज्योतिष डॉट कॉम पर जाएँ, या स्क्रीन पर दिए गए नंबर पर संपर्क करें।'
-OUTRO_V = 'वीडियो अच्छा लगा हो तो इसे व्हाट्सऐप, फ़ेसबुक और इंस्टाग्राम पर अपने परिवार और दोस्तों के साथ शेयर करें, और चैनल को सब्सक्राइब करें।'
+CONTACT_V = 'कुंडली और गुण मिलान के लिए स्क्रीन पर दिए नंबर पर संपर्क करें।'
+OUTRO_V = 'वीडियो काम का लगे तो लाइक करें और अपनों को भेजें।'
 
 
 def outro(heading='वीडियो अच्छा लगा?', voice=OUTRO_V):
-    return dict(layout='outro', heading=heading, voice=voice + ' ' + CONTACT_V, min=7)
+    return dict(layout='outro', heading=heading, voice=voice + ' ' + CONTACT_V, min=5)
 
 
-# ---------- subscribe, contact and "watch next" (owner's wish, 10 Dec 2026) ----------
-SUB_EARLY = 'बाबा ज्योतिष चैनल को अभी सब्सक्राइब करें और घंटी दबाएँ, ताकि रोज़ की जानकारी आपसे न छूटे।'
-SUB_HOST = 'अगर आप पहली बार आए हैं, तो बाबा ज्योतिष चैनल को सब्सक्राइब कर लीजिए।'
-SUB_END = 'अगर आपने अभी तक सब्सक्राइब नहीं किया है, तो अभी बाबा ज्योतिष चैनल को सब्सक्राइब करें और घंटी दबाएँ। वीडियो को परिवार और दोस्तों के साथ शेयर करें।'
+# ---------- reach: hook first, comment question, subscribe, contact, "watch next" (10 Dec 2026) ----------
+# Analytics (Dec 2026): half the viewers swiped away in the first 2 seconds and watched only 7-11 s on average.
+# So: the hook is spoken from the first second and shown in huge letters (hook_text); the subscribe request moves
+# from the start to the middle; the end screen is short and asks ONE question that is easy to answer in the comments.
+SUB_MID = 'ऐसी काम की बातें रोज़ जानने के लिए बाबा ज्योतिष को सब्सक्राइब कर लें।'
+SUB_HOST = 'नए हैं तो चैनल सब्सक्राइब कर लीजिए।'
+SUB_END = 'सब्सक्राइब करें और घंटी दबाएँ।'
+ASK = {  # default comment questions (content files can set their own `ask`)
+    'panchang': 'आज आप कौन-सा शुभ काम करने वाले हैं? कमेंट में लिखें।',
+    'choghadiya': 'आज का सबसे ज़रूरी काम कौन-सा है? कमेंट में लिखें, हम शुभ समय बताएँगे।',
+    'rashifal': 'आपकी राशि क्या है? कमेंट में लिखें।',
+    'weekly': 'आपकी राशि क्या है? कमेंट में लिखें।', 'monthly': 'आपकी राशि क्या है? कमेंट में लिखें।', 'yearly': 'नए साल में आपकी सबसे बड़ी इच्छा क्या है? कमेंट में लिखें।',
+    'mantra': 'श्रद्धा हो तो कमेंट में ॐ लिखें।',
+    'numerology': 'आपका मूलांक कौन-सा है? कमेंट में लिखें।', 'nakshatra': 'आपका नक्षत्र कौन-सा है? कमेंट में लिखें।',
+    'learn': 'अगला पाठ किस विषय पर चाहिए? कमेंट में लिखें।', 'remedy': 'आपने कौन-सा उपाय आज़माया है? कमेंट में लिखें।',
+    'faq': 'आपका सवाल कमेंट में लिखें, अगला वीडियो उसी पर बनेगा।', 'vrat': 'क्या आप यह व्रत रखेंगे? कमेंट में जय माता दी या हर हर महादेव लिखें।',
+    'festival': 'आप यह त्योहार कैसे मनाते हैं? कमेंट में लिखें।', 'gochar': 'आपकी राशि क्या है? कमेंट में लिखें।', 'eclipse': 'आपकी राशि क्या है? कमेंट में लिखें।',
+}
 
 
 def spoken_label(v): return v['label'].replace(':', '').replace(',', '').replace('|', ' ')
@@ -32,23 +46,38 @@ def spoken_label(v): return v['label'].replace(':', '').replace(',', '').replace
 def watch_v(rel): return f"हमारे चैनल पर {spoken_label(rel[0])} वाला वीडियो भी ज़रूर देखें।" if rel else ''
 
 
-def add_cta(spec, rel):
-    """Ask to subscribe near the start and again at the end, point to an earlier video, and keep the contact card.
-    Baba ji videos: one line after the hook, then the end screen (subscribe button, "यह भी देखें" card, contact card).
-    Chanda Mama videos: one spoken line after the intro and new words on the last card (look as approved; the
-    subscribe button on the last card now appears while he asks)."""
-    S = spec['scenes']
+def ask_of(spec, C=None):
+    return ((C or {}).get('ask') or ASK.get(spec.get('kind') or spec.get('name'), 'आपकी राय कमेंट में लिखें।')).strip()
+
+
+def add_cta(spec, rel, C=None):
+    """Baba ji videos: hook from the first second (hook_text on screen), a short subscribe line in the middle,
+    an end screen with the comment question, subscribe button, "यह भी देखें" card and contact card.
+    Chanda Mama videos: a short subscribe line after the opening, and the question + subscribe on the last card."""
+    S = spec['scenes']; ask = ask_of(spec, C); spec['ask'] = ask
     if spec.get('host'):
-        S[0] = dict(S[0], segs=S[0]['segs'][:-1] + [dict(text=SUB_HOST, g=2)] + S[0]['segs'][-1:])
-        o = S[-1]
+        S[0] = dict(S[0], segs=S[0]['segs'] + [dict(text=SUB_HOST, g=2)])
+        o = S[-1]; q = ask.split('?')[0] + '?' if '?' in ask else ask
+        import re as _re
+        o['html'] = _re.sub(r'(<h2 class="g" data-g="1">).*?(</h2>)', lambda m_: m_.group(1) + q + m_.group(2), o['html'], count=1)
         for g in o['segs']:
-            if g.get('g') == 2: g['text'] = SUB_END + (' ' + watch_v(rel) if rel else '')
+            if g.get('g') == 1 and g.get('head'): g['text'] = q
+            if g.get('g') == 2: g['text'] = 'कमेंट में ज़रूर लिखें, और ' + SUB_END
         return spec
-    S[0] = dict(S[0], voice=(S[0].get('voice') or '').rstrip() + ' ' + SUB_EARLY)
+    mids = [k for k, sc in enumerate(S) if sc.get('layout') not in ('title', 'outro', 'mantra', 'big')]
+    if mids:
+        k = mids[len(mids) // 2]
+        S[k] = dict(S[k], voice=(S[k].get('voice') or '').rstrip() + ' ' + SUB_MID)
     o = S[-1]
     if o.get('layout') == 'outro':
-        S[-1] = dict(o, voice=SUB_END + (' ' + watch_v(rel) if rel else '') + ' ' + CONTACT_V,
-                     watch=rel[0]['label'] if rel else None, min=9)
+        S[-1] = dict(o, heading=ask.split('?')[0] + ('?' if '?' in ask else ''), voice=ask + ' ' + SUB_END + ' ' + CONTACT_V,
+                     watch=rel[0]['label'] if rel else None, min=6)
+    if C and C.get('hook_text'): spec['hook_text'] = C['hook_text']
+    else:
+        import re as _re
+        sents = [x for x in _re.split(r'(?<=[।!?])\s*', (S[0].get('voice') or '').strip()) if x and not _re.match(r'^(नमस्कार|नमस्ते|प्रणाम)\S*\s*\S*[!।]$', x)]
+        first = sents[0] if sents else ''
+        spec['hook_text'] = first if len(first) <= 60 else first[:60].rsplit(' ', 1)[0] + '…'
     return spec
 
 
@@ -63,11 +92,9 @@ def panchang(job, D, C):
         dict(layout='title', kicker=f"{D['place']} के अनुसार", title='आज का<br>पंचांग', sub=f"{D['dateHi']} · {D['vara']}", chip=D['paksha'],
              voice=C.get('hook') or f"नमस्कार! आज {D['vara']}, {D['dateHi']} है। जानिए आज का पंचांग, शुभ मुहूर्त और राहु काल।"),
         dict(layout='rows', heading='पंचांग के पाँच अंग', rows=[('तिथि', *seq(D['tithi'])), ('नक्षत्र', *seq(D['nakshatra'])), ('योग', *seq(D['yoga'])), ('करण', *seq(D['karana'])), ('वार', D['vara'], '')],
-             voice=f"आज {pk} पक्ष की {tn} तिथि है, जो {t0['till']} तक रहेगी। नक्षत्र {n0['name']}, योग {y0['name']}, और करण {k0['name']} है।"),
-        dict(layout='rows', heading='सूर्य · चंद्र · मास', rows=[('सूर्योदय', D['sunrise'], ''), ('सूर्यास्त', D['sunset'], ''), ('चंद्र राशि', D['moonSign'], ''), ('मास', D['month'].split(' / ')[0], D['month'].split(' / ')[1] if ' / ' in D['month'] else ''), ('संवत', D['samvat'], f"{D['shaka']} · {D['ritu']} ऋतु")],
-             voice=f"सूर्योदय {D['sunrise']} पर, और सूर्यास्त {D['sunset']} पर होगा। चंद्रमा {D['moonSign']} राशि में हैं।"),
+             voice=f"तिथि {tn}, {t0['till']} तक। नक्षत्र {n0['name']}, और चंद्रमा {D['moonSign']} राशि में हैं।"),
         dict(layout='rows', heading='शुभ और अशुभ समय', rows=[('अभिजित मुहूर्त', abh, '', 'good'), ('ब्रह्म मुहूर्त', D['brahma'], '', 'good'), ('राहु काल', D['rahukaal'], '', 'bad'), ('यमगंड', D['yamaganda'], '', 'bad'), ('गुलिक काल', D['gulika'], '', 'bad')],
-             voice=(f"अभिजित मुहूर्त {abh} है। " if ':' in abh else 'आज बुधवार है, इसलिए अभिजित मुहूर्त वर्जित है। ') + f"राहु काल {D['rahukaal']} रहेगा, इस समय नया शुभ काम शुरू न करें।"),
+             voice=f"राहु काल {D['rahukaal']} रहेगा, इस समय नया काम शुरू न करें। " + (f"शुभ काम के लिए अभिजित मुहूर्त {abh} सबसे अच्छा है।" if ':' in abh else 'आज बुधवार है, इसलिए अभिजित मुहूर्त वर्जित है।')),
         dict(layout='text', heading='आज का पर्व / व्रत' if fest else 'आज का संदेश', text=(' · '.join(fest) + '\n\n' if fest else '') + C['tip'],
              voice=(f"आज {', '.join(fest)} है। " if fest else '') + C.get('tip_voice', C['tip'])),
         outro(),
@@ -92,7 +119,7 @@ def choghadiya(job, D, C):
     best = ', '.join(f"{s['name']} {s['from']} से {s['to']}" for s in good[:3])
     S = [
         dict(layout='title', kicker=f"{D['place']} के अनुसार", title='आज का<br>चौघड़िया', sub=f"{d['dateHi']} · {d['vara']}", chip=f"सूर्योदय {d['sunrise']}",
-             voice=f"आज {d['vara']} का चौघड़िया। कोई भी ज़रूरी काम शुरू करने से पहले शुभ समय देख लें।"),
+             voice=C.get('hook') or f"आज {d['vara']} का चौघड़िया। कोई भी ज़रूरी काम शुरू करने से पहले शुभ समय देख लें।"),
         dict(layout='slots', heading='दिन का चौघड़िया', slots=d['day'], note='हरा = शुभ · लाल = अशुभ',
              voice=f"दिन में शुभ समय हैं: {best}। रोग, काल और उद्वेग के समय नया काम शुरू न करें।"),
         dict(layout='slots', heading='रात का चौघड़िया', slots=d['night'],
@@ -249,14 +276,32 @@ CATEGORY.update(monthly='मासिक राशिफल', yearly='वार�
 OUTRO_HOST = 'वीडियो अच्छा लगे तो व्हाट्सऐप, फ़ेसबुक और इंस्टाग्राम पर शेयर करें, और चैनल को सब्सक्राइब करें।'
 
 def h_rashifal(job, D, C):
+    """Daily rashifal. With job['part'] = 1, 2 or 3 it is one of three short videos with four rashis each
+    (मेष–कर्क, सिंह–वृश्चिक, धनु–मीन): viewers watched only 11-24 s of the 170-second full video, and people search
+    for their own rashi. Without 'part' it is the full video of all twelve (as before)."""
     d, m = D['dateHi'].split(' ')[0], D['dateHi'].split(' ')[1]
-    S = [HO.card_title('चंदा मामा के साथ', 'आज का<br>राशिफल', f"{D['dateHi']} · {D['vara']}", f"चंद्रमा {D['moonSign']} राशि में", C['intro'])]
-    for i, rs in enumerate(D['rashis']):
-        L = C['lines'][i]
+    part = job.get('part')
+    idx = list(range(12)) if not part else list(range(4 * (part - 1), 4 * part))
+    names = [D['rashis'][i]['name'] for i in idx]
+    if part:
+        hook = (C.get('hooks') or [None] * 3)[part - 1] or f"{', '.join(names[:-1])} और {names[-1]} वालो! आज {D['dateHi'].rsplit(' ', 1)[0]} को आपका दिन कैसा रहेगा? सुनिए।"
+        intro = hook + ' मैं हूँ आपका चंदा मामा, आज ' + f"{D['moonSign']} राशि में।"
+        title = '<span style="font-size:.74em;white-space:nowrap">' + ' · '.join(names) + '</span>'
+        S = [HO.card_title(f"आज का राशिफल · {D['dateHi'].rsplit(' ', 1)[0]}", title, f"{D['vara']} · चंदा मामा के साथ", f"चंद्रमा {D['moonSign']} राशि में", intro)]
+    else:
+        S = [HO.card_title('चंदा मामा के साथ', 'आज का<br>राशिफल', f"{D['dateHi']} · {D['vara']}", f"चंद्रमा {D['moonSign']} राशि में", C['intro'])]
+    for i in idx:
+        rs = D['rashis'][i]; L = C['lines'][i]
         S.append(HO.card_rashi(i, rs['name'], L['text'], sub=f"चंद्रमा {ORD[rs['moonHouse'] - 1]} भाव में", tone=rs['tone'], meta=[('शुभ रंग', L['color']), ('शुभ अंक', L['number'])],
                                spoken_meta=f"शुभ रंग {L['color']}, शुभ अंक {L['number']}।"))
-    S.append(HO.card_outro('आज के लिए बस इतना ही!', OUTRO_HOST, C.get('bye', 'आपका दिन शुभ हो। फिर मिलेंगे, बाय बाय!')))
-    return dict(name='rashifal', host=True, tag=f'दैनिक राशिफल · {d} {m}', scenes=S, speed=1.08)
+    if part and part < 3:
+        nxt = ', '.join(D['rashis'][i]['name'] for i in range(4 * part, 4 * part + 4))
+        bye = f"{nxt} राशि का हाल अगले वीडियो में। फिर मिलेंगे, बाय बाय!"
+    else:
+        bye = C.get('bye', 'आपका दिन शुभ हो। फिर मिलेंगे, बाय बाय!')
+    S.append(HO.card_outro('आपकी राशि क्या है?', OUTRO_HOST, bye))
+    name = f'rashifal-{part}' if part else 'rashifal'
+    return dict(name=name, kind='rashifal', host=True, tag=f'दैनिक राशिफल · {d} {m}', scenes=S, speed=1.08)
 
 def h_weekly(job, D, C):
     d = job['data']
