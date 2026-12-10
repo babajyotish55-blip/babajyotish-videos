@@ -11,7 +11,7 @@ NEB = {  # nebula colours, so cosmos videos differ from each other
     'Rahu': [[60, 30, 110], [20, 60, 100], [110, 30, 90]], 'Moon': [[60, 70, 150], [40, 40, 120], [110, 110, 170]],
 }
 CATEGORY = {'panchang': 'दैनिक पंचांग', 'rashifal': 'दैनिक राशिफल', 'choghadiya': 'आज का चौघड़िया', 'weekly': 'साप्ताहिक राशिफल', 'vrat': 'व्रत और त्योहार', 'festival': 'व्रत और त्योहार',
-            'gochar': 'ग्रह गोचर और ग्रहण', 'eclipse': 'ग्रह गोचर और ग्रहण', 'learn': 'ज्योतिष सीखें', 'nakshatra': '27 नक्षत्र', 'numerology': 'अंक ज्योतिष', 'mantra': 'मंत्र', 'remedy': 'ज्योतिष उपाय', 'faq': 'ज्योतिष सवाल-जवाब'}
+            'gochar': 'ग्रह गोचर और ग्रहण', 'eclipse': 'ग्रह गोचर और ग्रहण', 'learn': 'ज्योतिष सीखें', 'nakshatra': '27 नक्षत्र', 'numerology': 'अंक ज्योतिष', 'mantra': 'मंत्र', 'remedy': 'ज्योतिष उपाय', 'faq': 'ज्योतिष सवाल-जवाब', 'problem': 'समस्या और समाधान'}
 CONTACT_V = 'कुंडली और गुण मिलान के लिए स्क्रीन पर दिए नंबर पर संपर्क करें।'
 OUTRO_V = 'वीडियो काम का लगे तो लाइक करें और अपनों को भेजें।'
 
@@ -35,7 +35,8 @@ ASK = {  # default comment questions (content files can set their own `ask`)
     'mantra': 'श्रद्धा हो तो कमेंट में ॐ लिखें।',
     'numerology': 'आपका मूलांक कौन-सा है? कमेंट में लिखें।', 'nakshatra': 'आपका नक्षत्र कौन-सा है? कमेंट में लिखें।',
     'learn': 'अगला पाठ किस विषय पर चाहिए? कमेंट में लिखें।', 'remedy': 'आपने कौन-सा उपाय आज़माया है? कमेंट में लिखें।',
-    'faq': 'आपका सवाल कमेंट में लिखें, अगला वीडियो उसी पर बनेगा।', 'vrat': 'क्या आप यह व्रत रखेंगे? कमेंट में जय माता दी या हर हर महादेव लिखें।',
+    'faq': 'आपका सवाल कमेंट में लिखें, अगला वीडियो उसी पर बनेगा।',
+    'problem': 'क्या आपके घर में भी यह परेशानी है? कमेंट में हाँ लिखें।', 'vrat': 'क्या आप यह व्रत रखेंगे? कमेंट में जय माता दी या हर हर महादेव लिखें।',
     'festival': 'आप यह त्योहार कैसे मनाते हैं? कमेंट में लिखें।', 'gochar': 'आपकी राशि क्या है? कमेंट में लिखें।', 'eclipse': 'आपकी राशि क्या है? कमेंट में लिखें।',
 }
 
@@ -265,8 +266,20 @@ def faq(job, D, C):
     return dict(name='faq', theme='parchment', tag='सवाल-जवाब', art={'seed': 101 + job['data']['index']}, scenes=S)
 
 
+def problem(job, D, C):
+    """Everyday problem + astrology (21:00 series): the question, 3 reasons in the kundli, simple remedies, a practical
+    note. Content: hook, hook_text, ask, reasons [3], remedies [3-4], note, yt_*."""
+    tp = job['data']['topic']
+    S = [dict(layout='title', kicker=tp['title'], title=tp['q'], sub=C.get('sub', 'कारण और आसान उपाय'), voice=C['hook']),
+         dict(layout='list', heading=C.get('reasons_heading', 'कुंडली में कारण'), items=C['reasons'], voice=C.get('reasons_voice') or ' '.join(C['reasons'])),
+         dict(layout='list', heading='आसान उपाय', items=C['remedies'], voice=C.get('remedies_voice') or ' '.join(C['remedies'])),
+         dict(layout='text', heading='ध्यान रखें', text=C['note'], voice=C['note']),
+         outro()]
+    return dict(name='problem', theme='diya', tag='समस्या और समाधान', art={'seed': 111 + job['data']['index']}, scenes=S)
+
+
 BUILDERS = dict(panchang=panchang, rashifal=rashifal, choghadiya=choghadiya, weekly=weekly, vrat=vrat, festival=festival, gochar=gochar, eclipse=eclipse,
-                learn=learn, nakshatra=nakshatra, numerology=numerology, mantra=mantra, remedy=remedy, faq=faq)
+                learn=learn, nakshatra=nakshatra, numerology=numerology, mantra=mantra, remedy=remedy, faq=faq, problem=problem)
 
 
 # ---------- Chanda Mama hosts the four rashifal videos (engine/host.py) ----------

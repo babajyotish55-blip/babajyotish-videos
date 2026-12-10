@@ -76,6 +76,12 @@ if (SERIES[wd]) {
   job(t, '19:00', { data: { index: i, topic: list[i] } });   // 19:00 IST: evening prime time (was 18:00; best-time data, Dec 2026)
 }
 
+// 3b) "क्या आपकी…?" everyday problem + astrology, daily at 21:00 (from 10 Dec 2026; topics.json "problem", in order of demand)
+{
+  const list = TOPICS.problem || [], k = Math.floor((Date.UTC(Y, M - 1, D) - Date.UTC(2026, 11, 10)) / 864e5);
+  if (list.length && k >= 0) job('problem', '21:00', { data: { index: k % list.length, topic: list[k % list.length] } });
+}
+
 // 4) vrat / festival tomorrow (evening reminder)
 const calY = (y) => A.yearCalendar(y, PL);
 const cal = [...calY(Y), ...(M === 12 ? calY(Y + 1) : [])];

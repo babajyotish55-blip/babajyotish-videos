@@ -52,6 +52,14 @@ plain daily ones. So, from now on (all automatic in the engine except what you w
   what was asked (e.g. a rashi → one line for that rashi from today's rashifal), thank them, and for personal questions
   invite them to call the number on screen. No predictions about a person's health, death, money or marriage dates, no
   guarantees, never argue; skip spam. Replies from the channel make YouTube and Instagram show the video to more people.
+- **Freedom to experiment (owner, 10 Dec 2026):** you may choose the look per video when it suits the topic or what is
+  trending: in a Baba ji content file set `theme` (dawn, brass, diya, temple, cosmos, geometry, parchment, garden — the
+  background colours and music) and/or `music` (tanpura, santoor, bells, cosmic). Try new hooks, title styles and
+  topics; keep what the numbers show is working and note it in notes.md. Keep the facts, the gentle tone and the voice.
+- **problem series (21:00):** content = `hook_text`, `hook` (starts with the viewer's pain in their words), `ask`,
+  `sub`, `reasons` [3, kundli reasons, each one sentence], `reasons_voice` (spoken with पहला/दूसरा/तीसरा), `remedies`
+  [3–4 simple, safe ones; a gemstone only "कुंडली दिखाकर"], `note` (practical, everyday advice), yt_*, tags. See
+  examples/problem.json. For children, health or family topics be extra gentle: practical tips first, no fear.
 - **Learn from the numbers** (step 8): look at the last 3 days with Zernio `analytics_get_analytics` (reelsSkipRate,
   igReelsAvgWatchTime, views). Write 3–5 lines in `out/DATE/notes.md`: which hooks/types did best and worst, and use that
   in today's hooks and titles.
@@ -106,6 +114,7 @@ Baba ji videos render at about 3–4 minutes per minute of video (plus a few min
 | monthly | the 1st of every month 07:45 | **Chanda Mama hosts** |
 | yearly | 20–31 December 16:00, one rashi a day (मेष on the 20th … मीन on the 31st), for the coming year | **Chanda Mama hosts** |
 | learn / nakshatra / numerology / mantra / remedy / faq | Mon–Sat 19:00 | Baba ji |
+| problem ("क्या आपकी…?" everyday problem + kundli reasons + simple remedies, topics.json `problem` in order of demand) | daily 21:00 | Baba ji |
 | vrat | 19:30, the evening before a vrat or festival | Baba ji |
 | festival | 12:00, 3 days before a major festival | Baba ji |
 | gochar | 12:00, when a planet changes sign or turns retrograde/direct (today 12:00 to tomorrow 12:00) | Baba ji |

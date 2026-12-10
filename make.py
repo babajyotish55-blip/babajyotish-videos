@@ -47,7 +47,10 @@ for j in jobs:
     C = content(j['type'])
     if C is not None:
         REL[j['key']] = related(j['type'], DATE, json.dumps(C, ensure_ascii=False))
-        specs[j['key']] = add_cta(BUILDERS[j['type']](j, D, C), REL[j['key']], C)
+        sp_ = BUILDERS[j['type']](j, D, C)
+        if C.get('theme') and not sp_.get('host'): sp_['theme'] = C['theme']     # the writer may pick a look per video
+        if C.get('music') and not sp_.get('host'): sp_['music'] = C['music']
+        specs[j['key']] = add_cta(sp_, REL[j['key']], C)
 if '--frames' not in args and specs:   # ask GitHub for all of today's Google voice lines in one go
     prefetch([x for sp in specs.values() for x in (baba_lines(sp) if not sp.get('host') and not OLD else [x for sc in sp['scenes'] for x in ([g['text'] for g in sc['segs']] if 'segs' in sc else [sc.get('voice')])])], tag=f"{DATE}-{'-'.join(specs)}")
 RNAMES = [r['name'] for r in D['rashis']]

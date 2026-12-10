@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 FRAME_AT = {'chanda': 2.5, 'baba': 2.5}   # the title is on screen from the first second (10 Dec 2026)
 HEAD = {'panchang': 'आज का पंचांग', 'rashifal': 'आज का राशिफल', 'choghadiya': 'आज का चौघड़िया', 'weekly': 'साप्ताहिक राशिफल', 'monthly': 'मासिक राशिफल',
         'yearly': 'वार्षिक राशिफल', 'vrat': None, 'festival': None, 'gochar': None, 'eclipse': None, 'learn': None, 'nakshatra': None,
-        'numerology': None, 'mantra': None, 'remedy': None, 'faq': None}
+        'numerology': None, 'mantra': None, 'remedy': None, 'faq': None, 'problem': None}
 
 def page(bg, headline, sub, wide, fade=False, top=960):
     W, H = (1280, 720) if wide else (1080, 1920)
@@ -65,7 +65,7 @@ def covers(date):
         else:
             headline = HEAD.get(base) or title.split('|')[0].strip()
             headline = re.sub(r'\s*\d{1,2}\s+\S+\s+\d{4}', '', headline).strip()        # the date goes in the sub line
-            if len(headline) > 24: headline = headline[:24].rsplit(' ', 1)[0]
+            if len(headline) > 30: headline = headline[:30].rsplit(' ', 1)[0]
         sub = (plan.get('dateHi', '') + (' · आज का राशिफल' if p.get('part') else '')) if base in ('panchang', 'rashifal', 'choghadiya') else (title.split('|')[1].strip() if '|' in title else plan.get('dateHi', ''))
         bg = frame(v, FRAME_AT['chanda' if chanda else 'baba'], os.path.join(od, f'{t}_frame.jpg'))
         render(bg, os.path.join(od, f'{t}_cover.jpg'), headline, sub[:40], fade=True, top=960 if chanda else 1110); os.remove(bg)
