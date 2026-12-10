@@ -129,7 +129,7 @@ def scene_html(sc, i, side, cue):
         h.append(f'<div class="pairs">{cards}</div>')
     elif L == 'outro':
         hd = sc.get("heading", "वीडियो अच्छा लगा?")
-        h.append(f'<div {anim(0.1, "pop", "title small")}' + (' style="font-size:66px;top:150px;line-height:1.12"' if len(hd) > 18 else '') + f'>💬 {e(hd)}</div>' if len(hd) > 18 else f'<div {anim(0.1, "pop", "title small")}>{e(hd)}</div>')
+        h.append(f'<div {anim(0.1, "pop", "title small")}' + (' style="font-size:66px;top:198px;line-height:1.12"' if len(hd) > 18 else '') + f'>💬 {e(hd)}</div>' if len(hd) > 18 else f'<div {anim(0.1, "pop", "title small")}>{e(hd)}</div>')
         h.append(f'<div {anim(max(0.4, cue("सब्सक्राइब", 1.2) - 0.2), "pop", "sub")}>▶ सब्सक्राइब करें 🔔</div>')
         if sc.get('watch'):
             h.append(f'<div {anim(cue("हमारे", 3.5) - 0.2, "rise", "watch")}><small>▶ चैनल पर यह भी देखें</small><b>{e(sc["watch"])}</b></div>')
@@ -138,7 +138,7 @@ def scene_html(sc, i, side, cue):
 
 
 def baba_place(L, side):
-    if L == 'title': return [190, 760, 700]
+    if L == 'title': return [190, 800, 700]
     if L == 'outro': return [250, 990, 580]
     if L == 'mantra': return [340, 1080, 400]
     return [10, 1050, 460] if side == 0 else [610, 1050, 460]
@@ -176,17 +176,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 #fx{position:absolute;inset:0;z-index:8;pointer-events:none}
 #flash{position:absolute;inset:0;z-index:40;background:radial-gradient(circle at 50% 55%,#fff 0,#fff6d8 45%,#ffd77a 100%);opacity:0}
 .anim{opacity:0}
-.head{position:absolute;top:150px;left:50px;right:50px;text-align:center;font:400 80px/1.15 'Yatra One';color:#ffd23f;text-shadow:0 5px 0 rgba(0,0,0,.35);z-index:3}
-.pill{position:absolute;top:165px;left:50%;transform:translateX(-50%);background:rgba(40,10,30,.72);color:#ffe2a8;font:700 42px Mukta,'DejaVu Sans',sans-serif;padding:12px 34px;border-radius:50px;border:3px solid #f2c24e;white-space:nowrap;z-index:3}
-.title{position:absolute;top:290px;left:40px;right:40px;text-align:center;font:400 140px/1.08 'Yatra One';color:#fff;text-shadow:0 6px 0 #7a2e0c,0 10px 30px rgba(0,0,0,.5);z-index:3}
+.head{position:absolute;top:198px;left:50px;right:50px;text-align:center;font:400 80px/1.15 'Yatra One';color:#ffd23f;text-shadow:0 5px 0 rgba(0,0,0,.35);z-index:3}
+.pill{position:absolute;top:213px;left:50%;transform:translateX(-50%);background:rgba(40,10,30,.72);color:#ffe2a8;font:700 42px Mukta,'DejaVu Sans',sans-serif;padding:12px 34px;border-radius:50px;border:3px solid #f2c24e;white-space:nowrap;z-index:3}
+.title{position:absolute;top:338px;left:40px;right:40px;text-align:center;font:400 140px/1.08 'Yatra One';color:#fff;text-shadow:0 6px 0 #7a2e0c,0 10px 30px rgba(0,0,0,.5);z-index:3}
 .title span{color:#ffd23f}
-.title.small{font-size:92px;top:220px}
-.tsub{position:absolute;top:640px;left:0;right:0;text-align:center;font:700 50px Mukta,'DejaVu Sans',sans-serif;color:#fff3dc;text-shadow:0 3px 10px rgba(0,0,0,.6);z-index:3}
-.chip{position:absolute;top:720px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffd23f;color:#5a1a0a;font:700 40px Mukta,'DejaVu Sans',sans-serif;padding:8px 30px;border-radius:40px;z-index:3}
-.rahuside{position:absolute;top:150px;right:20px;width:260px;z-index:2}
+.title.small{font-size:92px;top:268px}
+.tsub{position:absolute;top:688px;left:0;right:0;text-align:center;font:700 50px Mukta,'DejaVu Sans',sans-serif;color:#fff3dc;text-shadow:0 3px 10px rgba(0,0,0,.6);z-index:3}
+.chip{position:absolute;top:768px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffd23f;color:#5a1a0a;font:700 40px Mukta,'DejaVu Sans',sans-serif;padding:8px 30px;border-radius:40px;z-index:3}
+.rahuside{position:absolute;top:198px;right:20px;width:260px;z-index:2}
 .rahu{display:block;filter:drop-shadow(0 0 22px rgba(150,90,255,.6))}
 .rlabel{text-align:center;margin-top:-26px;font:700 40px Mukta,'DejaVu Sans',sans-serif;color:#fff;text-shadow:0 3px 10px #000}
-.card{position:absolute;top:300px;left:50px;right:50px;background:rgba(255,248,232,.96);border:5px solid #5a2a0c;border-radius:34px;box-shadow:0 14px 0 rgba(0,0,0,.25),0 0 40px rgba(255,210,120,.35);z-index:3}
+.card{position:absolute;top:348px;left:50px;right:50px;background:rgba(255,248,232,.96);border:5px solid #5a2a0c;border-radius:34px;box-shadow:0 14px 0 rgba(0,0,0,.25),0 0 40px rgba(255,210,120,.35);z-index:3}
 .rows{padding:14px 30px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 6px;border-bottom:3px dashed rgba(90,42,12,.25)}
 .row:last-child{border-bottom:0}
@@ -203,33 +203,33 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .listc{padding:24px 30px}
 .li{display:flex;gap:22px;align-items:flex-start;padding:16px 4px;font-weight:600;color:#3a1c0a;line-height:1.35}
 .li b{flex:none;width:66px;height:66px;border-radius:50%;background:#f08a24;color:#fff;font:700 40px/66px Mukta,'DejaVu Sans',sans-serif;text-align:center;border:4px solid #fff3dc;box-shadow:0 4px 0 #7a2e0c}
-.slots{position:absolute;top:330px;left:50px;right:50px;display:grid;grid-template-columns:1fr 1fr;gap:20px;z-index:3}
+.slots{position:absolute;top:378px;left:50px;right:50px;display:grid;grid-template-columns:1fr 1fr;gap:20px;z-index:3}
 .slot{background:#fff6e3;border:5px solid #5a2a0c;border-radius:26px;padding:10px 20px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
 .slot b{display:block;font:700 46px Mukta,'DejaVu Sans',sans-serif;color:#5a2a0c}
 .slot span{font:700 40px Mukta,'DejaVu Sans',sans-serif;color:#3a1c0a}
 .slot.best{background:#ffe08a;border-color:#a8700a} .slot.good{background:#c8f0c0;border-color:#2a7d3a} .slot.ok{background:#d8e8ff;border-color:#3a5a9a} .slot.bad{background:#ffd0cc;border-color:#b8303a}
-.note{position:absolute;top:250px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#2a6d3a;font:700 38px Mukta,'DejaVu Sans',sans-serif;padding:10px 30px;border-radius:40px;z-index:3}
-.bignum{position:absolute;top:260px;left:50%;margin-left:-230px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3c0,#f2b934 60%,#a8640a);border:8px solid #fff3dc;box-shadow:0 0 80px rgba(255,200,80,.8);text-align:center;z-index:3}
+.note{position:absolute;top:298px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#2a6d3a;font:700 38px Mukta,'DejaVu Sans',sans-serif;padding:10px 30px;border-radius:40px;z-index:3}
+.bignum{position:absolute;top:308px;left:50%;margin-left:-230px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3c0,#f2b934 60%,#a8640a);border:8px solid #fff3dc;box-shadow:0 0 80px rgba(255,200,80,.8);text-align:center;z-index:3}
 .bignum span{font:400 300px/460px 'Yatra One';color:#5a1a0a}
-.bighead{position:absolute;top:770px;left:0;right:0;text-align:center;font:400 72px 'Yatra One';color:#ffd23f;text-shadow:0 4px 0 rgba(0,0,0,.35);z-index:3}
-.bigtext{position:absolute;top:880px;left:0;right:0;text-align:center;font:700 46px Mukta,'DejaVu Sans',sans-serif;color:#fff;z-index:3}
-.scroll{position:absolute;top:290px;left:70px;right:70px;background:linear-gradient(#fff8e6,#f3dcab);border:6px solid #a8641a;border-radius:20px;padding:40px 36px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 50px rgba(255,210,120,.5);z-index:3}
+.bighead{position:absolute;top:818px;left:0;right:0;text-align:center;font:400 72px 'Yatra One';color:#ffd23f;text-shadow:0 4px 0 rgba(0,0,0,.35);z-index:3}
+.bigtext{position:absolute;top:928px;left:0;right:0;text-align:center;font:700 46px Mukta,'DejaVu Sans',sans-serif;color:#fff;z-index:3}
+.scroll{position:absolute;top:338px;left:70px;right:70px;background:linear-gradient(#fff8e6,#f3dcab);border:6px solid #a8641a;border-radius:20px;padding:40px 36px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 50px rgba(255,210,120,.5);z-index:3}
 .scroll .ph{font:700 52px 'Tiro Devanagari Hindi';color:#a8321a;margin-bottom:20px}
 .scroll p{font:400 52px/1.4 'Tiro Devanagari Hindi';color:#4a2a10;margin-bottom:14px}
 .scroll p.on{color:#c2410c;text-shadow:0 0 2px #ffb347}
 .msub{font:700 36px Mukta,'DejaVu Sans',sans-serif;color:#7a4a2a;margin-top:16px}
-.pairs{position:absolute;top:290px;left:50px;right:50px;z-index:3}
+.pairs{position:absolute;top:338px;left:50px;right:50px;z-index:3}
 .pair{display:flex;gap:22px;align-items:flex-start;background:rgba(255,248,232,.96);border:4px solid #5a2a0c;border-radius:28px;padding:20px 24px;margin-bottom:20px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
 .pg{flex:none;width:90px;height:90px;border-radius:50%;background:#7a3f9a;color:#ffd23f;font:400 58px/90px 'DejaVu Sans';text-align:center}
 .pair b{font:700 46px Mukta,'DejaVu Sans',sans-serif;color:#7a2e0c}
 .pair p{font:600 40px/1.3 Mukta,'DejaVu Sans',sans-serif;color:#3a1c0a}
-.share{position:absolute;top:430px;left:0;right:0;text-align:center;font:700 40px Mukta,'DejaVu Sans',sans-serif;color:#fff3dc;text-shadow:0 3px 8px rgba(0,0,0,.6);z-index:3}
-.sub{position:absolute;top:360px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#e62117;color:#fff;font:700 50px Mukta,'DejaVu Sans',sans-serif;padding:16px 44px;border-radius:18px;box-shadow:0 8px 0 #8a0f0a;z-index:3}
-.watch{position:absolute;top:500px;left:90px;right:90px;background:rgba(255,248,232,.97);border:5px solid #e62117;border-radius:28px;text-align:center;padding:14px 20px 18px;z-index:3;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.share{position:absolute;top:478px;left:0;right:0;text-align:center;font:700 40px Mukta,'DejaVu Sans',sans-serif;color:#fff3dc;text-shadow:0 3px 8px rgba(0,0,0,.6);z-index:3}
+.sub{position:absolute;top:408px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#e62117;color:#fff;font:700 50px Mukta,'DejaVu Sans',sans-serif;padding:16px 44px;border-radius:18px;box-shadow:0 8px 0 #8a0f0a;z-index:3}
+.watch{position:absolute;top:548px;left:90px;right:90px;background:rgba(255,248,232,.97);border:5px solid #e62117;border-radius:28px;text-align:center;padding:14px 20px 18px;z-index:3;box-shadow:0 10px 0 rgba(0,0,0,.25)}
 .watch small{display:block;font:700 34px Mukta,'DejaVu Sans',sans-serif;color:#e62117}
 .watch b{display:block;font:700 50px/1.2 Mukta,'DejaVu Sans',sans-serif;color:#3a1c0a}
 #subb{position:absolute;top:48px;right:26px;z-index:31;background:#e62117;color:#fff;font:700 32px Mukta,'DejaVu Sans',sans-serif;padding:8px 20px;border-radius:14px;box-shadow:0 5px 0 #8a0f0a;transform-origin:100% 0;opacity:0}
-.contact{position:absolute;top:700px;left:110px;right:110px;background:rgba(40,10,30,.8);border:4px solid #f2c24e;border-radius:30px;text-align:center;color:#ffe2a8;padding:22px;font:600 34px Mukta,'DejaVu Sans',sans-serif;z-index:3}
+.contact{position:absolute;top:748px;left:110px;right:110px;background:rgba(40,10,30,.8);border:4px solid #f2c24e;border-radius:30px;text-align:center;color:#ffe2a8;padding:22px;font:600 34px Mukta,'DejaVu Sans',sans-serif;z-index:3}
 .contact b{display:block;font:700 76px Mukta,'DejaVu Sans',sans-serif;color:#fff;margin:6px 0}
 .contact small{font:600 34px Mukta,'DejaVu Sans',sans-serif;color:#ffd27a}
 .cap{position:absolute;left:40px;right:150px;bottom:872px;text-align:center;z-index:30;font:700 56px/1.25 Mukta,'DejaVu Sans',sans-serif;color:#fff;text-shadow:0 0 10px rgba(0,0,0,.9),0 4px 0 rgba(0,0,0,.7)}
@@ -238,7 +238,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .foot{display:none}
 #hook{position:absolute;left:30px;right:140px;top:930px;z-index:32;text-align:center;font:400 84px/1.12 'Yatra One';color:#ffe14a;background:linear-gradient(160deg,rgba(120,12,20,.93),rgba(40,4,30,.93));border:5px solid #ffd25a;border-radius:36px;padding:22px 26px 30px;text-shadow:0 5px 0 #3a0606,0 0 24px rgba(255,120,30,.7);box-shadow:0 0 50px rgba(255,150,40,.65);opacity:0}
 .foot span{background:#f08a24;color:#fff;font:700 38px Mukta,'DejaVu Sans',sans-serif;padding:10px 30px;border-radius:40px;border:3px solid #fff3dc}
-#wm{position:absolute;left:50%;top:1262px;transform:translateX(-50%);white-space:nowrap;padding:5px 30px 9px;border-radius:99px;background:rgba(20,6,30,.66);border:3px solid #ffd25a;font:700 42px/1.15 Mukta,'DejaVu Sans',sans-serif;letter-spacing:1.5px;z-index:31}#wm b{font-weight:700;background:linear-gradient(100deg,#ffc83a 0%,#ffd86a 40%,#fffdf0 50%,#ffd86a 60%,#ffc83a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+#wm{position:absolute;left:50%;top:106px;transform:translateX(-50%);white-space:nowrap;padding:3px 26px 6px;border-radius:99px;background:rgba(20,6,30,.66);border:3px solid #ffd25a;font:700 34px/1.15 Mukta,'DejaVu Sans',sans-serif;letter-spacing:1.5px;z-index:31}#wm b{font-weight:700;background:linear-gradient(100deg,#ffc83a 0%,#ffd86a 40%,#fffdf0 50%,#ffd86a 60%,#ffc83a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .prog{position:absolute;top:22px;left:60px;right:60px;height:10px;border-radius:5px;background:rgba(255,255,255,.25);z-index:30}
 .prog i{display:block;height:100%;border-radius:5px;background:#ffd23f;width:0}
 """
@@ -353,7 +353,7 @@ function render(t, f){
   // captions (not on text cards, which light up word by word themselves)
   const cap = document.getElementById('cap');
   if (hookOn) { cap.innerHTML = ''; return; }
-  if (cur.karaoke) { cap.innerHTML = ''; return; }
+  if (cur.karaoke || cur.nocap) { cap.innerHTML = ''; return; }
   let wi = -1; for (let i=0;i<cur.words.length;i++) if (t >= cur.wt[i]) wi = i;
   if (wi < 0 || t > cur.vend + 0.6) { cap.innerHTML = ''; return; }
   const c0 = Math.floor(wi/4)*4;
@@ -407,7 +407,7 @@ def build_baba(spec, out_path, work, say, VSR, speed=1.0, frames_only=False, lim
         karaoke = L == 'text' and sc.get('text', '').split() == words
         TLs.append(dict(i=i, v0=round(v0, 3), t0=0 if i == 0 else round(v0 - GAP / 2, 3), vend=round(vend, 3), vd=round(vend - v0, 3),
                         place=baba_place(L, sd), poses=baba_poses(sc, sd, words, wt), eyes='closed' if L == 'mantra' else 'open',
-                        words=words, wt=wt, karaoke=karaoke, html=scene_html(sc, i, sd, cue), bg=bg))
+                        words=words, wt=wt, karaoke=karaoke, nocap=L == 'outro', html=scene_html(sc, i, sd, cue), bg=bg))
     TOTAL = t + 1.0
     if TOTAL > limit and not frames_only and speed < 1.25:
         print(f"{spec.get('name')} too long {TOTAL:.1f} s → speed {speed*TOTAL/limit:.3f}")

@@ -53,7 +53,7 @@ plain daily ones. So, from now on (all automatic in the engine except what you w
   invite them to call the number on screen. No predictions about a person's health, death, money or marriage dates, no
   guarantees, never argue; skip spam. Replies from the channel make YouTube and Instagram show the video to more people.
 - **Phone-safe layout (owner, 10 Dec 2026):** on phones the Shorts/Reels title, channel name and buttons cover the
-  bottom ~30 % and the right ~13 % of the screen. All text, the website pill and captions now sit above y≈1340 and
+  bottom ~30 % and the right ~13 % of the screen. All text and captions now sit above y≈1340 (Baba ji: the website pill is right under the Baba ज्योतिष logo at the top, owner's choice; Chanda Mama: under the card) and
   left of x≈930 (engine/babavideo.py CSS, engine/host/host.css, Chanda Mama camera in host.html). Keep new layouts
   inside that area.
 - **Freedom to experiment (owner, 10 Dec 2026):** you may choose the look per video when it suits the topic or what is

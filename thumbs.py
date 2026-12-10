@@ -68,7 +68,7 @@ def covers(date):
             if len(headline) > 30: headline = headline[:30].rsplit(' ', 1)[0]
         sub = (plan.get('dateHi', '') + (' · आज का राशिफल' if p.get('part') else '')) if base in ('panchang', 'rashifal', 'choghadiya') else (title.split('|')[1].strip() if '|' in title else plan.get('dateHi', ''))
         bg = frame(v, FRAME_AT['chanda' if chanda else 'baba'], os.path.join(od, f'{t}_frame.jpg'))
-        render(bg, os.path.join(od, f'{t}_cover.jpg'), headline, sub[:40], fade=True, top=960 if chanda else 1110); os.remove(bg)
+        render(bg, os.path.join(od, f'{t}_cover.jpg'), headline, sub[:40], fade=True, top=960 if chanda else 905); os.remove(bg)
         print('cover:', t, headline, '·', sub)
 
 if __name__ == '__main__':
