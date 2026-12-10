@@ -407,7 +407,7 @@ def build_baba(spec, out_path, work, say, VSR, speed=1.0, frames_only=False, lim
         karaoke = L == 'text' and sc.get('text', '').split() == words
         TLs.append(dict(i=i, v0=round(v0, 3), t0=0 if i == 0 else round(v0 - GAP / 2, 3), vend=round(vend, 3), vd=round(vend - v0, 3),
                         place=baba_place(L, sd), poses=baba_poses(sc, sd, words, wt), eyes='closed' if L == 'mantra' else 'open',
-                        words=words, wt=wt, karaoke=karaoke, nocap=L == 'outro', html=scene_html(sc, i, sd, cue), bg=bg))
+                        words=words, wt=wt, karaoke=karaoke, nocap=L in ('outro', 'pairs'), html=scene_html(sc, i, sd, cue), bg=bg))
     TOTAL = t + 1.0
     if TOTAL > limit and not frames_only and speed < 1.25:
         print(f"{spec.get('name')} too long {TOTAL:.1f} s → speed {speed*TOTAL/limit:.3f}")
