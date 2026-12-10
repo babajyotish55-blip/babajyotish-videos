@@ -47,6 +47,11 @@ plain daily ones. So, from now on (all automatic in the engine except what you w
 - **Evening series at 19:00** (was 18:00).
 - **Instagram captions** (step 5): first line = the hook as a question or promise, then "💬 <ask>", then
   "📌 सेव करें और अपनों को भेजें", "🔔 फ़ॉलो करें", the phone line, 4–6 hashtags. No "लिंक बायो में" line on reels.
+- **Answer every comment** (step 8): list new comments with Zernio `comments_list_inbox_comments` (YouTube and
+  Instagram) and reply to each real comment with `comments_reply_to_inbox_post`: one or two warm Hindi lines that answer
+  what was asked (e.g. a rashi → one line for that rashi from today's rashifal), thank them, and for personal questions
+  invite them to call the number on screen. No predictions about a person's health, death, money or marriage dates, no
+  guarantees, never argue; skip spam. Replies from the channel make YouTube and Instagram show the video to more people.
 - **Learn from the numbers** (step 8): look at the last 3 days with Zernio `analytics_get_analytics` (reelsSkipRate,
   igReelsAvgWatchTime, views). Write 3–5 lines in `out/DATE/notes.md`: which hooks/types did best and worst, and use that
   in today's hooks and titles.
