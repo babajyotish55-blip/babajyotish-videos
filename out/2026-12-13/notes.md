@@ -1,0 +1,6 @@
+# 13 Dec 2026 — what the numbers say (10–12 Dec, Instagram via Zernio)
+- Best by far: problem "शादी में देरी" now 3083 views, 76 likes, 12 comments, 49 shares, 50 saves (skip 49.8 %, avg watch 14 s). Pain-in-their-words problem hooks are our strongest format → today's problem "बॉस से अनबन" in the same style ("मेहनत आप करें, डाँट आपको पड़े?").
+- Occasion days keep winning: शनि मार्गी panchang 1750 and the morning after 1518; शनि मार्गी gochar 1724 with the best avg watch (18.6 s). Today has two occasions — विनायक चतुर्थी and गुरु वक्री (17:30) — so both go first in panchang/rashifal hooks and titles, and the gochar video gets a strong "आज शाम से" hook.
+- Rashifal: rashifal-3 (धनु–मीन) 1212–1355 and rashifal-1 on 12 Dec 1263 when the hook named a concrete angle (शनि मार्गी, Moon's sign). rashifal-2 with a generic "किसकी कमाई बढ़ेगी" got 620. Each part's hook today names the Moon in मकर / गुरु वक्री and one rashi's specific news.
+- Choghadiya 372–452 with skip 56–60 %: money-time in hook works a little; try the exact time + a reason ("विनायक चतुर्थी पर") today.
+- Worst: promo (64–80 % skip, ~3 s watch) and the 26–28 s faq/info clips; mantra 67.8 % skip. Promo hook must be a question; YouTube views stay low (20–175) — titles lead with the occasion/search term.
