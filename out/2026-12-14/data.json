@@ -1,0 +1,195 @@
+{
+ "date": "2026-12-14",
+ "place": "नई दिल्ली",
+ "dateHi": "14 दिसंबर 2026",
+ "vara": "सोमवार",
+ "samvat": "विक्रम संवत 2083",
+ "shaka": "शक 1948",
+ "month": "मार्गशीर्ष (पूर्णिमांत) / मार्गशीर्ष (अमांत)",
+ "paksha": "शुक्ल पक्ष",
+ "ritu": "हेमंत",
+ "tithi": [
+  {
+   "name": "शुक्ल पंचमी",
+   "till": "19:18"
+  },
+  {
+   "name": "शुक्ल षष्ठी",
+   "till": "21:24, 15 दिस"
+  }
+ ],
+ "nakshatra": [
+  {
+   "name": "श्रवण",
+   "till": "09:12"
+  },
+  {
+   "name": "धनिष्ठा",
+   "till": "11:55, 15 दिस"
+  }
+ ],
+ "yoga": [
+  {
+   "name": "व्याघात",
+   "till": "13:04"
+  },
+  {
+   "name": "हर्षण",
+   "till": "13:39, 15 दिस"
+  }
+ ],
+ "karana": [
+  {
+   "name": "बालव",
+   "till": "19:18"
+  },
+  {
+   "name": "कौलव",
+   "till": "08:25, 15 दिस"
+  }
+ ],
+ "moonSign": "मकर",
+ "sunSign": "वृश्चिक",
+ "moonNak": "श्रवण",
+ "sunrise": "07:05",
+ "sunset": "17:25",
+ "moonrise": "10:48",
+ "moonset": "22:02",
+ "rahukaal": "08:23 – 09:40",
+ "yamaganda": "10:58 – 12:15",
+ "gulika": "13:33 – 14:50",
+ "abhijit": "11:55 – 12:36",
+ "brahma": "05:16 – 06:10",
+ "festivals_en": [
+  {
+   "name": "Vivah Panchami",
+   "kind": "festival",
+   "desc": ""
+  },
+  {
+   "name": "Guru Tegh Bahadur Shaheedi Divas",
+   "kind": "festival",
+   "desc": "Martyrdom of the ninth Guru (lunar date; the Nanakshahi date is 24 November)."
+  }
+ ],
+ "planets_en": {
+  "Sun": "Scorpio",
+  "Mars": "Leo",
+  "Mercury": "Scorpio",
+  "Jupiter": "Leo",
+  "Venus": "Libra",
+  "Saturn": "Pisces",
+  "Rahu": "Capricorn",
+  "Ketu": "Cancer"
+ },
+ "rashis": [
+  {
+   "idx": 0,
+   "name": "मेष",
+   "en": "Mesha",
+   "moonHouse": 10,
+   "tone": "शुभ",
+   "saturnHouse": 12,
+   "jupiterHouse": 5
+  },
+  {
+   "idx": 1,
+   "name": "वृषभ",
+   "en": "Vrishabha",
+   "moonHouse": 9,
+   "tone": "मिश्रित",
+   "saturnHouse": 11,
+   "jupiterHouse": 4
+  },
+  {
+   "idx": 2,
+   "name": "मिथुन",
+   "en": "Mithuna",
+   "moonHouse": 8,
+   "tone": "सावधानी",
+   "saturnHouse": 10,
+   "jupiterHouse": 3
+  },
+  {
+   "idx": 3,
+   "name": "कर्क",
+   "en": "Karka",
+   "moonHouse": 7,
+   "tone": "शुभ",
+   "saturnHouse": 9,
+   "jupiterHouse": 2
+  },
+  {
+   "idx": 4,
+   "name": "सिंह",
+   "en": "Simha",
+   "moonHouse": 6,
+   "tone": "शुभ",
+   "saturnHouse": 8,
+   "jupiterHouse": 1
+  },
+  {
+   "idx": 5,
+   "name": "कन्या",
+   "en": "Kanya",
+   "moonHouse": 5,
+   "tone": "मिश्रित",
+   "saturnHouse": 7,
+   "jupiterHouse": 12
+  },
+  {
+   "idx": 6,
+   "name": "तुला",
+   "en": "Tula",
+   "moonHouse": 4,
+   "tone": "सावधानी",
+   "saturnHouse": 6,
+   "jupiterHouse": 11
+  },
+  {
+   "idx": 7,
+   "name": "वृश्चिक",
+   "en": "Vrishchika",
+   "moonHouse": 3,
+   "tone": "शुभ",
+   "saturnHouse": 5,
+   "jupiterHouse": 10
+  },
+  {
+   "idx": 8,
+   "name": "धनु",
+   "en": "Dhanu",
+   "moonHouse": 2,
+   "tone": "मिश्रित",
+   "saturnHouse": 4,
+   "jupiterHouse": 9
+  },
+  {
+   "idx": 9,
+   "name": "मकर",
+   "en": "Makara",
+   "moonHouse": 1,
+   "tone": "शुभ",
+   "saturnHouse": 3,
+   "jupiterHouse": 8
+  },
+  {
+   "idx": 10,
+   "name": "कुंभ",
+   "en": "Kumbha",
+   "moonHouse": 12,
+   "tone": "सावधानी",
+   "saturnHouse": 2,
+   "jupiterHouse": 7
+  },
+  {
+   "idx": 11,
+   "name": "मीन",
+   "en": "Meena",
+   "moonHouse": 11,
+   "tone": "शुभ",
+   "saturnHouse": 1,
+   "jupiterHouse": 6
+  }
+ ]
+}
