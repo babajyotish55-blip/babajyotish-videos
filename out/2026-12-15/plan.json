@@ -1,0 +1,296 @@
+{
+ "date": "2026-12-15",
+ "dateHi": "15 दिसंबर 2026",
+ "vara": "मंगलवार",
+ "weekNo": 49,
+ "jobs": [
+  {
+   "type": "panchang",
+   "post": "06:00"
+  },
+  {
+   "type": "rashifal",
+   "post": "06:30"
+  },
+  {
+   "type": "choghadiya",
+   "post": "07:00",
+   "data": {
+    "dateHi": "15 दिसंबर 2026",
+    "vara": "मंगलवार",
+    "sunrise": "07:06",
+    "sunset": "17:26",
+    "day": [
+     {
+      "name": "रोग",
+      "tone": "bad",
+      "from": "07:06",
+      "to": "08:23"
+     },
+     {
+      "name": "उद्वेग",
+      "tone": "bad",
+      "from": "08:23",
+      "to": "09:41"
+     },
+     {
+      "name": "चर",
+      "tone": "ok",
+      "from": "09:41",
+      "to": "10:58"
+     },
+     {
+      "name": "लाभ",
+      "tone": "good",
+      "from": "10:58",
+      "to": "12:16"
+     },
+     {
+      "name": "अमृत",
+      "tone": "best",
+      "from": "12:16",
+      "to": "13:33"
+     },
+     {
+      "name": "काल",
+      "tone": "bad",
+      "from": "13:33",
+      "to": "14:51"
+     },
+     {
+      "name": "शुभ",
+      "tone": "good",
+      "from": "14:51",
+      "to": "16:08"
+     },
+     {
+      "name": "रोग",
+      "tone": "bad",
+      "from": "16:08",
+      "to": "17:26"
+     }
+    ],
+    "night": [
+     {
+      "name": "काल",
+      "tone": "bad",
+      "from": "17:26",
+      "to": "19:08"
+     },
+     {
+      "name": "लाभ",
+      "tone": "good",
+      "from": "19:08",
+      "to": "20:51"
+     },
+     {
+      "name": "उद्वेग",
+      "tone": "bad",
+      "from": "20:51",
+      "to": "22:33"
+     },
+     {
+      "name": "शुभ",
+      "tone": "good",
+      "from": "22:33",
+      "to": "00:16"
+     },
+     {
+      "name": "अमृत",
+      "tone": "best",
+      "from": "00:16",
+      "to": "01:59"
+     },
+     {
+      "name": "चर",
+      "tone": "ok",
+      "from": "01:59",
+      "to": "03:41"
+     },
+     {
+      "name": "रोग",
+      "tone": "bad",
+      "from": "03:41",
+      "to": "05:24"
+     },
+     {
+      "name": "काल",
+      "tone": "bad",
+      "from": "05:24",
+      "to": "07:06"
+     }
+    ]
+   }
+  },
+  {
+   "type": "nakshatra",
+   "post": "19:00",
+   "data": {
+    "index": 22,
+    "topic": {
+     "name": "धनिष्ठा",
+     "lord": "मंगल",
+     "deity": "अष्ट वसु",
+     "symbol": "मृदंग",
+     "rashi": "मकर-कुंभ",
+     "gana": "राक्षस"
+    }
+   }
+  },
+  {
+   "type": "promo",
+   "post": "17:00",
+   "data": {
+    "index": 2,
+    "topic": {
+     "service": "रोज़ का पंचांग और राशिफल",
+     "hook_text": "रोज़ का शुभ समय एक क्लिक में",
+     "hook": "आज कौन-सा समय शुभ है, राहु काल कब है, आपकी राशि का दिन कैसा है? सब रोज़ मिलेगा।",
+     "items": [
+      "तिथि, नक्षत्र और राहु काल",
+      "चौघड़िया और शुभ मुहूर्त",
+      "बारह राशियों का दैनिक राशिफल"
+     ],
+     "visit_voice": "आज ही हमारी वेबसाइट बाबा ज्योतिष डॉट कॉम पर विज़िट करें, और बाबा ज्योतिष से संपर्क करें। नंबर स्क्रीन पर है।",
+     "yt_title": "रोज़ का पंचांग, चौघड़िया और राशिफल | babajyotish.com #shorts",
+     "yt_desc": "रोज़ का पंचांग: https://www.babajyotish.com/panchang और दैनिक राशिफल: https://www.babajyotish.com/horoscope",
+     "tags": [
+      "पंचांग",
+      "राशिफल",
+      "panchang",
+      "rashifal",
+      "शुभ मुहूर्त",
+      "babajyotish"
+     ],
+     "ask": "आप रोज़ पंचांग देखते हैं? कमेंट में हाँ लिखें।"
+    }
+   }
+  },
+  {
+   "type": "problem",
+   "post": "21:00",
+   "data": {
+    "index": 5,
+    "topic": {
+     "q": "क्या बच्चे बहुत ज़्यादा फ़ोन देखते हैं?",
+     "title": "बच्चे और फ़ोन",
+     "short": "bachche-phone"
+    }
+   }
+  },
+  {
+   "type": "vrat",
+   "post": "19:30",
+   "data": {
+    "dateHi": "16 दिसंबर 2026",
+    "vara": "बुधवार",
+    "events": [
+     {
+      "name": "Dhanu Sankranti",
+      "kind": "sankranti",
+      "desc": ""
+     }
+    ],
+    "sunrise": "07:06",
+    "sunset": "17:26",
+    "tithi": [
+     {
+      "name": "शुक्ल सप्तमी",
+      "end": {
+       "date": "2026-12-16",
+       "dateHi": "16 दिसंबर 2026",
+       "vara": "बुधवार",
+       "time": "22:51"
+      }
+     },
+     {
+      "name": "शुक्ल अष्टमी",
+      "end": {
+       "date": "2026-12-17",
+       "dateHi": "17 दिसंबर 2026",
+       "vara": "गुरुवार",
+       "time": "23:31"
+      }
+     }
+    ],
+    "nakshatra": "शतभिषा",
+    "rahukaal": "12:16–13:34",
+    "abhijit": "11:55–12:37"
+   }
+  },
+  {
+   "type": "gochar",
+   "post": "12:00",
+   "data": {
+    "planet": "Sun",
+    "planetHi": "सूर्य",
+    "kind": "ingress",
+    "kindHi": "राशि परिवर्तन",
+    "from": "वृश्चिक",
+    "to": "धनु",
+    "retro": false,
+    "at": {
+     "date": "2026-12-16",
+     "dateHi": "16 दिसंबर 2026",
+     "vara": "बुधवार",
+     "time": "10:13"
+    },
+    "houses": [
+     {
+      "rashi": "मेष",
+      "house": 9
+     },
+     {
+      "rashi": "वृषभ",
+      "house": 8
+     },
+     {
+      "rashi": "मिथुन",
+      "house": 7
+     },
+     {
+      "rashi": "कर्क",
+      "house": 6
+     },
+     {
+      "rashi": "सिंह",
+      "house": 5
+     },
+     {
+      "rashi": "कन्या",
+      "house": 4
+     },
+     {
+      "rashi": "तुला",
+      "house": 3
+     },
+     {
+      "rashi": "वृश्चिक",
+      "house": 2
+     },
+     {
+      "rashi": "धनु",
+      "house": 1
+     },
+     {
+      "rashi": "मकर",
+      "house": 12
+     },
+     {
+      "rashi": "कुंभ",
+      "house": 11
+     },
+     {
+      "rashi": "मीन",
+      "house": 10
+     }
+    ]
+   }
+  }
+ ],
+ "blog": {
+  "publish": "09:00",
+  "basedOn": "gochar",
+  "slugHint": "gochar-2026-12-15"
+ }
+}
