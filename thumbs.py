@@ -65,6 +65,7 @@ def covers(date):
         else:
             headline = HEAD.get(base) or title.split('|')[0].strip()
             headline = re.sub(r'\s*\d{1,2}\s+\S+\s+\d{4}', '', headline).strip()        # the date goes in the sub line
+            if len(headline) > 30 and p.get('hook_text') and len(p['hook_text']) <= 34: headline = p['hook_text']   # a cut title reads badly (18 Dec 2026)
             if len(headline) > 30: headline = headline[:30].rsplit(' ', 1)[0]
         sub = (plan.get('dateHi', '') + (' · आज का राशिफल' if p.get('part') else '')) if base in ('panchang', 'rashifal', 'choghadiya') else (title.split('|')[1].strip() if '|' in title else plan.get('dateHi', ''))
         bg = frame(v, FRAME_AT['chanda' if chanda else 'baba'], os.path.join(od, f'{t}_frame.jpg'))
