@@ -1,0 +1,229 @@
+{
+ "date": "2026-12-19",
+ "dateHi": "19 दिसंबर 2026",
+ "vara": "शनिवार",
+ "weekNo": 49,
+ "jobs": [
+  {
+   "type": "panchang",
+   "post": "06:00"
+  },
+  {
+   "type": "rashifal",
+   "post": "06:30"
+  },
+  {
+   "type": "choghadiya",
+   "post": "07:00",
+   "data": {
+    "dateHi": "19 दिसंबर 2026",
+    "vara": "शनिवार",
+    "sunrise": "07:08",
+    "sunset": "17:27",
+    "day": [
+     {
+      "name": "काल",
+      "tone": "bad",
+      "from": "07:08",
+      "to": "08:25"
+     },
+     {
+      "name": "शुभ",
+      "tone": "good",
+      "from": "08:25",
+      "to": "09:43"
+     },
+     {
+      "name": "रोग",
+      "tone": "bad",
+      "from": "09:43",
+      "to": "11:00"
+     },
+     {
+      "name": "उद्वेग",
+      "tone": "bad",
+      "from": "11:00",
+      "to": "12:18"
+     },
+     {
+      "name": "चर",
+      "tone": "ok",
+      "from": "12:18",
+      "to": "13:35"
+     },
+     {
+      "name": "लाभ",
+      "tone": "good",
+      "from": "13:35",
+      "to": "14:52"
+     },
+     {
+      "name": "अमृत",
+      "tone": "best",
+      "from": "14:52",
+      "to": "16:10"
+     },
+     {
+      "name": "काल",
+      "tone": "bad",
+      "from": "16:10",
+      "to": "17:27"
+     }
+    ],
+    "night": [
+     {
+      "name": "लाभ",
+      "tone": "good",
+      "from": "17:27",
+      "to": "19:10"
+     },
+     {
+      "name": "उद्वेग",
+      "tone": "bad",
+      "from": "19:10",
+      "to": "20:53"
+     },
+     {
+      "name": "शुभ",
+      "tone": "good",
+      "from": "20:53",
+      "to": "22:35"
+     },
+     {
+      "name": "अमृत",
+      "tone": "best",
+      "from": "22:35",
+      "to": "00:18"
+     },
+     {
+      "name": "चर",
+      "tone": "ok",
+      "from": "00:18",
+      "to": "02:01"
+     },
+     {
+      "name": "रोग",
+      "tone": "bad",
+      "from": "02:01",
+      "to": "03:43"
+     },
+     {
+      "name": "काल",
+      "tone": "bad",
+      "from": "03:43",
+      "to": "05:26"
+     },
+     {
+      "name": "लाभ",
+      "tone": "good",
+      "from": "05:26",
+      "to": "07:08"
+     }
+    ]
+   }
+  },
+  {
+   "type": "faq",
+   "post": "19:00",
+   "data": {
+    "index": 9,
+    "topic": "क्या ग्रहण में खाना नहीं खाना चाहिए?"
+   }
+  },
+  {
+   "type": "promo",
+   "post": "17:00",
+   "data": {
+    "index": 6,
+    "topic": {
+     "service": "ज्योतिष के लेख और उपाय",
+     "hook_text": "हर दिन नया ज्योतिष ज्ञान",
+     "hook": "व्रत, त्योहार, ग्रह और उपाय पर रोज़ नए लेख, सरल हिंदी में, बिल्कुल मुफ़्त।",
+     "items": [
+      "व्रत और त्योहार की पूरी जानकारी",
+      "ग्रह गोचर और राशियों पर असर",
+      "सरल उपाय और मंत्र"
+     ],
+     "visit_voice": "आज ही हमारी वेबसाइट बाबा ज्योतिष डॉट कॉम पर विज़िट करें, और बाबा ज्योतिष से संपर्क करें। नंबर स्क्रीन पर है।",
+     "yt_title": "ज्योतिष, व्रत-त्योहार और उपाय, रोज़ नए लेख | babajyotish.com #shorts",
+     "yt_desc": "रोज़ नए ज्योतिष लेख: https://www.babajyotish.com",
+     "tags": [
+      "ज्योतिष",
+      "व्रत त्योहार",
+      "उपाय",
+      "astrology hindi",
+      "babajyotish"
+     ],
+     "ask": "आप किस विषय पर लेख पढ़ना चाहेंगे? कमेंट करें।"
+    }
+   }
+  },
+  {
+   "type": "problem",
+   "post": "21:00",
+   "data": {
+    "index": 9,
+    "topic": {
+     "q": "क्या पति-पत्नी में रोज़ झगड़ा होता है?",
+     "title": "पति-पत्नी में झगड़ा",
+     "short": "jhagda"
+    }
+   }
+  },
+  {
+   "type": "vrat",
+   "post": "19:30",
+   "data": {
+    "dateHi": "20 दिसंबर 2026",
+    "vara": "रविवार",
+    "events": [
+     {
+      "name": "Mokshada Ekadashi",
+      "kind": "festival",
+      "desc": "Fast from grains; parana (breaking the fast) next morning after sunrise."
+     },
+     {
+      "name": "Vaikuntha Ekadashi",
+      "kind": "festival",
+      "desc": "The gates of Vaikuntha open; major day at Srirangam and Tirupati."
+     },
+     {
+      "name": "Gita Jayanti",
+      "kind": "festival",
+      "desc": ""
+     }
+    ],
+    "sunrise": "07:08",
+    "sunset": "17:28",
+    "tithi": [
+     {
+      "name": "शुक्ल एकादशी",
+      "end": {
+       "date": "2026-12-20",
+       "dateHi": "20 दिसंबर 2026",
+       "vara": "रविवार",
+       "time": "20:16"
+      }
+     },
+     {
+      "name": "शुक्ल द्वादशी",
+      "end": {
+       "date": "2026-12-21",
+       "dateHi": "21 दिसंबर 2026",
+       "vara": "सोमवार",
+       "time": "17:38"
+      }
+     }
+    ],
+    "nakshatra": "अश्विनी",
+    "rahukaal": "16:10–17:28",
+    "abhijit": "11:57–12:39"
+   }
+  }
+ ],
+ "blog": {
+  "publish": "09:00",
+  "basedOn": "vrat",
+  "slugHint": "vrat-2026-12-19"
+ }
+}

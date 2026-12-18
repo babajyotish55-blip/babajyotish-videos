@@ -1,0 +1,5 @@
+# 19 Dec 2026 — what the numbers say (15–18 Dec, Instagram via Zernio)
+- Best again: occasion videos — धनु संक्रांति panchang 1967 views, खरमास vrat (evening before) 1624, खरमास gochar 1286. Rashifal parts with one rashi warning in the first line hold 1190–1750 (rashifal-2 and -3 best; skip 42–47 %, avg watch 14–17 s).
+- Weakest: problem series (223–253, skip 51–63 %), and the 18 Dec puzzle-style panchang/choghadiya hooks ("सिर्फ़ 21 मिनट", "अमृत, पर 11 बजते ही रुकें": ~430). The plain "दोपहर 12:16 से 1:34 तक नया काम न करें" (16 Dec) got 795.
+- rashifal-1 (06:30) is still the weakest part (465 on 16 Dec, 492 on 17 Dec) — its hook needs the sharpest warning.
+- Today: tomorrow is मोक्षदा एकादशी + गीता जयंती, so the panchang leads with "कल मोक्षदा एकादशी" and the 19:30 vrat video carries the topic (evening-before videos do best). Choghadiya goes back to the plain "आज 9:43 से 12:18 तक नया काम न करें!". Rashifal parts: one warning + one promise, rashi name first; the Moon moves into मेष at 16:00 (new detail). Problem (21:00): a sharper, everyday first line about quarrels at home.
