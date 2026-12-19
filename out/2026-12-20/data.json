@@ -1,0 +1,205 @@
+{
+ "date": "2026-12-20",
+ "place": "नई दिल्ली",
+ "dateHi": "20 दिसंबर 2026",
+ "vara": "रविवार",
+ "samvat": "विक्रम संवत 2083",
+ "shaka": "शक 1948",
+ "month": "मार्गशीर्ष (पूर्णिमांत) / मार्गशीर्ष (अमांत)",
+ "paksha": "शुक्ल पक्ष",
+ "ritu": "हेमंत",
+ "tithi": [
+  {
+   "name": "शुक्ल एकादशी",
+   "till": "20:16"
+  },
+  {
+   "name": "शुक्ल द्वादशी",
+   "till": "17:38, 21 दिस"
+  }
+ ],
+ "nakshatra": [
+  {
+   "name": "अश्विनी",
+   "till": "14:56"
+  },
+  {
+   "name": "भरणी",
+   "till": "13:09, 21 दिस"
+  }
+ ],
+ "yoga": [
+  {
+   "name": "परिघ",
+   "till": "08:10"
+  },
+  {
+   "name": "शिव",
+   "till": "05:07, 21 दिस"
+  }
+ ],
+ "karana": [
+  {
+   "name": "वणिज",
+   "till": "09:20"
+  },
+  {
+   "name": "विष्टि (भद्रा)",
+   "till": "20:16"
+  }
+ ],
+ "moonSign": "मेष",
+ "sunSign": "धनु",
+ "moonNak": "अश्विनी",
+ "sunrise": "07:08",
+ "sunset": "17:28",
+ "moonrise": "13:55",
+ "moonset": "02:49",
+ "rahukaal": "16:10 – 17:28",
+ "yamaganda": "12:18 – 13:36",
+ "gulika": "14:53 – 16:10",
+ "abhijit": "11:57 – 12:39",
+ "brahma": "05:19 – 06:14",
+ "festivals_en": [
+  {
+   "name": "Mokshada Ekadashi",
+   "kind": "festival",
+   "desc": "Fast from grains; parana (breaking the fast) next morning after sunrise."
+  },
+  {
+   "name": "Vaikuntha Ekadashi",
+   "kind": "festival",
+   "desc": "The gates of Vaikuntha open; major day at Srirangam and Tirupati."
+  },
+  {
+   "name": "Gita Jayanti",
+   "kind": "festival",
+   "desc": ""
+  },
+  {
+   "name": "Mauna Agyaras",
+   "kind": "festival",
+   "desc": ""
+  }
+ ],
+ "planets_en": {
+  "Sun": "Sagittarius",
+  "Mars": "Leo",
+  "Mercury": "Scorpio",
+  "Jupiter": "Leo",
+  "Venus": "Libra",
+  "Saturn": "Pisces",
+  "Rahu": "Capricorn",
+  "Ketu": "Cancer"
+ },
+ "rashis": [
+  {
+   "idx": 0,
+   "name": "मेष",
+   "en": "Mesha",
+   "moonHouse": 1,
+   "tone": "शुभ",
+   "saturnHouse": 12,
+   "jupiterHouse": 5
+  },
+  {
+   "idx": 1,
+   "name": "वृषभ",
+   "en": "Vrishabha",
+   "moonHouse": 12,
+   "tone": "सावधानी",
+   "saturnHouse": 11,
+   "jupiterHouse": 4
+  },
+  {
+   "idx": 2,
+   "name": "मिथुन",
+   "en": "Mithuna",
+   "moonHouse": 11,
+   "tone": "शुभ",
+   "saturnHouse": 10,
+   "jupiterHouse": 3
+  },
+  {
+   "idx": 3,
+   "name": "कर्क",
+   "en": "Karka",
+   "moonHouse": 10,
+   "tone": "शुभ",
+   "saturnHouse": 9,
+   "jupiterHouse": 2
+  },
+  {
+   "idx": 4,
+   "name": "सिंह",
+   "en": "Simha",
+   "moonHouse": 9,
+   "tone": "मिश्रित",
+   "saturnHouse": 8,
+   "jupiterHouse": 1
+  },
+  {
+   "idx": 5,
+   "name": "कन्या",
+   "en": "Kanya",
+   "moonHouse": 8,
+   "tone": "सावधानी",
+   "saturnHouse": 7,
+   "jupiterHouse": 12
+  },
+  {
+   "idx": 6,
+   "name": "तुला",
+   "en": "Tula",
+   "moonHouse": 7,
+   "tone": "शुभ",
+   "saturnHouse": 6,
+   "jupiterHouse": 11
+  },
+  {
+   "idx": 7,
+   "name": "वृश्चिक",
+   "en": "Vrishchika",
+   "moonHouse": 6,
+   "tone": "शुभ",
+   "saturnHouse": 5,
+   "jupiterHouse": 10
+  },
+  {
+   "idx": 8,
+   "name": "धनु",
+   "en": "Dhanu",
+   "moonHouse": 5,
+   "tone": "मिश्रित",
+   "saturnHouse": 4,
+   "jupiterHouse": 9
+  },
+  {
+   "idx": 9,
+   "name": "मकर",
+   "en": "Makara",
+   "moonHouse": 4,
+   "tone": "सावधानी",
+   "saturnHouse": 3,
+   "jupiterHouse": 8
+  },
+  {
+   "idx": 10,
+   "name": "कुंभ",
+   "en": "Kumbha",
+   "moonHouse": 3,
+   "tone": "शुभ",
+   "saturnHouse": 2,
+   "jupiterHouse": 7
+  },
+  {
+   "idx": 11,
+   "name": "मीन",
+   "en": "Meena",
+   "moonHouse": 2,
+   "tone": "मिश्रित",
+   "saturnHouse": 1,
+   "jupiterHouse": 6
+  }
+ ]
+}
