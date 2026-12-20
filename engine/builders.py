@@ -144,7 +144,7 @@ def weekly(job, D, C):
 def vrat(job, D, C):
     d = job['data']; t0 = d['tithi'][0]
     S = [
-        dict(layout='title', kicker='कल का व्रत-त्योहार', title=C['name_hi'], sub=f"{d['dateHi']} · {d['vara']}", chip=' · '.join(C.get('others_hi', [])) or None,
+        dict(layout='title', kicker=C.get('kicker') or 'कल का व्रत-त्योहार', title=C['name_hi'], sub=f"{d['dateHi']} · {d['vara']}", chip=' · '.join(C.get('others_hi', [])) or None,
              voice=C.get('hook') or f"कल {d['vara']}, {d['dateHi']} को {C['name_hi']} है।" + (f" साथ ही {', '.join(C['others_hi'])} भी है।" if C.get('others_hi') else '')),
         dict(layout='text', heading='महत्व', text=C['about'], voice=C['about']),
         dict(layout='rows', heading='समय (नई दिल्ली)', rows=[('सूर्योदय', d['sunrise'], ''), ('सूर्यास्त', d['sunset'], ''), ('नक्षत्र', d['nakshatra'], ''), ('राहु काल', d['rahukaal'], '', 'bad'), ('अभिजित', d['abhijit'], '', 'good')],

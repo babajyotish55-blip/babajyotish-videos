@@ -530,7 +530,8 @@
       if (has(10) || has(25)) { const nm = lm.adhik ? (has(10) ? 'Padmini' : 'Parama') : EKADASHI[mi][has(10) ? 0 : 1]; ev(nm + ' Ekadashi', BIG_EKADASHI.includes(nm) ? 'festival' : 'vrat', { desc: 'Fast from grains; parana (breaking the fast) next morning after sunrise.' }); }
       if (has(14)) ev(MONTHS[mi] + ' Purnima' + sfx, 'vrat', { desc: 'Full Moon; Satyanarayan puja and Purnima vrat.' });
       if (has(29)) ev((wd === 1 ? 'Somvati ' : wd === 6 ? 'Shani ' : wd === 2 ? 'Bhaumvati ' : '') + MONTHS[mi] + ' Amavasya' + sfx, 'vrat', { desc: 'New Moon; tarpan for the ancestors.' });
-      if (has(12) || has(27)) { const w = jdToLocal(sunset, place.tz).wd; ev((w === 1 || w === 2 || w === 6 ? VDAY[w] + ' ' : '') + 'Pradosh Vrat', 'vrat', { at: 'sunset', desc: 'Shiva worship at twilight (Pradosh kaal).' }); }
+      const tPk = tithiAt(sunset + 0.05); // Pradosh: trayodashi in the Pradosh kaal (after sunset), not at sunrise
+      if (tPk === 12 || tPk === 27) { const w = jdToLocal(sunset, place.tz).wd; ev((w === 1 || w === 2 || w === 6 ? VDAY[w] + ' ' : '') + 'Pradosh Vrat', 'vrat', { at: 'sunset', desc: 'Shiva worship at twilight (Pradosh kaal).' }); }
       if (has(18)) ev((wd === 2 ? 'Angaraki ' : '') + 'Sankashti Chaturthi', 'vrat', { desc: 'Ganesha fast broken after moonrise.' });
       if (has(3)) ev('Vinayaka Chaturthi', 'vrat', { monthly: 1 });
       if (has(5)) ev('Skanda Sashti', 'vrat', { monthly: 1 });
