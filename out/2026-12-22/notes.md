@@ -5,3 +5,4 @@
 - Yearly वृषभ 2027 got 434 in its first hours, better than learn/problem/promo (~150–175). Keep yearly hook as a question about 2027.
 - Weakest: problem (152–175) and weekly (171). Today's problem hook uses the viewer's own words ("मेहनत करता हूँ, फिर भी…").
 - No occasion today itself (त्रयोदशी ends 14:26, pradosh was yesterday). Lead with मंगलवार (हनुमान जी), चंद्रमा उच्च राशि वृषभ में, रोहिणी, and tomorrow's पूर्णिमा.
+- Cover fix: yearly covers now show the rashi name ("मिथुन राशिफल 2027") instead of only "वार्षिक राशिफल" (thumbs.py HEAD['yearly']=None). problem/vrat covers re-made with a shorter headline.
