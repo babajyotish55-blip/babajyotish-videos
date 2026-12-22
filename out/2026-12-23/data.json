@@ -1,0 +1,195 @@
+{
+ "date": "2026-12-23",
+ "place": "नई दिल्ली",
+ "dateHi": "23 दिसंबर 2026",
+ "vara": "बुधवार",
+ "samvat": "विक्रम संवत 2083",
+ "shaka": "शक 1948",
+ "month": "मार्गशीर्ष (पूर्णिमांत) / मार्गशीर्ष (अमांत)",
+ "paksha": "शुक्ल पक्ष",
+ "ritu": "हेमंत",
+ "tithi": [
+  {
+   "name": "शुक्ल चतुर्दशी",
+   "till": "10:51"
+  },
+  {
+   "name": "शुक्ल पूर्णिमा",
+   "till": "07:04, 24 दिस"
+  }
+ ],
+ "nakshatra": [
+  {
+   "name": "रोहिणी",
+   "till": "07:59"
+  },
+  {
+   "name": "मृगशिरा",
+   "till": "04:58, 24 दिस"
+  }
+ ],
+ "yoga": [
+  {
+   "name": "शुभ",
+   "till": "17:18"
+  },
+  {
+   "name": "शुक्ल",
+   "till": "12:55, 24 दिस"
+  }
+ ],
+ "karana": [
+  {
+   "name": "वणिज",
+   "till": "10:51"
+  },
+  {
+   "name": "विष्टि (भद्रा)",
+   "till": "20:59"
+  }
+ ],
+ "moonSign": "वृषभ",
+ "sunSign": "धनु",
+ "moonNak": "रोहिणी",
+ "sunrise": "07:10",
+ "sunset": "17:29",
+ "moonrise": "16:35",
+ "moonset": "06:19",
+ "rahukaal": "12:20 – 13:37",
+ "yamaganda": "08:27 – 09:45",
+ "gulika": "11:02 – 12:20",
+ "abhijit": "बुधवार को अभिजित वर्जित",
+ "brahma": "05:20 – 06:15",
+ "festivals_en": [
+  {
+   "name": "Margashirsha Purnima",
+   "kind": "vrat",
+   "desc": "Full Moon; Satyanarayan puja and Purnima vrat."
+  },
+  {
+   "name": "Dattatreya Jayanti",
+   "kind": "festival",
+   "desc": ""
+  }
+ ],
+ "planets_en": {
+  "Sun": "Sagittarius",
+  "Mars": "Leo",
+  "Mercury": "Sagittarius",
+  "Jupiter": "Leo",
+  "Venus": "Libra",
+  "Saturn": "Pisces",
+  "Rahu": "Capricorn",
+  "Ketu": "Cancer"
+ },
+ "rashis": [
+  {
+   "idx": 0,
+   "name": "मेष",
+   "en": "Mesha",
+   "moonHouse": 2,
+   "tone": "मिश्रित",
+   "saturnHouse": 12,
+   "jupiterHouse": 5
+  },
+  {
+   "idx": 1,
+   "name": "वृषभ",
+   "en": "Vrishabha",
+   "moonHouse": 1,
+   "tone": "शुभ",
+   "saturnHouse": 11,
+   "jupiterHouse": 4
+  },
+  {
+   "idx": 2,
+   "name": "मिथुन",
+   "en": "Mithuna",
+   "moonHouse": 12,
+   "tone": "सावधानी",
+   "saturnHouse": 10,
+   "jupiterHouse": 3
+  },
+  {
+   "idx": 3,
+   "name": "कर्क",
+   "en": "Karka",
+   "moonHouse": 11,
+   "tone": "शुभ",
+   "saturnHouse": 9,
+   "jupiterHouse": 2
+  },
+  {
+   "idx": 4,
+   "name": "सिंह",
+   "en": "Simha",
+   "moonHouse": 10,
+   "tone": "शुभ",
+   "saturnHouse": 8,
+   "jupiterHouse": 1
+  },
+  {
+   "idx": 5,
+   "name": "कन्या",
+   "en": "Kanya",
+   "moonHouse": 9,
+   "tone": "मिश्रित",
+   "saturnHouse": 7,
+   "jupiterHouse": 12
+  },
+  {
+   "idx": 6,
+   "name": "तुला",
+   "en": "Tula",
+   "moonHouse": 8,
+   "tone": "सावधानी",
+   "saturnHouse": 6,
+   "jupiterHouse": 11
+  },
+  {
+   "idx": 7,
+   "name": "वृश्चिक",
+   "en": "Vrishchika",
+   "moonHouse": 7,
+   "tone": "शुभ",
+   "saturnHouse": 5,
+   "jupiterHouse": 10
+  },
+  {
+   "idx": 8,
+   "name": "धनु",
+   "en": "Dhanu",
+   "moonHouse": 6,
+   "tone": "शुभ",
+   "saturnHouse": 4,
+   "jupiterHouse": 9
+  },
+  {
+   "idx": 9,
+   "name": "मकर",
+   "en": "Makara",
+   "moonHouse": 5,
+   "tone": "मिश्रित",
+   "saturnHouse": 3,
+   "jupiterHouse": 8
+  },
+  {
+   "idx": 10,
+   "name": "कुंभ",
+   "en": "Kumbha",
+   "moonHouse": 4,
+   "tone": "सावधानी",
+   "saturnHouse": 2,
+   "jupiterHouse": 7
+  },
+  {
+   "idx": 11,
+   "name": "मीन",
+   "en": "Meena",
+   "moonHouse": 3,
+   "tone": "शुभ",
+   "saturnHouse": 1,
+   "jupiterHouse": 6
+  }
+ ]
+}
