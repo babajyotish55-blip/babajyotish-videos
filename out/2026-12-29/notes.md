@@ -1,0 +1,5 @@
+# 29 Dec 2026 — what the numbers say (26–28 Dec, Instagram via Zernio)
+- Best: occasion + remedy promise ("आज शनि पुष्य योग! यह दीपक ज़रूर जलाएँ" 1186) and yearly 2027 per rashi (तुला 929, avg watch 18.5 s, skip 53 %); vrat-eve warning "कल संकष्टी: यह गलती न करें" 758; problem series "बच्चा बहुत ज़िद करता है? 3 कारण" 436 (skip 52 %, watch 14.5 s).
+- Choghadiya with an action + deadline hook ("आज सुबह 8:30 से पहले पूजा कर लें!" 234, lowest skip 48.5 %) beat bare-time hooks (146, 185). Keep the action + deadline style.
+- Weakest: promo / website posts (79–122, skip 70–80 %), learn "तिथि कैसे बनती है?" 31, yesterday's धनु 2027 (138, skip 83 % — still early). Plain-day panchang ~140.
+- Today (Tuesday, no festival): panchang hook on Hanuman remedy + Rahu kaal warning; choghadiya "सुबह 9:48 तक नया काम न करें" style; rashifal hooks on the caution rashis वृषभ (4th), कन्या (12th), मकर (8th) with new warnings; yearly मकर 2027 (own rashi with Rahu in 1st — strong hook); problem "दोस्त टिकते नहीं?" in the viewer's words; promo hook kept short and concrete.
