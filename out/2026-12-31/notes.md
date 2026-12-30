@@ -1,0 +1,5 @@
+# 31 Dec 2026 — what the numbers say (28–30 Dec, Instagram via Zernio; YouTube views not synced yet, show 0)
+- Best: day-deity remedy hook in the panchang ("मंगलवार को हनुमान जी को यह चढ़ाएँ!" 710 views, 26 likes, 2 comments); the Ganesh version got 134, so Hanuman/Tuesday was the draw, not the format alone. Caution-rashi warning hooks in rashifal-1 (वृषभ 345) and rashifal-2 (तुला 252). Problem "शादी नहीं हो रही?" 261 (skip 54 %), yearly मकर 265 / कुंभ 174 (best watch time, 16–18 s).
+- Weakest: promo (28–38 views, skip 70–80 %), learn/numerology/nakshatra (63–144, skip 64–70 %), rashifal-1 with a घर-बहस hook (74).
+- Choghadiya "आज सुबह 9:48 से पहले ज़रूरी काम कर लें!" 197 (skip 49 %): action + deadline still works best.
+- Today (Thursday, कालाष्टमी, last day of 2026): panchang hook = Kalashtami first ("आज कालाष्टमी! 12:30 से पहले यह करें") + Rahu kaal 13:41; choghadiya "आज दोपहर 1:41 से 2:59 अमृत! बड़ा काम तभी करें" (note: Rahu kaal overlaps); rashifal hooks on the caution rashis with new wording and a साल के आख़िरी दिन angle; yearly मीन 2027 with साढ़ेसाती दूसरा चरण as the hook; problem in the viewer's words; promo kept short with a question hook.
